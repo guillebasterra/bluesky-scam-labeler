@@ -1,0 +1,7 @@
+atproto
+anthropic
+pandas
+python-dotenv
+requests
+pillow
+pytest

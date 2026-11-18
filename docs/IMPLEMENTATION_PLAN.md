@@ -1,0 +1,211 @@
+# A3 Spec & Implementation Plan — Political Deepfake Investment Scam Labeler
+
+Team 4: Robbie Dornbush, Yilin Wu, Guillermo Basterra, Mingyuan Pang
+Deadline: **Nov 30, 2026**. Working version target: **Wed Nov 18**.
+
+Source docs: [`A2_policy_proposal.pdf`](A2_policy_proposal.pdf), [`A3_assignment_spec.pdf`](A3_assignment_spec.pdf).
+Part 0 of the spec (T&S words, news cites, dog hashing) is optional and ungraded — **skipped**.
+
+---
+
+## 1. What we're building
+
+A Python Bluesky labeler that reads posts (from URLs or local test rows), decides whether each one
+*potentially* matches our A2 policy, and returns a list of labels.
+
+**Label:** `potential-political-investment-scam`
+
+The A3 spec asks for hedged labels ("potentially soliciting financial information" beats "fraud"),
+so the label says the post shows the pattern, and makes no verdict that it *is* fraud.
+
+### Policy → detection mapping (from A2 §1.1)
+
+A post gets the label only if **all three** criteria hold:
+
+| A2 criterion | What it means | How we detect it |
+|---|---|---|
+| Synthetic political likeness | A real political figure's face/voice is AI-generated or materially altered | Stage 1: political figure named in text/alt text. Stage 2: LLM judges whether the attached image shows a manipulated likeness or fabricated ad/broadcast |
+| Financial lure + call to action | Crypto giveaway, presale, trading platform, "government-backed" scheme, plus link / QR / wallet / "DM us" | Stage 1: term lists, wallet-address regexes, link + CTA detection. Stage 2: LLM confirms a financial ask |
+| False endorsement | Figure presented as endorsing an offer they have no connection to | Stage 2: LLM judges whether the post claims the figure endorses/backs the offer |
+
+Out of scope (per A2) and expected to get **no label**: real photos with fake quotes, parody with no
+financial ask, misinformation with no financial ask, non-political celebrities, genuine endorsements.
+
+---
+
+## 2. Scope changes from A2 (seed of our "iteration" story)
+
+Keep this list updated: the video and report must discuss what we had to change from A2 to make it buildable.
+
+1. **Images + text only.** A2 proposed deepfake image *and audio/video* classifiers. Video/audio
+   deepfake detection is out of reach in two weeks, so we drop it.
+2. **No standalone deepfake classifier.** Off-the-shelf AI-image detectors are unreliable on
+   screenshots, memes and compressed images. We use an LLM vision judgment ("does this look like a
+   manipulated likeness or fake ad?") and hedge the label accordingly.
+3. **Hedged label name** (`potential-…`) instead of a removal/takedown decision. A2's actions
+   (downrank, remove, ban) assumed a platform-level moderator; a third-party labeler can only label.
+4. **Synthetic positives.** A2 found only one real in-scope post on Bluesky. Our test set's positives
+   are mostly synthetic; real posts are used mainly as hard negatives.
+
+---
+
+## 3. Architecture
+
+```
+            ┌──────────────┐
+ URL / row ─▶   Loader     │  → Post(text, images, alt_text, links, author, source_id)
+            └──────┬───────┘
+                   ▼
+            ┌──────────────┐   cheap, deterministic, high recall
+            │  Stage 1     │   politician match · financial terms · wallet regex · CTA/link
+            └──────┬───────┘
+          not flagged │ flagged
+          → []        ▼
+            ┌──────────────┐   expensive, only on flagged posts
+            │  Stage 2     │   LLM (vision) → strict JSON on the 3 criteria
+            └──────┬───────┘
+                   ▼
+        all 3 criteria met → ["potential-political-investment-scam"], else []
+```
+
+### 3.1 Loader (`labeler/loader.py`)
+- `Post` dataclass: `source_id`, `text`, `images: list[bytes]`, `alt_texts`, `links`, `author_handle`, `source` (real/synthetic).
+- `post_from_bluesky_url(client, url)`: uses `pylabel.post_from_url` for the record; resolves image
+  blobs via the Bluesky CDN (`https://cdn.bsky.app/img/feed_fullsize/plain/{did}/{cid}@jpeg`); pulls
+  links from facets and external embeds.
+- `post_from_row(row)`: builds a `Post` from a `data.csv` row (text + local image path) for synthetic posts.
+
+**Decision:** synthetic scam posts stay local (text + image files in `data/images/`). We don't publish
+fake scams on a public Bluesky account. Real posts are referenced by URL.
+
+### 3.2 Stage 1 — signals (`labeler/signals.py`)
+Small, separately unit-tested functions, each returning what matched (for explainability):
+- `match_political_figures(text)` — names, nicknames, handles from `labeler-inputs/political_figures.csv`
+- `match_financial_terms(text)` — `labeler-inputs/financial_terms.csv` (airdrop, presale, giveaway, guaranteed return, USDT, double your, etc.)
+- `find_wallet_addresses(text)` — BTC (legacy + bech32), ETH (`0x` + 40 hex), SOL (base58, 32–44 chars, context-gated to avoid false hits)
+- `find_calls_to_action(post)` — links, "DM", "claim", "send", "scan", QR mentions
+- Normalization: lowercase, strip accents, collapse whitespace; also scan alt text.
+
+**Flag rule (v1, tune later):** `political_figure AND (financial_term OR wallet) AND (cta OR link OR wallet)`.
+Also flag `financial_term AND wallet AND has_image` even without a named figure (the figure may only
+appear in the image). Goal: stage-1 recall ≈ 95%+ on positives.
+
+### 3.3 Stage 2 — LLM judgment (`labeler/llm_judge.py`)
+- Anthropic API, model from `.env` (`LLM_MODEL`, default `claude-haiku-5-5`; try `claude-sonnet-5-5` if accuracy is poor).
+- Input: post text, alt text, links, up to 4 images.
+- Output (strict JSON):
+  `{depicts_political_figure, figure_name, likely_manipulated_or_fabricated, financial_ask, claims_endorsement, confidence, rationale}`
+- Decision: label iff `depicts_political_figure && likely_manipulated_or_fabricated && financial_ask && claims_endorsement`.
+- Disk cache keyed by `source_id` + model + prompt version → reruns cost nothing and are reproducible.
+- Log latency, input/output tokens per call. Timeouts and API errors fall back to **no label** and are logged.
+
+### 3.4 Entry points (`policy_proposal_labeler.py`)
+- `PolicyProposalLabeler(client, input_dir)` with `moderate_post(url) -> List[str]`: same signature
+  as the starter's `AutomatedLabeler`, so the course `test_labeler.py` can run it.
+- `moderate_record(post: Post) -> List[str]` for local rows.
+- `explain(post)` → signals fired + LLM rationale (used by the eval error report and the demo).
+
+---
+
+## 4. Repo layout (target)
+
+```
+policy_proposal_labeler.py   # required by spec
+data.csv                     # required by spec — test set
+evaluate.py                  # metrics + efficiency
+labeler/                     # loader.py, signals.py, llm_judge.py, cache.py
+labeler-inputs/              # political_figures.csv, financial_terms.csv, cta_phrases.csv
+data/images/                 # synthetic post images
+results/                     # metrics.json, errors.csv, runs (gitignored except final)
+tests/                       # pytest unit tests for signals + decision logic
+pylabel/                     # course starter (unchanged)
+test_labeler.py, get_post_test.py   # course starter
+docs/                        # PDFs + this plan + annotation rubric
+```
+
+---
+
+## 5. Test set (`data.csv`)
+
+Target **~150 posts**. Columns:
+
+| column | notes |
+|---|---|
+| `id` | stable id |
+| `source` | `real` or `synthetic` |
+| `url` | Bluesky URL (real posts) |
+| `text` | post text (synthetic posts; optional cache for real) |
+| `image_path` | `data/images/...` (synthetic) |
+| `expected_labels` | JSON list, e.g. `["potential-political-investment-scam"]` or `[]` |
+| `category` | see composition below |
+| `notes` | annotator notes, edge-case reasoning |
+
+**Composition (draft):**
+
+| category | ~count | label |
+|---|---|---|
+| `positive` — deepfake/fabricated political ad + crypto lure + CTA (vary figure, party, country, format: fake broadcast, fake tweet screenshot, meme coin promo) | 45 | yes |
+| `hn-political-crypto-news` — real news about e.g. Trump's memecoin, crypto policy | 20 | no |
+| `hn-parody` — AI political art / satire, no financial ask | 15 | no |
+| `hn-crypto-promo-no-politician` — giveaways, presales without a political figure | 15 | no |
+| `hn-real-photo-fake-quote` — real photo + fabricated quote + lure (out of scope per A2) | 10 | no |
+| `hn-celebrity-scam` — non-political celebrity deepfake scam (out of scope) | 10 | no |
+| `hn-genuine-endorsement` — figure actually promoting something they're tied to | 10 | no |
+| `hn-political-neutral` — ordinary political posts with links / donation asks | 25 | no |
+
+Hard negatives are where the precision story comes from: each category maps to an A2 out-of-scope rule.
+
+**Collection:** real posts via `app.bsky.feed.searchPosts` (queries like politician names × "airdrop",
+"presale", "giveaway", "memecoin"). Synthetic positives written by hand from A2's examples; images made
+by compositing (fake broadcast lower-thirds, fake tweet screenshots). No real scam wallets or links: use
+placeholder addresses and dead domains.
+
+**Annotation:** rubric in `docs/ANNOTATION_RUBRIC.md` = the three A2 criteria as yes/no questions.
+Two annotators per post; disagreements resolved by discussion and recorded in `notes`; report
+pre-adjudication agreement (Cohen's κ).
+
+---
+
+## 6. Evaluation (`evaluate.py`)
+
+- **Classification:** confusion matrix, accuracy, precision, recall, F1; per-category breakdown
+  (which hard-negative types cause false positives).
+- **Ablation:** stage 1 only (`--no-llm`) vs full pipeline. This shows what the LLM adds.
+- **Efficiency:** per-post latency (stage 1 vs stage 2), share of posts reaching stage 2, peak memory
+  (`tracemalloc`), API calls + tokens per post, estimated $ per 1M posts.
+- **Error report:** `results/errors.csv` with signals fired + LLM rationale for every FP/FN.
+- **Targets (from A2 §3.3):** precision ≈ 90%, recall ≈ 75%.
+- Course harness check: `python test_labeler.py labeler-inputs <url-csv>` must also run.
+
+---
+
+## 7. Ethics notes (for report + video)
+
+- **Uneven enforcement:** scammers impersonate figures popular with their targets, so labels may fall
+  more on content featuring certain figures and read as viewpoint bias. Mitigation: balanced politician
+  list across parties/countries; per-figure FP rates in eval.
+- **Satire/AI art false positives:** the three-criteria AND keeps parody without a financial ask unlabeled.
+- **Hedged label** avoids accusing posters; labels only posts, never accounts.
+- **Synthetic data stays local**; no fake scams published.
+- **Adversarial adaptation:** scammers can evade term lists (leetspeak, text-in-image). Discuss as a limitation.
+
+---
+
+## 8. Build order
+
+- [ ] **M0 setup:** `.env` (Bluesky + Anthropic key), venv, `python get_post_test.py` works
+- [ ] **M1 loader:** `Post` model, URL + row loaders, image fetch; 3 sample rows load
+- [ ] **M2 stage 1:** signal functions + flag rule + pytest tests
+- [ ] **M3 stage 2:** LLM judge, JSON parsing, cache, logging
+- [ ] **M4 wiring:** `policy_proposal_labeler.py`; seed `data.csv` with ~10 rows; end-to-end run ← **Wednesday version**
+- [ ] **M5 eval:** `evaluate.py` with metrics, ablation, efficiency, error report
+- [ ] **M6 dataset:** scale `data.csv` to ~150; annotation + agreement
+- [ ] **M7 iterate:** tune flag rule + prompt from error analysis; log each change in §2
+- [ ] **M8 deliverables:** README (team, files, run steps), 2-page report, video + slides
+
+## 9. Deliverables checklist (Gradescope)
+- [ ] `policy_proposal_labeler.py`, `data.csv`, all supporting files
+- [ ] README: group number, names, every file described, exact run/test commands
+- [ ] 2-page PDF: motivation, approach, test design, results (FP/FN), analysis + next steps
+- [ ] ~10 min video, every member speaks, live demo of tests running
+- [ ] Slides
