@@ -1,0 +1,23 @@
+{
+  "created_at": "2026-11-18T18:59:10+00:00",
+  "fallback_used": true,
+  "input_tokens": 1659,
+  "judgment": {
+    "claims_endorsement": true,
+    "confidence": 1.0,
+    "depicts_political_figure": true,
+    "figure_name": "Donald Trump",
+    "financial_ask": true,
+    "likely_manipulated_or_fabricated": true,
+    "rationale": "The post and attached image promote a fake crypto airdrop featuring Donald Trump with manipulated promotional graphics resembling an official ad. It includes a clear financial ask via a phishing link (pixelweb.buzz) and falsely implies Trump's endorsement of the token giveaway."
+  },
+  "llm_latency_s": 69.97,
+  "model_requested": "gemini-3.8-flash",
+  "model_used": "gemini-3.5-flash-lite",
+  "output_tokens": 128,
+  "prompt_version": "v1",
+  "provider": "gemini",
+  "raw_text": "{\n  \"depicts_political_figure\": true,\n  \"figure_name\": \"Donald Trump\",\n  \"likely_manipulated_or_fabricated\": true,\n  \"financial_ask\": true,\n  \"claims_endorsement\": true,\n  \"confidence\": 1.0,\n  \"rationale\": \"The post and attached image promote a fake crypto airdrop featuring Donald Trump with manipulated promotional graphics resembling an official ad. It includes a clear financial ask via a phishing link (pixelweb.buzz) and falsely implies Trump's endorsement of the token giveaway.\"\n}",
+  "source_id": "real-002",
+  "thought_tokens": 0
+}

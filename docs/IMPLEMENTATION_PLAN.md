@@ -146,7 +146,13 @@ flagged; revisit in M7 with eval data.
 - Output (strict JSON):
   `{depicts_political_figure, figure_name, likely_manipulated_or_fabricated, financial_ask, claims_endorsement, confidence, rationale}`
 - Decision: label iff `depicts_political_figure && likely_manipulated_or_fabricated && financial_ask && claims_endorsement`.
-- Disk cache keyed by `source_id` + model + prompt version → reruns cost nothing and are reproducible.
+- Disk cache keyed by `source_id` + model + prompt version + post-content fingerprint → reruns cost nothing and
+  are reproducible (§6.1). The key uses the *configured* model; if the fallback answered, the entry says so
+  (`model_used`, `fallback_used`) and the run manifest reports `fallback_used`.
+- Requests time out after 60s; a timeout counts as a retryable 504. Retries: 3 per model with 2s/4s backoff,
+  except a daily-quota 429, which goes straight to the fallback. Unparseable output is an error, never a verdict.
+- Prompt = the annotation rubric's Q1–Q3 (incl. the composite vs. quote-card line) + all post text labeled by
+  where it came from (body, per-image alt text, link card / quoted text, links). `PROMPT_VERSION = "v1"`.
 - Log latency, input/output tokens per call. Timeouts and API errors fall back to **no label** and are logged.
 
 ### 3.4 Entry points (`policy_proposal_labeler.py`)
@@ -162,12 +168,13 @@ flagged; revisit in M7 with eval data.
 ```
 policy_proposal_labeler.py   # required by spec
 data.csv                     # required by spec — test set
-evaluate.py                  # metrics + efficiency
-labeler/                     # loader.py, lexicon.py, signals.py, llm_judge.py, cache.py
+evaluate.py                  # metrics + efficiency → results/runs/<id>/ (§6.1)
+labeler/                     # loader.py, lexicon.py, signals.py, llm_judge.py, cache.py, metrics.py, run_artifacts.py
 labeler-inputs/              # political_figures.csv, financial_terms.csv, cta_phrases.csv
 data/images/                 # synthetic post images
-scripts/                     # show_posts.py (loader smoke test), make_sample_images.py
-results/                     # metrics.json, errors.csv, runs (gitignored except final)
+scripts/                     # show_posts, make_sample_images, explain, compare_runs, make_figures
+results/                     # runs/<id>/ (committed), figures/, ITERATION_LOG.md, paid_rates.json
+cache/                       # LLM response cache (committed, see §6.1)
 tests/                       # pytest unit tests for signals + decision logic
 pylabel/                     # course starter (unchanged)
 test_labeler.py, get_post_test.py   # course starter
@@ -229,6 +236,38 @@ pre-adjudication agreement (Cohen's κ).
 - **Targets (from A2 §3.3):** precision ≈ 90%, recall ≈ 75%.
 - Course harness check: `python test_labeler.py labeler-inputs <url-csv>` must also run.
 
+### 6.1 Evidence & reproducibility
+
+**Goal:** the team writes the report (and `docs/TEAM_HANDOFF.md` at M8) from saved artifacts, without ever
+rerunning anything. Nothing in the report may come from a run that wasn't saved.
+
+**Every eval run** (`python evaluate.py --label <label>`) writes a committed folder
+`results/runs/<YYYYMMDD-HHMM>_<label>/`:
+
+| file | contents |
+|---|---|
+| `manifest.json` | run ID, mode (`full` / `stage1_only`), git SHA + dirty flag, command, provider, model, fallback model + whether it was used, prompt version, flag-rule version, SHA-256 of `data.csv` and of `labeler-inputs/`, row count, start/end timestamps, wall time, Python version |
+| `decisions.jsonl` | one line per post: id, category, source, expected, predicted, Stage 1 signals + flag reasons + skip reason, whether it reached Stage 2, the full Stage 2 JSON (incl. rationale), model used, cache hit, attempts, latency per stage, tokens, errors |
+| `metrics.json` | confusion matrix; accuracy / precision / recall / F1 overall and per category; % reaching Stage 2 and skip-rule counts; latency p50/p95 per stage; peak memory (`tracemalloc`); API calls + tokens; est. $ per 1M posts at paid rates (rates and their source copied in) |
+| `errors.csv` | every FP and FN (plus load errors) with signals, Stage 2 verdicts and rationale |
+
+**Rules**
+- `cache/` and `results/runs/` are committed. The LLM cache is keyed by source id + model + prompt version
+  + a fingerprint of the post content (so editing a synthetic row invalidates its entry). It stores the
+  raw response, parsed verdict, tokens and the original call latency, so a cached run reports the same
+  numbers without an API key. Errors are never cached.
+- Posts that fail to load (e.g. deleted) are recorded in `decisions.jsonl` and `errors.csv` with the error
+  and left out of the metrics, never silently dropped. `metrics.json` reports how many there were.
+- Every policy / prompt / flag-rule / term-list change bumps `PROMPT_VERSION` or `FLAG_RULE_VERSION`, gets a
+  run before and after, and an entry in `results/ITERATION_LOG.md`: what changed, why (link the error row
+  that prompted it), run IDs before and after, metric deltas (`python -m scripts.compare_runs A B`).
+  Plan §2 stays in sync.
+- `scripts/make_figures.py` reads **only** saved runs (it never calls the labeler) and writes PNGs to
+  `results/figures/`: confusion matrix, per-category FP/FN, Stage-1-only vs full ablation, latency by
+  stage, precision/recall across iteration runs.
+- `scripts/explain.py <id>` pretty-prints one post's decision trail from the latest run (video demo).
+- Paid-rate assumptions live in `results/paid_rates.json` (source URL + retrieval date).
+
 ---
 
 ## 7. Ethics notes (for report + video)
@@ -248,12 +287,12 @@ pre-adjudication agreement (Cohen's κ).
 - [x] **M0 setup:** `.env` (Bluesky + Gemini key), venv, `python get_post_test.py` works
 - [x] **M1 loader:** `Post` model, URL + row loaders, image fetch; 3 sample rows load
 - [x] **M2 stage 1:** signal functions + flag rule + pytest tests
-- [ ] **M3 stage 2:** LLM judge, JSON parsing, cache, logging
-- [ ] **M4 wiring:** `policy_proposal_labeler.py`; seed `data.csv` with ~10 rows; end-to-end run ← **Wednesday version**
-- [ ] **M5 eval:** `evaluate.py` with metrics, ablation, efficiency, error report
+- [x] **M3 stage 2:** LLM judge, JSON parsing, cache, logging
+- [ ] **M4 wiring:** `policy_proposal_labeler.py` ✓; end-to-end run ✓; seed `data.csv` with ~10 rows (5 so far) ← **Wednesday version**
+- [x] **M5 eval:** `evaluate.py` with metrics, ablation, efficiency, error report
 - [ ] **M6 dataset:** scale `data.csv` to ~150; annotation + agreement
 - [ ] **M7 iterate:** tune flag rule + prompt from error analysis; log each change in §2
-- [ ] **M8 deliverables:** README (team, files, run steps), 2-page report, video + slides
+- [ ] **M8 deliverables:** README (team, files, run steps), 2-page report, video + slides; `docs/TEAM_HANDOFF.md` generated from §6.1 artifacts
 
 ## 9. Deliverables checklist (Gradescope)
 - [ ] `policy_proposal_labeler.py`, `data.csv`, all supporting files

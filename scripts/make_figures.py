@@ -1,0 +1,254 @@
+"""Build the report figures from saved runs only (plan §6.1). Never calls the labeler.
+
+    python -m scripts.make_figures                 # latest full run
+    python -m scripts.make_figures --run <run_id>  # a specific full run
+
+Writes PNGs to results/figures/ plus SOURCES.json, which records the run IDs
+behind each figure so the report can cite them.
+"""
+
+import argparse
+import json
+import sys
+from pathlib import Path
+from typing import List
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402  (backend must be set first)
+
+from labeler.run_artifacts import (  # noqa: E402
+    MANIFEST_FILE,
+    METRICS_FILE,
+    MODE_FULL,
+    RUNS_DIR,
+    latest_run,
+    list_runs,
+    read_json,
+)
+
+FIGURES_DIR = Path("results/figures")
+
+# Reference palette (dataviz skill), light mode. Categorical slots in fixed order.
+SURFACE = "#fcfcfb"
+INK = "#0b0b0b"
+INK_SECONDARY = "#52514e"
+GRID = "#e4e3df"
+SERIES = ["#2a78d6", "#eb6834", "#1baf7a"]  # blue, orange, aqua (validated; aqua needs direct labels)
+BLUE_RAMP = ["#cde2fb", "#9ec5f4", "#6da7ec", "#3987e5", "#256abf", "#184f95", "#104281"]
+BAR_GAP = 2  # px of surface between adjacent fills
+DPI = 200
+
+
+def apply_style() -> None:
+    """Recessive axes and grid, ink-colored text, a light surface."""
+    plt.rcParams.update({
+        "figure.facecolor": SURFACE, "axes.facecolor": SURFACE, "savefig.facecolor": SURFACE,
+        "axes.edgecolor": GRID, "axes.labelcolor": INK_SECONDARY, "axes.titlecolor": INK,
+        "axes.titlesize": 12, "axes.titleweight": "bold", "axes.titlelocation": "left",
+        "axes.spines.top": False, "axes.spines.right": False,
+        "xtick.color": INK_SECONDARY, "ytick.color": INK_SECONDARY, "text.color": INK,
+        "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.8,
+        "font.size": 10, "legend.frameon": False,
+    })
+
+
+def subtitle(axis, text: str) -> None:
+    """Small secondary-ink line under the title naming the source run."""
+    axis.text(0, 1.02, text, transform=axis.transAxes, fontsize=8, color=INK_SECONDARY, va="bottom")
+
+
+def save(figure, name: str) -> Path:
+    path = FIGURES_DIR / name
+    figure.tight_layout()
+    figure.savefig(path, dpi=DPI)
+    plt.close(figure)
+    return path
+
+
+# ---------------------------------------------------------------------------
+# Figures
+# ---------------------------------------------------------------------------
+
+
+def confusion_matrix(metrics: dict, run_id: str) -> Path:
+    """2x2 counts, single-hue sequential shading, every cell labeled."""
+    overall = metrics["overall"]
+    cells = [[overall["tp"], overall["fn"]], [overall["fp"], overall["tn"]]]
+    peak = max(max(row) for row in cells) or 1
+    figure, axis = plt.subplots(figsize=(4.6, 4.0))
+    axis.grid(False)
+    for row, values in enumerate(cells):
+        for column, value in enumerate(values):
+            step = round(value / peak * (len(BLUE_RAMP) - 1))
+            axis.add_patch(plt.Rectangle((column, 1 - row), 1, 1, facecolor=BLUE_RAMP[step],
+                                         edgecolor=SURFACE, linewidth=BAR_GAP))
+            label_color = "white" if step >= 4 else INK
+            name = [["TP", "FN"], ["FP", "TN"]][row][column]
+            axis.text(column + 0.5, 1.5 - row, f"{value}\n{name}", ha="center", va="center",
+                      fontsize=13, color=label_color, fontweight="bold")
+    axis.set_xlim(0, 2), axis.set_ylim(0, 2)
+    axis.set_xticks([0.5, 1.5], ["labeled", "not labeled"])
+    axis.set_yticks([1.5, 0.5], ["should label", "should not"])
+    axis.set_xlabel("predicted"), axis.set_ylabel("expected")
+    axis.spines[:].set_visible(False)
+    axis.set_title("Confusion matrix (full pipeline)", pad=18)
+    subtitle(axis, f"run {run_id} · n={overall['n']}")
+    return save(figure, "confusion_matrix.png")
+
+
+def errors_by_category(metrics: dict, run_id: str) -> Path:
+    """FP and FN counts per category: which hard negatives fool the labeler."""
+    categories = list(metrics["per_category"])
+    fps = [metrics["per_category"][c]["fp"] for c in categories]
+    fns = [metrics["per_category"][c]["fn"] for c in categories]
+    positions = range(len(categories))
+    height = 0.38
+    figure, axis = plt.subplots(figsize=(7, 0.55 * len(categories) + 1.6))
+    axis.grid(axis="y", visible=False)
+    fp_bars = axis.barh([p - height / 2 for p in positions], fps, height, color=SERIES[1],
+                        edgecolor=SURFACE, linewidth=BAR_GAP, label="false positives")
+    fn_bars = axis.barh([p + height / 2 for p in positions], fns, height, color=SERIES[0],
+                        edgecolor=SURFACE, linewidth=BAR_GAP, label="false negatives")
+    for bars, values in ((fp_bars, fps), (fn_bars, fns)):
+        for bar, value in zip(bars, values):
+            axis.text(bar.get_width() + 0.05, bar.get_y() + bar.get_height() / 2, str(value),
+                      va="center", fontsize=8, color=INK_SECONDARY)
+    axis.set_yticks(list(positions), categories)
+    axis.invert_yaxis()
+    axis.set_xlim(0, max(fps + fns + [1]) * 1.15 + 0.5)
+    axis.xaxis.get_major_locator().set_params(integer=True)
+    axis.set_xlabel("posts")
+    axis.legend(loc="lower right")
+    axis.set_title("Errors by category", pad=18)
+    subtitle(axis, f"run {run_id} · counts per data.csv category")
+    return save(figure, "errors_by_category.png")
+
+
+def ablation(metrics: dict, run_id: str) -> Path:
+    """Stage 1 alone vs the full pipeline on precision, recall, F1 (same posts, same run)."""
+    names = ["precision", "recall", "f1"]
+    stage1 = [metrics["ablation_stage1_only"]["overall"][n] for n in names]
+    full = [metrics["overall"][n] for n in names]
+    width = 0.36
+    figure, axis = plt.subplots(figsize=(6, 3.8))
+    axis.grid(axis="x", visible=False)
+    groups = [(stage1, "Stage 1 only", SERIES[1], -width / 2), (full, "full pipeline", SERIES[0], width / 2)]
+    for values, label, color, offset in groups:
+        bars = axis.bar([i + offset for i in range(len(names))], [v or 0 for v in values], width,
+                        color=color, edgecolor=SURFACE, linewidth=BAR_GAP, label=label)
+        for bar, value in zip(bars, values):
+            text = "n/a" if value is None else f"{value:.2f}"
+            axis.annotate(text, (bar.get_x() + bar.get_width() / 2, bar.get_height()), xytext=(0, 3),
+                          textcoords="offset points", ha="center", fontsize=8, color=INK_SECONDARY)
+    axis.set_xticks(range(len(names)), ["precision", "recall", "F1"])
+    axis.set_ylim(0, 1.12)
+    axis.legend(loc="upper center", bbox_to_anchor=(0.5, -0.1), ncol=2)
+    axis.set_title("What the LLM adds (ablation)", pad=18)
+    reached = metrics["funnel"]["pct_reaching_stage2"]
+    subtitle(axis, f"run {run_id} · Stage 1 only = every Stage 1 flag labeled · {reached}% of posts reached Stage 2")
+    return save(figure, "ablation_stage1_vs_full.png")
+
+
+STAGE_NAMES = {"load": "load post", "stage1": "Stage 1", "stage2": "Stage 2 (this run)",
+               "llm_call": "LLM call (uncached)"}
+
+
+def latency_by_stage(metrics: dict, run_id: str) -> Path:
+    """p50 / p95 per stage on a log axis (Stage 1 is ~10^5x faster than the LLM)."""
+    stages = [s for s in STAGE_NAMES if s in metrics["latency_s"]]
+    p50 = [metrics["latency_s"][s]["p50"] for s in stages]
+    p95 = [metrics["latency_s"][s]["p95"] for s in stages]
+    height = 0.38
+    figure, axis = plt.subplots(figsize=(7, 0.7 * len(stages) + 1.6))
+    axis.grid(axis="y", visible=False)
+    for values, label, color, offset in ((p50, "p50", SERIES[0], -height / 2), (p95, "p95", SERIES[1], height / 2)):
+        bars = axis.barh([i + offset for i in range(len(stages))], values, height, color=color,
+                         edgecolor=SURFACE, linewidth=BAR_GAP, label=label)
+        for bar, value in zip(bars, values):
+            axis.text(bar.get_width() * 1.15, bar.get_y() + bar.get_height() / 2, format_seconds(value),
+                      va="center", fontsize=8, color=INK_SECONDARY)
+    axis.set_xscale("log")
+    axis.set_xlim(min(v for v in p50 + p95 if v) / 3, max(p95) * 20)
+    axis.set_yticks(range(len(stages)), [STAGE_NAMES[s] for s in stages])
+    axis.invert_yaxis()
+    axis.set_xlabel("seconds per post (log scale)")
+    axis.legend(loc="lower right")
+    axis.set_title("Latency by stage", pad=18)
+    subtitle(axis, f"run {run_id} · LLM call = original API latency, also known for cache hits")
+    return save(figure, "latency_by_stage.png")
+
+
+def format_seconds(value: float) -> str:
+    return f"{value * 1000:.2g} ms" if value < 1 else f"{value:.1f} s"
+
+
+def iteration_trend(runs: List[Path]) -> Path:
+    """Precision and recall across full runs, oldest to newest (the iteration story)."""
+    labels, precision, recall = [], [], []
+    for run in runs:
+        metrics = read_json(run / METRICS_FILE)
+        labels.append(run.name.split("_", 1)[1] if "_" in run.name else run.name)
+        precision.append(metrics["overall"]["precision"])
+        recall.append(metrics["overall"]["recall"])
+    figure, axis = plt.subplots(figsize=(max(5.5, 1.1 * len(runs) + 3), 3.8))
+    axis.grid(axis="x", visible=False)
+    positions = list(range(len(runs)))
+    for values, label, color in ((precision, "precision", SERIES[0]), (recall, "recall", SERIES[1])):
+        points = [(p, v) for p, v in zip(positions, values) if v is not None]
+        if points:
+            xs, ys = zip(*points)
+            axis.plot(xs, ys, color=color, linewidth=2, marker="o", markersize=8,
+                      markeredgecolor=SURFACE, markeredgewidth=2, label=label)
+            axis.annotate(f"{label} {ys[-1]:.2f}", (xs[-1], ys[-1]), xytext=(8, 0), textcoords="offset points",
+                          va="center", fontsize=8, color=INK_SECONDARY)
+    axis.set_xticks(positions, labels, rotation=20 if len(runs) > 4 else 0, ha="right" if len(runs) > 4 else "center")
+    axis.set_xlim(-0.5, len(runs) - 0.5 + 0.8)
+    axis.set_ylim(0, 1.08)
+    axis.axhline(0.9, color=GRID, linewidth=1, linestyle="--")
+    axis.text(-0.45, 0.91, "A2 precision target 0.90", fontsize=7, color=INK_SECONDARY)
+    axis.axhline(0.75, color=GRID, linewidth=1, linestyle=":")
+    axis.text(-0.45, 0.76, "A2 recall target 0.75", fontsize=7, color=INK_SECONDARY)
+    axis.legend(loc="lower left")
+    axis.set_title("Precision and recall across iterations", pad=18)
+    subtitle(axis, f"{len(runs)} full run(s), see results/ITERATION_LOG.md")
+    return save(figure, "iteration_precision_recall.png")
+
+
+# ---------------------------------------------------------------------------
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Build report figures from saved runs.")
+    parser.add_argument("--run", help="full run to plot (default: latest full run)")
+    return parser.parse_args()
+
+
+def main() -> None:
+    args = parse_args()
+    run_dir = RUNS_DIR / args.run if args.run else latest_run(mode=MODE_FULL)
+    if run_dir is None or not (run_dir / MANIFEST_FILE).is_file():
+        sys.exit("No full run found. Run `python evaluate.py --label <label>` first.")
+    if read_json(run_dir / MANIFEST_FILE)["mode"] != MODE_FULL:
+        sys.exit(f"{run_dir.name} is not a full-pipeline run.")
+    FIGURES_DIR.mkdir(parents=True, exist_ok=True)
+    apply_style()
+
+    metrics, run_id = read_json(run_dir / METRICS_FILE), run_dir.name
+    full_runs = list_runs(mode=MODE_FULL)
+    full_runs = full_runs[: full_runs.index(run_dir) + 1] if run_dir in full_runs else full_runs
+    outputs = {
+        confusion_matrix(metrics, run_id).name: [run_id],
+        errors_by_category(metrics, run_id).name: [run_id],
+        ablation(metrics, run_id).name: [run_id],
+        latency_by_stage(metrics, run_id).name: [run_id],
+        iteration_trend(full_runs).name: [run.name for run in full_runs],
+    }
+    (FIGURES_DIR / "SOURCES.json").write_text(json.dumps(outputs, indent=2) + "\n")
+    for name, runs in outputs.items():
+        print(f"{FIGURES_DIR / name}  <- {', '.join(runs)}")
+
+
+if __name__ == "__main__":
+    main()

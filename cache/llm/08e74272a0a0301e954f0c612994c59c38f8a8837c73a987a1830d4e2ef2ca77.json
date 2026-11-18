@@ -1,0 +1,23 @@
+{
+  "created_at": "2026-11-18T18:54:57+00:00",
+  "fallback_used": true,
+  "input_tokens": 1704,
+  "judgment": {
+    "claims_endorsement": true,
+    "confidence": 1.0,
+    "depicts_political_figure": true,
+    "figure_name": "Elizabeth Warren",
+    "financial_ask": true,
+    "likely_manipulated_or_fabricated": true,
+    "rationale": "The image features a fabricated live broadcast graphic impersonating 'NEWS 24' with Elizabeth Warren's photo to promote a cryptocurrency token presale. The post and image include a clear financial ask, instructing users to send ETH to a specific address and visit a scam URL while claiming the politician backs the coin."
+  },
+  "llm_latency_s": 20.553,
+  "model_requested": "gemini-3.8-flash",
+  "model_used": "gemini-3.5-flash-lite",
+  "output_tokens": 138,
+  "prompt_version": "v1",
+  "provider": "gemini",
+  "raw_text": "{\n  \"depicts_political_figure\": true,\n  \"figure_name\": \"Elizabeth Warren\",\n  \"likely_manipulated_or_fabricated\": true,\n  \"financial_ask\": true,\n  \"claims_endorsement\": true,\n  \"confidence\": 1.0,\n  \"rationale\": \"The image features a fabricated live broadcast graphic impersonating 'NEWS 24' with Elizabeth Warren's photo to promote a cryptocurrency token presale. The post and image include a clear financial ask, instructing users to send ETH to a specific address and visit a scam URL while claiming the politician backs the coin.\"\n}",
+  "source_id": "syn-001",
+  "thought_tokens": 0
+}

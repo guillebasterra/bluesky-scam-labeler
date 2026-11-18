@@ -11,6 +11,9 @@ from typing import List, Optional
 from labeler.lexicon import Lexicon, normalize
 from labeler.loader import Post
 
+# Bump on any change to the flag rule, scope rules or term lists (log it in results/ITERATION_LOG.md).
+FLAG_RULE_VERSION = "v1"
+
 # Scope rules (plan §2): criterion 1 needs a synthetic likeness in an image,
 # and we only handle images, so a post with no image can never qualify.
 SKIP_NO_IMAGE = "no-image"

@@ -14,3 +14,11 @@ CS 5342 Assignment 3: a Bluesky labeler for political deepfake investment scams.
   - Use placeholder wallet addresses and dead domains in synthetic data.
 - Style is graded: small helper functions, docstrings, meaningful names, pytest tests for signal logic.
 - When we change something from the A2 policy, add it to §2 of the implementation plan.
+
+## Evidence & reproducibility (plan §6.1)
+Goal: the team writes the report and the handoff from saved artifacts, without ever rerunning anything.
+- Every eval run writes a **committed** folder `results/runs/<YYYYMMDD-HHMM>_<label>/` (`manifest.json`, `decisions.jsonl`, `metrics.json`, `errors.csv`). Never edit or delete a run folder. Commit it together with the code change it measures.
+- `cache/` is committed, so LLM results reproduce without an API key. Never hand-edit it.
+- Any change to the policy, prompt, flag rule or term lists: bump `PROMPT_VERSION` (`labeler/llm_judge.py`) or `FLAG_RULE_VERSION` (`labeler/signals.py`), do a run before and after, add an entry to `results/ITERATION_LOG.md`, and keep plan §2 in sync.
+- Figures come only from saved runs (`scripts/make_figures.py`), never from ad-hoc runs. Every number in the report cites a run ID.
+- Commit eval runs from a clean tree, because `manifest.json` records the git SHA and whether the tree was dirty.
