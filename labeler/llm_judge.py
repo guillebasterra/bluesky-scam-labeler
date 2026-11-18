@@ -5,21 +5,24 @@ local Ollama as the free/unlimited alternative). Results are cached on disk
 (`labeler/cache.py`) so every post is judged at most once per model and prompt
 version, and a cached run reproduces without an API key.
 
-Failures never silently drop a post: 429/5xx are retried with backoff, then
-the fallback model is tried; if everything fails the result carries an
-`error` and the pipeline applies no label.
+Free-tier safety: calls are paced under LLM_MAX_RPM and counted per day in
+cache/usage.json. Failures never silently drop a post: 429/5xx are retried
+with backoff (then a fallback model, if configured). A 429 that persists
+raises QuotaExhausted so the caller can stop cleanly or switch provider;
+any other failure gives a result with `error` set and no label.
 """
 
 import json
 import logging
 import os
 import time
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
 from typing import Callable, List, Optional, Tuple
 
 from labeler.cache import JudgmentCache, cache_key
-from labeler.loader import MAX_IMAGES, Post
+from labeler.loader import MAX_IMAGES, Post, image_mime_type  # noqa: F401 (re-exported)
+from labeler.usage import DEFAULT_MAX_RPM, DailyUsage, RateLimiter
 
 logger = logging.getLogger(__name__)
 
@@ -28,10 +31,10 @@ PROMPT_VERSION = "v1"
 
 PROVIDER_GEMINI = "gemini"
 PROVIDER_OLLAMA = "ollama"
-DEFAULT_GEMINI_MODEL = "gemini-3.8-flash"
-DEFAULT_GEMINI_FALLBACK = "gemini-3.5-flash-lite"
+DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite"  # one model for all evaluated runs (plan §2)
+DEFAULT_GEMINI_FALLBACK = None  # a second Gemini model would mix models within a run
 DEFAULT_OLLAMA_MODEL = "qwen2.5vl:7b"
-GEMINI_THINKING_LEVEL = "LOW"  # 3.8 Flash thinks by default; low keeps latency down
+GEMINI_THINKING_LEVEL = "LOW"  # thinking models (e.g. 3.8 Flash) think by default; low keeps latency down
 
 REQUEST_TIMEOUT_SECONDS = 60
 TIMEOUT_STATUS_CODE = 504  # client-side timeouts are reported (and retried) like a gateway timeout
@@ -39,6 +42,7 @@ RETRYABLE_STATUS_CODES = {429, 500, 503, 504}
 DAILY_QUOTA_MARKERS = ("perday", "per day", "daily")
 MAX_ATTEMPTS_PER_MODEL = 3
 BACKOFF_SECONDS = 2.0
+RATE_LIMIT_BACKOFF_SECONDS = 15.0  # 429s back off longer: per-minute windows need time to clear
 
 CRITERIA_FIELDS = (
     "depicts_political_figure",
@@ -117,12 +121,41 @@ class BackendError(Exception):
         return self.code == 429 and any(marker.replace(" ", "") in message for marker in DAILY_QUOTA_MARKERS)
 
 
-class CallFailed(Exception):
-    """Every model and attempt failed."""
+@dataclass
+class CallStats:
+    """Counts and timing for the provider calls behind one judgment."""
 
-    def __init__(self, message: str, attempts: int):
+    attempts: int = 0
+    attempt_latencies_s: List[float] = field(default_factory=list)  # pure API time of every attempt
+    backoff_s: float = 0.0  # sleeps between retries
+    pacing_wait_s: float = 0.0  # waits imposed by the RPM limiter
+
+    @property
+    def retry_overhead_s(self) -> float:
+        """Time lost to failed attempts and backoff (excludes the successful call and pacing)."""
+        failed = sum(self.attempt_latencies_s[:-1]) if self.attempt_latencies_s else 0.0
+        return failed + self.backoff_s
+
+
+class CallFailed(Exception):
+    """Every model and attempt failed with a non-quota error."""
+
+    def __init__(self, message: str, stats: CallStats):
         super().__init__(message)
-        self.attempts = attempts
+        self.stats = stats
+
+
+class QuotaExhausted(Exception):
+    """The provider's quota is used up (a 429 that persisted after backoff, or a daily cap).
+
+    Raised instead of returning "no label", so the caller can stop cleanly (the
+    next run resumes from cache) or switch to another provider and say so.
+    """
+
+    def __init__(self, message: str, provider: str, model: str):
+        super().__init__(message)
+        self.provider = provider
+        self.model = model
 
 
 @dataclass
@@ -138,7 +171,13 @@ class ModelResponse:
 
 @dataclass
 class JudgeResult:
-    """Stage 2 outcome for one post, with everything the eval needs to report."""
+    """Stage 2 outcome for one post, with everything the eval needs to report.
+
+    `model_used` is the model that actually answered; the cache is keyed by it.
+    Timing fields describe the original call, so they are also known on cache hits:
+    `call_latency_s` is the pure API time of the successful attempt, and retry
+    overhead (failed attempts + backoff) and RPM pacing waits are kept separately.
+    """
 
     judgment: Optional[dict]
     provider: str
@@ -148,7 +187,11 @@ class JudgeResult:
     cache_hit: bool = False
     fallback_used: bool = False
     attempts: int = 0  # provider calls made in *this* run (0 on a cache hit)
-    llm_latency_s: Optional[float] = None  # latency of the original call (also on cache hits)
+    call_latency_s: Optional[float] = None
+    attempt_latencies_s: List[float] = field(default_factory=list)
+    retry_overhead_s: float = 0.0
+    pacing_wait_s: float = 0.0
+    total_latency_s: Optional[float] = None  # call + retry overhead + pacing
     input_tokens: int = 0
     output_tokens: int = 0
     thought_tokens: int = 0
@@ -221,17 +264,6 @@ def parse_judgment(text: str) -> dict:
 def meets_all_criteria(judgment: dict) -> bool:
     """The label decision: all four criteria true."""
     return all(judgment[field_name] for field_name in CRITERIA_FIELDS)
-
-
-def image_mime_type(image: bytes) -> str:
-    """Sniff an image's MIME type from its magic bytes (CDN images are JPEG)."""
-    if image.startswith(b"\x89PNG"):
-        return "image/png"
-    if image.startswith(b"GIF8"):
-        return "image/gif"
-    if image[:4] == b"RIFF" and image[8:12] == b"WEBP":
-        return "image/webp"
-    return "image/jpeg"
 
 
 # ---------------------------------------------------------------------------
@@ -320,12 +352,19 @@ class OllamaBackend:
 
 
 # ---------------------------------------------------------------------------
-# Judge: cache + retries + fallback around a backend
+# Judge: cache + pacing + retries + fallback around a backend
 # ---------------------------------------------------------------------------
+
+# Fields of a cached entry that describe the original call (restored on cache hits).
+CACHED_RESULT_FIELDS = (
+    "judgment", "provider", "model_requested", "model_used", "prompt_version", "fallback_used",
+    "call_latency_s", "attempt_latencies_s", "retry_overhead_s", "pacing_wait_s", "total_latency_s",
+    "input_tokens", "output_tokens", "thought_tokens", "raw_text",
+)
 
 
 class Judge:
-    """Judge posts with a backend, caching results and retrying/falling back on errors."""
+    """Judge posts with one backend: cache first, then paced calls with retries and fallback."""
 
     def __init__(
         self,
@@ -333,8 +372,11 @@ class Judge:
         model: str,
         fallback_model: Optional[str] = None,
         cache: Optional[JudgmentCache] = None,
+        rate_limiter: Optional[RateLimiter] = None,
+        usage: Optional[DailyUsage] = None,
         max_attempts: int = MAX_ATTEMPTS_PER_MODEL,
         backoff_s: float = BACKOFF_SECONDS,
+        rate_limit_backoff_s: float = RATE_LIMIT_BACKOFF_SECONDS,
         sleep: Callable[[float], None] = time.sleep,
         clock: Callable[[], float] = time.perf_counter,
     ):
@@ -342,8 +384,11 @@ class Judge:
         self.model = model
         self.fallback_model = fallback_model
         self.cache = cache
+        self.rate_limiter = rate_limiter
+        self.usage = usage
         self.max_attempts = max_attempts
         self.backoff_s = backoff_s
+        self.rate_limit_backoff_s = rate_limit_backoff_s
         self.sleep = sleep
         self.clock = clock
 
@@ -351,37 +396,48 @@ class Judge:
     def provider(self) -> str:
         return self.backend.provider
 
+    @property
+    def models(self) -> List[str]:
+        """Models in the order they are tried."""
+        return [self.model] + ([self.fallback_model] if self.fallback_model else [])
+
     @classmethod
-    def from_env(cls, cache: Optional[JudgmentCache] = None) -> "Judge":
-        """Build the judge configured in .env (LLM_PROVIDER, LLM_MODEL, LLM_FALLBACK_MODEL...)."""
-        provider = os.getenv("LLM_PROVIDER", PROVIDER_GEMINI).strip().lower()
+    def from_env(cls, provider: Optional[str] = None, cache: Optional[JudgmentCache] = None,
+                 usage: Optional[DailyUsage] = None) -> "Judge":
+        """Build a judge from .env: LLM_PROVIDER (or `provider`), LLM_MODEL, LLM_FALLBACK_MODEL, LLM_MAX_RPM."""
+        provider = (provider or os.getenv("LLM_PROVIDER") or PROVIDER_GEMINI).strip().lower()
         cache = cache if cache is not None else JudgmentCache()
+        usage = usage if usage is not None else DailyUsage()
         if provider == PROVIDER_OLLAMA:
-            return cls(OllamaBackend(), os.getenv("OLLAMA_MODEL", DEFAULT_OLLAMA_MODEL), cache=cache)
+            return cls(OllamaBackend(), os.getenv("OLLAMA_MODEL") or DEFAULT_OLLAMA_MODEL, cache=cache, usage=usage)
         if provider != PROVIDER_GEMINI:
-            raise ValueError(f"Unknown LLM_PROVIDER {provider!r} (use gemini or ollama)")
+            raise ValueError(f"Unknown LLM provider {provider!r} (use gemini or ollama)")
+        max_rpm = float(os.getenv("LLM_MAX_RPM") or DEFAULT_MAX_RPM)
         return cls(
             GeminiBackend(os.getenv("GEMINI_API_KEY")),
-            model=os.getenv("LLM_MODEL", DEFAULT_GEMINI_MODEL),
-            fallback_model=os.getenv("LLM_FALLBACK_MODEL", DEFAULT_GEMINI_FALLBACK) or None,
+            model=os.getenv("LLM_MODEL") or DEFAULT_GEMINI_MODEL,
+            fallback_model=os.getenv("LLM_FALLBACK_MODEL") or DEFAULT_GEMINI_FALLBACK,
             cache=cache,
+            rate_limiter=RateLimiter(max_rpm),
+            usage=usage,
         )
 
     def judge(self, post: Post) -> JudgeResult:
-        """Return the cached judgment, or call the model (with retries and fallback)."""
-        key = cache_key(post, self.model, PROMPT_VERSION)
-        cached = self.cache.get(key) if self.cache else None
-        if cached is not None:
-            return self.result_from_cache(cached)
+        """Return a cached judgment, or call the model(s).
 
-        start = self.clock()
+        Raises QuotaExhausted when the quota is used up; any other failure
+        becomes a result with `error` set (and no label).
+        """
+        cached = self.lookup_cache(post)
+        if cached is not None:
+            return cached
+
+        stats, start = CallStats(), self.clock()
         try:
-            response, attempts, fallback_used = self.call_with_fallback(build_prompt(post), post.images[:MAX_IMAGES])
+            response, fallback_used = self.call_with_fallback(build_prompt(post), post.images[:MAX_IMAGES], stats)
         except CallFailed as failure:
             logger.error("Stage 2 failed for %s: %s", post.source_id, failure)
-            return self.error_result(str(failure), attempts=failure.attempts)
-        latency = self.clock() - start
-
+            return self.error_result(str(failure), stats, self.clock() - start)
         result = JudgeResult(
             judgment=None,
             provider=self.provider,
@@ -389,8 +445,12 @@ class Judge:
             model_used=response.model,
             prompt_version=PROMPT_VERSION,
             fallback_used=fallback_used,
-            attempts=attempts,
-            llm_latency_s=round(latency, 3),
+            attempts=stats.attempts,
+            call_latency_s=round(stats.attempt_latencies_s[-1], 3),
+            attempt_latencies_s=[round(seconds, 3) for seconds in stats.attempt_latencies_s],
+            retry_overhead_s=round(stats.retry_overhead_s, 3),
+            pacing_wait_s=round(stats.pacing_wait_s, 3),
+            total_latency_s=round(self.clock() - start, 3),
             input_tokens=response.input_tokens,
             output_tokens=response.output_tokens,
             thought_tokens=response.thought_tokens,
@@ -403,68 +463,76 @@ class Judge:
             result.error = f"parse: {error}"
             return result  # not cached: a rerun may succeed
         if self.cache:
-            self.cache.put(key, self.cache_entry(post, result))
+            self.cache.put(cache_key(post, response.model, PROMPT_VERSION), self.cache_entry(post, result))
         return result
 
-    def call_with_fallback(self, prompt: str, images: List[bytes]) -> Tuple[ModelResponse, int, bool]:
-        """Try the primary model, then the fallback. Returns (response, attempts, fallback_used)."""
-        models = [self.model] + ([self.fallback_model] if self.fallback_model else [])
-        attempts, errors = 0, []
-        for index, model in enumerate(models):
-            response, used, error = self.call_with_retries(model, prompt, images)
-            attempts += used
+    def lookup_cache(self, post: Post) -> Optional[JudgeResult]:
+        """A cached verdict from any of this judge's models (primary first), keyed by answering model."""
+        if not self.cache:
+            return None
+        for model in self.models:
+            entry = self.cache.get(cache_key(post, model, PROMPT_VERSION))
+            if entry is not None:
+                return JudgeResult(**{key: entry[key] for key in CACHED_RESULT_FIELDS}, cache_hit=True)
+        return None
+
+    def call_with_fallback(self, prompt: str, images: List[bytes], stats: CallStats) -> Tuple[ModelResponse, bool]:
+        """Try each model in turn. Returns (response, fallback_used).
+
+        Raises QuotaExhausted if every model ended on a 429, CallFailed otherwise.
+        """
+        errors = []
+        for index, model in enumerate(self.models):
+            response, error = self.call_with_retries(model, prompt, images, stats)
             if response is not None:
-                return response, attempts, index > 0
-            errors.append(f"{model}: {error}")
-            if index + 1 < len(models):
-                logger.warning("Falling back from %s to %s: %s", model, models[index + 1], error)
-        raise CallFailed("; ".join(errors), attempts)
+                return response, index > 0
+            errors.append((model, error))
+            if index + 1 < len(self.models):
+                logger.warning("Falling back from %s to %s: %s", model, self.models[index + 1], error)
+        summary = "; ".join(f"{model}: {error}" for model, error in errors)
+        if all(error.code == 429 for _model, error in errors):
+            raise QuotaExhausted(summary, self.provider, errors[-1][0])
+        raise CallFailed(summary, stats)
 
     def call_with_retries(
-        self, model: str, prompt: str, images: List[bytes]
-    ) -> Tuple[Optional[ModelResponse], int, Optional[BackendError]]:
-        """Call one model, retrying retryable errors with exponential backoff."""
-        last_error = None
+        self, model: str, prompt: str, images: List[bytes], stats: CallStats
+    ) -> Tuple[Optional[ModelResponse], Optional[BackendError]]:
+        """Call one model (paced, counted), retrying retryable errors with exponential backoff."""
         for attempt in range(self.max_attempts):
+            if self.rate_limiter:
+                stats.pacing_wait_s += self.rate_limiter.wait()
+            start = self.clock()
             try:
-                return self.backend.generate(model, prompt, images), attempt + 1, None
+                response = self.backend.generate(model, prompt, images)
             except BackendError as error:
-                last_error = error
+                self.count_attempt(model, stats, self.clock() - start)
                 if not error.retryable or attempt + 1 == self.max_attempts:
-                    return None, attempt + 1, error
-                delay = self.backoff_s * 2**attempt
+                    return None, error
+                base = self.rate_limit_backoff_s if error.code == 429 else self.backoff_s
+                delay = base * 2**attempt
                 logger.warning("%s returned %s; retrying in %.0fs", model, error.code, delay)
                 self.sleep(delay)
-        return None, self.max_attempts, last_error
+                stats.backoff_s += delay
+                continue
+            self.count_attempt(model, stats, self.clock() - start)
+            return response, None
+        raise AssertionError("unreachable")  # pragma: no cover
 
-    def result_from_cache(self, entry: dict) -> JudgeResult:
-        """Rebuild a result from a cache entry (tokens and latency of the original call)."""
-        return JudgeResult(
-            judgment=entry["judgment"],
-            provider=entry["provider"],
-            model_requested=entry["model_requested"],
-            model_used=entry["model_used"],
-            prompt_version=entry["prompt_version"],
-            cache_hit=True,
-            fallback_used=entry["fallback_used"],
-            attempts=0,
-            llm_latency_s=entry["llm_latency_s"],
-            input_tokens=entry["input_tokens"],
-            output_tokens=entry["output_tokens"],
-            thought_tokens=entry["thought_tokens"],
-            raw_text=entry["raw_text"],
-        )
+    def count_attempt(self, model: str, stats: CallStats, seconds: float) -> None:
+        """Record one API attempt: its pure latency, and the daily usage counter."""
+        stats.attempts += 1
+        stats.attempt_latencies_s.append(seconds)
+        if self.usage:
+            self.usage.record(self.provider, model)
 
     def cache_entry(self, post: Post, result: JudgeResult) -> dict:
-        """What gets committed to cache/: the verdict plus provenance."""
-        entry = result.to_dict()
-        for transient in ("cache_hit", "attempts", "error"):
-            entry.pop(transient)
-        entry["source_id"] = post.source_id
+        """What gets committed to cache/: the verdict, the answering model, and call timing."""
+        entry = {key: getattr(result, key) for key in CACHED_RESULT_FIELDS}
+        entry["first_source_id"] = post.source_id
         entry["created_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
         return entry
 
-    def error_result(self, message: str, attempts: int) -> JudgeResult:
+    def error_result(self, message: str, stats: CallStats, total_seconds: float) -> JudgeResult:
         """A failed judgment: no verdict, so the pipeline applies no label."""
         return JudgeResult(
             judgment=None,
@@ -472,6 +540,10 @@ class Judge:
             model_requested=self.model,
             model_used=None,
             prompt_version=PROMPT_VERSION,
-            attempts=attempts,
+            attempts=stats.attempts,
+            attempt_latencies_s=[round(seconds, 3) for seconds in stats.attempt_latencies_s],
+            retry_overhead_s=round(stats.retry_overhead_s, 3),
+            pacing_wait_s=round(stats.pacing_wait_s, 3),
+            total_latency_s=round(total_seconds, 3),
             error=message,
         )

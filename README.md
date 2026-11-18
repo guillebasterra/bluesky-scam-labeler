@@ -25,6 +25,20 @@ python -m scripts.explain <id>        # one post's decision trail from the lates
 python -m scripts.compare_runs <before> <after>  # metric deltas for ITERATION_LOG.md
 ```
 
+### Course harness
+The starter's `test_labeler.py` (unchanged) tests the starter `AutomatedLabeler`. To run the same loop on our labeler:
+```bash
+python run_course_harness.py labeler-inputs data/real_post_urls.csv
+python run_course_harness.py --export-urls   # regenerate data/real_post_urls.csv from data.csv's real rows
+```
+It never emits labels (no `--emit_labels`). Stage 2 verdicts come from `cache/llm/` when cached.
+
+### Free tier
+`.env` sets `LLM_MODEL=gemini-3.5-flash-lite` (one model for all evaluated runs) and `LLM_MAX_RPM=10`.
+Calls are counted per day in `cache/usage.json`. If the daily quota runs out, `evaluate.py` stops cleanly and
+the next run resumes from cache; set `LLM_PROVIDER_FALLBACK=ollama` to finish on a local model instead
+(recorded per post and in the manifest).
+
 Evidence rules (plan §6.1): every eval run folder and `cache/` are committed, so results reproduce
 without an API key and the report is written from saved runs only.
 
@@ -36,6 +50,9 @@ without an API key and the report is written from saved runs only.
 - `evaluate.py` — runs the eval and writes a run folder (manifest, decisions, metrics, errors)
 - `labeler/llm_judge.py` — Stage 2 judge (Gemini / Ollama), retries, fallback, strict JSON
 - `labeler/cache.py` — committed disk cache of Stage 2 judgments (`cache/llm/`)
+- `labeler/snapshots.py` — committed snapshots of real posts (`cache/posts/<id>/`), used if a post is deleted
+- `labeler/usage.py` — RPM pacing and the daily call counter (`cache/usage.json`)
+- `run_course_harness.py`, `data/real_post_urls.csv` — course harness wrapper and its URL list
 - `labeler/metrics.py`, `labeler/run_artifacts.py` — metrics from decision records; run folders
 - `results/runs/` — saved eval runs; `results/figures/` — report figures; `results/ITERATION_LOG.md`; `results/paid_rates.json`
 - `scripts/explain.py`, `scripts/compare_runs.py`, `scripts/make_figures.py` — read saved runs only

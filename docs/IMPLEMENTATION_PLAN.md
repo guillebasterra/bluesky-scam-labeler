@@ -63,6 +63,15 @@ Keep this list updated: the video and report must discuss what we had to change 
 8. **Scope rule: video-only → `[]`.** A post with video but no image is out of scope (audio/video
    dropped in item 1). Logged as its own skip reason (`video-only`, vs. `no-image`) so the eval can
    report how many posts each rule removes.
+9. **One Stage 2 model for every evaluated run: `gemini-3.5-flash-lite`** (was `gemini-3.8-flash` with
+   Flash-Lite as fallback). 3.8 Flash was overloaded (503) for the whole first session, so the baseline's
+   verdicts silently came from the fallback while the manifest named 3.8 as the model. A per-post model
+   fallback mixes models inside one run, which makes runs incomparable. Now: no fallback model by default,
+   the cache is keyed by the model that **answered**, and 3.8 Flash is kept only for an optional,
+   separately labeled comparison run. Provider changes (Gemini → Ollama when the daily quota runs out) are
+   opt-in (`LLM_PROVIDER_FALLBACK`) and recorded per post and in the manifest, never silent. A live check
+   showed why this matters: on `syn-001`, `qwen2.5vl:7b` answered `likely_manipulated_or_fabricated: false`
+   where Flash-Lite answered `true`. (ITERATION_LOG entry 1.)
 
 ---
 
@@ -138,22 +147,33 @@ flagged; revisit in M7 with eval data.
 
 ### 3.3 Stage 2 — LLM judgment (`labeler/llm_judge.py`)
 - Zero-cost LLM, provider set in `.env` (`LLM_PROVIDER`):
-  - `gemini` (default): Gemini API free tier via Google AI Studio key, no card needed. Model `gemini-3.8-flash` (free tier, image input); fall back to `gemini-3.5-flash-lite` on daily-limit 429s. 3.8 Flash thinks by default, so set a low thinking level to keep latency down. Vision included. Rate-limited per day, so the disk cache matters: every post is judged at most once.
-  - `ollama`: local open-weights vision model (e.g. `qwen2.5vl:7b` or `gemma3`). Free and unlimited, slower; also gives the report an on-device efficiency comparison.
-  - One `judge(post) -> dict` interface with a backend per provider, so swapping costs nothing.
-- Handle 429 (rate limit) and 503 (model overloaded, seen in setup) with retry + backoff, then switch to `LLM_FALLBACK_MODEL`; never silently drop a post.
-- Input: post text, alt text, links, up to 4 images.
+  - `gemini` (default): Gemini API free tier via Google AI Studio key, no card needed. Model
+    **`gemini-3.5-flash-lite`** for every evaluated run (§2 item 9); `gemini-3.8-flash` only as an optional
+    comparison run. Vision included. Low thinking level for thinking models.
+  - `ollama`: local open-weights vision model (`qwen2.5vl:7b`). Free and unlimited, slower; also gives the
+    report an on-device efficiency comparison.
+  - One `Judge.judge(post)` interface with a backend per provider, so swapping costs nothing.
+- **Free-tier safety** (`labeler/usage.py`): calls are evenly paced under `LLM_MAX_RPM` (default 10); every
+  API attempt is counted per model per quota day (Pacific) in `cache/usage.json`.
+- Retries: 3 per model; 503/500/504 back off 2s/4s, 429 backs off 15s/30s. Requests time out after 60s (a
+  timeout counts as a retryable 504). Optional `LLM_FALLBACK_MODEL` (empty by default, see §2 item 9).
+- **Quota exhausted** (a 429 that persists after backoff, on every configured model) raises `QuotaExhausted`
+  instead of returning "no label". `evaluate.py` then stops cleanly, writes no run folder, and says how many
+  rows are left (the rerun resumes from cache). Or, with `LLM_PROVIDER_FALLBACK=ollama`, it finishes on Ollama,
+  recorded per post (`stage2.provider`) and in the manifest (`provider_switch`, `mixed_providers`).
+- Input: post text, alt text, link card / quoted text, links, up to 4 images.
 - Output (strict JSON):
   `{depicts_political_figure, figure_name, likely_manipulated_or_fabricated, financial_ask, claims_endorsement, confidence, rationale}`
 - Decision: label iff `depicts_political_figure && likely_manipulated_or_fabricated && financial_ask && claims_endorsement`.
-- Disk cache keyed by `source_id` + model + prompt version + post-content fingerprint → reruns cost nothing and
-  are reproducible (§6.1). The key uses the *configured* model; if the fallback answered, the entry says so
-  (`model_used`, `fallback_used`) and the run manifest reports `fallback_used`.
-- Requests time out after 60s; a timeout counts as a retryable 504. Retries: 3 per model with 2s/4s backoff,
-  except a daily-quota 429, which goes straight to the fallback. Unparseable output is an error, never a verdict.
+- **Disk cache keyed by the answering model + prompt version + post-content fingerprint** (no row id: at
+  temperature 0 content determines the verdict, so the course harness, which loads by URL, reuses the eval's
+  entries). Entries record `model_used`, `model_requested`, `fallback_used`, tokens and call timing.
+- **Latency:** `call_latency_s` is the pure API time of the successful attempt; `attempt_latencies_s` lists
+  every attempt; `retry_overhead_s` (failed attempts + backoff) and `pacing_wait_s` (RPM pacing) are separate.
+  `metrics.json` reports `latency_s.llm_call` as pure call time and the overheads in their own blocks.
 - Prompt = the annotation rubric's Q1–Q3 (incl. the composite vs. quote-card line) + all post text labeled by
   where it came from (body, per-image alt text, link card / quoted text, links). `PROMPT_VERSION = "v1"`.
-- Log latency, input/output tokens per call. Timeouts and API errors fall back to **no label** and are logged.
+- Unparseable output and non-quota API errors are logged and give **no label** (fail closed); never cached.
 
 ### 3.4 Entry points (`policy_proposal_labeler.py`)
 - `PolicyProposalLabeler(client, input_dir)` with `moderate_post(url) -> List[str]`: same signature
@@ -169,12 +189,13 @@ flagged; revisit in M7 with eval data.
 policy_proposal_labeler.py   # required by spec
 data.csv                     # required by spec — test set
 evaluate.py                  # metrics + efficiency → results/runs/<id>/ (§6.1)
-labeler/                     # loader.py, lexicon.py, signals.py, llm_judge.py, cache.py, metrics.py, run_artifacts.py
+labeler/                     # loader, snapshots, lexicon, signals, llm_judge, cache, usage, metrics, run_artifacts
 labeler-inputs/              # political_figures.csv, financial_terms.csv, cta_phrases.csv
 data/images/                 # synthetic post images
 scripts/                     # show_posts, make_sample_images, explain, compare_runs, make_figures
+run_course_harness.py        # starter test_labeler.py loop with PolicyProposalLabeler
 results/                     # runs/<id>/ (committed), figures/, ITERATION_LOG.md, paid_rates.json
-cache/                       # LLM response cache (committed, see §6.1)
+cache/                       # llm/ verdicts, posts/ snapshots, usage.json (committed, see §6.1)
 tests/                       # pytest unit tests for signals + decision logic
 pylabel/                     # course starter (unchanged)
 test_labeler.py, get_post_test.py   # course starter
@@ -252,10 +273,19 @@ rerunning anything. Nothing in the report may come from a run that wasn't saved.
 | `errors.csv` | every FP and FN (plus load errors) with signals, Stage 2 verdicts and rationale |
 
 **Rules**
-- `cache/` and `results/runs/` are committed. The LLM cache is keyed by source id + model + prompt version
-  + a fingerprint of the post content (so editing a synthetic row invalidates its entry). It stores the
-  raw response, parsed verdict, tokens and the original call latency, so a cached run reports the same
-  numbers without an API key. Errors are never cached.
+- `cache/` and `results/runs/` are committed. The LLM cache (`cache/llm/`) is keyed by the model that
+  answered + prompt version + a fingerprint of the post content (so editing a synthetic row invalidates its
+  entry). It stores the raw response, parsed verdict, tokens and the original call timing, so a cached run
+  reports the same numbers without an API key. Errors are never cached.
+- **Post snapshots** (`cache/posts/<id>/`): a real post's first successful live load saves its text, facets,
+  links, alt texts, link-card / quoted text and images. If the live post is gone (or there's no Bluesky
+  login), the loader uses the snapshot; each run records `post_origin` per post (`live` / `snapshot` /
+  `local`) in `decisions.jsonl` and `manifest.json` (`post_origins`). Snapshots keep the content fingerprint,
+  so cached verdicts still apply.
+- **Free-tier usage**: `cache/usage.json` counts API attempts per model per quota day; the manifest copies
+  today's counts (`llm_usage_today`) and the configured `max_rpm`. A quota stop writes no run folder.
+- **Provenance**: the manifest's `model` is the *configured* model; `models_answered` / `providers_used`
+  count what actually answered each Stage 2 post, and `mixed_providers` flags any provider switch.
 - Posts that fail to load (e.g. deleted) are recorded in `decisions.jsonl` and `errors.csv` with the error
   and left out of the metrics, never silently dropped. `metrics.json` reports how many there were.
 - Every policy / prompt / flag-rule / term-list change bumps `PROMPT_VERSION` or `FLAG_RULE_VERSION`, gets a
@@ -267,6 +297,8 @@ rerunning anything. Nothing in the report may come from a run that wasn't saved.
   stage, precision/recall across iteration runs.
 - `scripts/explain.py <id>` pretty-prints one post's decision trail from the latest run (video demo).
 - Paid-rate assumptions live in `results/paid_rates.json` (source URL + retrieval date).
+- Course harness: `python run_course_harness.py labeler-inputs data/real_post_urls.csv` runs the starter's
+  `test_labeler.py` loop with our labeler (no `--emit_labels`). Its output is a check, not a saved run.
 
 ---
 

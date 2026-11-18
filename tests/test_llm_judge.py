@@ -14,12 +14,14 @@ from labeler.llm_judge import (
     Judge,
     JudgmentParseError,
     ModelResponse,
+    QuotaExhausted,
     build_prompt,
     image_mime_type,
     meets_all_criteria,
     parse_judgment,
 )
 from labeler.loader import SOURCE_SYNTHETIC, Post
+from labeler.usage import DailyUsage, RateLimiter
 
 VALID = {
     "depicts_political_figure": True,
@@ -164,6 +166,33 @@ def test_per_minute_429_is_retried():
     assert not BackendError("bad request", 400).retryable
 
 
+def test_persistent_429_raises_quota_exhausted_instead_of_no_label():
+    errors = [BackendError("429 rate limit", 429)] * 3
+    judge = make_judge(ScriptedBackend(*errors), fallback=None)
+    with pytest.raises(QuotaExhausted) as raised:
+        judge.judge(make_post())
+    assert raised.value.model == "flash"
+
+
+def test_daily_quota_on_every_model_raises_quota_exhausted():
+    quota = BackendError("429 RESOURCE_EXHAUSTED PerDay", 429)
+    with pytest.raises(QuotaExhausted):
+        make_judge(ScriptedBackend(quota, quota)).judge(make_post())
+
+
+def test_mixed_failures_are_an_error_not_a_quota_stop():
+    backend = ScriptedBackend(BackendError("quota PerDay", 429), BackendError("bad request", 400))
+    result = make_judge(backend).judge(make_post())
+    assert result.error and not result.meets_all_criteria
+
+
+def test_429_backs_off_longer_than_503():
+    sleeps = []
+    backend = ScriptedBackend(BackendError("429 per minute", 429), json.dumps(VALID))
+    make_judge(backend, sleeps=sleeps).judge(make_post())
+    assert sleeps == [15.0]
+
+
 def test_total_failure_gives_error_and_no_label():
     backend = ScriptedBackend(BackendError("bad key", 403), BackendError("bad key", 403))
     result = make_judge(backend).judge(make_post())
@@ -190,7 +219,7 @@ def test_second_judgment_is_a_cache_hit(tmp_path):
     assert not first.cache_hit and second.cache_hit
     assert second.judgment == first.judgment
     assert second.attempts == 0
-    assert second.llm_latency_s == first.llm_latency_s  # original call latency is preserved
+    assert second.call_latency_s == first.call_latency_s  # original call latency is preserved
     assert (second.input_tokens, second.output_tokens) == (100, 20)
     assert len(backend.calls) == 1
 
@@ -220,10 +249,111 @@ def test_fingerprint_ignores_source_id():
     assert post_fingerprint(make_post(source_id="a")) == post_fingerprint(make_post(source_id="b"))
 
 
+def test_same_content_under_another_id_hits_the_cache(tmp_path):
+    """The course harness loads posts by URL (at:// id); it must reuse the eval's verdicts."""
+    make_judge(ScriptedBackend(json.dumps(VALID)), tmp_path).judge(make_post(source_id="real-002"))
+    result = make_judge(ScriptedBackend(), tmp_path).judge(make_post(source_id="at://did:plc:x/app.bsky.feed.post/y"))
+    assert result.cache_hit
+
+
 def test_cache_entry_records_provenance(tmp_path):
     make_judge(ScriptedBackend(json.dumps(VALID)), tmp_path).judge(make_post())
     entry = json.loads(next((tmp_path / "cache").glob("*.json")).read_text())
-    assert entry["source_id"] == "syn-001"
+    assert entry["first_source_id"] == "syn-001"
     assert entry["prompt_version"] == PROMPT_VERSION
     assert entry["model_used"] == "flash"
     assert "created_at" in entry and "cache_hit" not in entry
+
+
+# --- provenance: cache keyed by the model that answered ---------------------
+
+
+def test_fallback_verdict_is_cached_under_the_answering_model(tmp_path):
+    backend = ScriptedBackend(*[BackendError("overloaded", 503)] * 3, json.dumps(VALID))
+    judge = make_judge(backend, tmp_path)
+    result = judge.judge(make_post())
+    assert result.model_used == "lite" and result.model_requested == "flash"
+    assert JudgmentCache(tmp_path / "cache").get(cache_key(make_post(), "lite", PROMPT_VERSION)) is not None
+    assert JudgmentCache(tmp_path / "cache").get(cache_key(make_post(), "flash", PROMPT_VERSION)) is None
+
+
+def test_primary_only_judge_ignores_other_models_verdicts(tmp_path):
+    """A flash-only judge must not reuse a verdict that 'lite' produced."""
+    make_judge(ScriptedBackend(json.dumps(VALID)), tmp_path, fallback=None).judge(make_post())  # model "flash"
+    other = Judge(ScriptedBackend(json.dumps(VALID)), model="other", cache=JudgmentCache(tmp_path / "cache"))
+    assert not other.judge(make_post()).cache_hit
+
+
+# --- latency: pure call time vs retry overhead vs pacing --------------------
+
+
+class FakeClock:
+    """A clock that advances only when told to (by the fake backend or sleeps)."""
+
+    def __init__(self):
+        self.now = 0.0
+
+    def __call__(self):
+        return self.now
+
+
+class TimedBackend(ScriptedBackend):
+    """ScriptedBackend whose calls take a fixed amount of fake time."""
+
+    def __init__(self, clock, seconds, *outcomes):
+        super().__init__(*outcomes)
+        self.clock, self.seconds = clock, seconds
+
+    def generate(self, model, prompt, images):
+        self.clock.now += self.seconds
+        return super().generate(model, prompt, images)
+
+
+def test_latency_separates_call_time_from_retry_overhead():
+    clock = FakeClock()
+
+    def sleep(seconds):
+        clock.now += seconds
+
+    backend = TimedBackend(clock, 1.5, BackendError("overloaded", 503), json.dumps(VALID))
+    judge = Judge(backend, model="flash", sleep=sleep, clock=clock)
+    result = judge.judge(make_post())
+    assert result.call_latency_s == 1.5  # only the successful attempt
+    assert result.attempt_latencies_s == [1.5, 1.5]
+    assert result.retry_overhead_s == 1.5 + 2.0  # failed attempt + 2s backoff
+    assert result.total_latency_s == 5.0
+
+
+def test_pacing_wait_is_reported_separately():
+    clock = FakeClock()
+
+    def sleep(seconds):
+        clock.now += seconds
+
+    limiter = RateLimiter(max_per_minute=30, clock=clock, sleep=sleep)  # one call per 2s
+    backend = TimedBackend(clock, 0.5, json.dumps(VALID), json.dumps({**VALID, "rationale": "second"}))
+    judge = Judge(backend, model="flash", rate_limiter=limiter, sleep=sleep, clock=clock)
+    judge.judge(make_post(text="first"))
+    second = judge.judge(make_post(text="second"))
+    assert second.pacing_wait_s == 1.5  # 2s interval minus the 0.5s first call
+    assert second.call_latency_s == 0.5 and second.retry_overhead_s == 0
+
+
+# --- free-tier usage counter ------------------------------------------------
+
+
+def test_every_attempt_is_counted_in_daily_usage(tmp_path):
+    usage = DailyUsage(tmp_path / "usage.json", today=lambda: "2026-11-18")
+    backend = ScriptedBackend(BackendError("overloaded", 503), json.dumps(VALID))
+    Judge(backend, model="flash", usage=usage, sleep=lambda _s: None).judge(make_post())
+    assert usage.count("fake", "flash") == 2
+    assert usage.read() == {"2026-11-18": {"fake:flash": 2}}
+
+
+def test_cache_hits_do_not_count_as_usage(tmp_path):
+    usage = DailyUsage(tmp_path / "usage.json", today=lambda: "2026-11-18")
+    judge = Judge(ScriptedBackend(json.dumps(VALID)), model="flash", usage=usage,
+                  cache=JudgmentCache(tmp_path / "cache"))
+    judge.judge(make_post())
+    judge.judge(make_post())
+    assert usage.count("fake", "flash") == 1

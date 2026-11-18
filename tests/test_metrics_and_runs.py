@@ -57,7 +57,9 @@ def make_stage2(cache_hit=False, error=None, model="flash"):
     return {
         "judgment": None if error else {"rationale": "because"}, "model_used": model,
         "cache_hit": cache_hit, "attempts": 0 if cache_hit else 1, "fallback_used": False,
-        "llm_latency_s": 2.0, "input_tokens": 1000, "output_tokens": 100, "thought_tokens": 0, "error": error,
+        "provider": "gemini", "call_latency_s": 2.0, "attempt_latencies_s": [2.0],
+        "retry_overhead_s": 0.0 if cache_hit else 3.5, "pacing_wait_s": 1.0, "total_latency_s": 6.5,
+        "input_tokens": 1000, "output_tokens": 100, "thought_tokens": 0, "error": error,
     }
 
 
@@ -111,6 +113,11 @@ def test_compute_metrics_end_to_end():
     assert metrics["funnel"]["skipped"] == {"no-image": 1}
     assert metrics["api"]["api_calls_this_run"] == 2 and metrics["api"]["cache_hits"] == 1
     assert metrics["latency_s"]["llm_call"]["n"] == 3
+    assert metrics["latency_s"]["llm_call"]["p50"] == 2.0  # pure call time, not total
+    assert metrics["llm_retry_overhead_s"] == {"total": 7.0, "posts_affected": 2,
+                                               "mean_per_stage2_post": 2.333, "max": 3.5}
+    assert metrics["llm_pacing_wait_s"]["total"] == 3.0
+    assert metrics["api"]["providers_used"] == {"gemini": 3}
     assert metrics["peak_memory_mb"] == 5.0
 
 

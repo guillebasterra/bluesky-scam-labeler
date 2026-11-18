@@ -84,7 +84,8 @@ def format_stage2(stage2: Optional[dict], latency: dict) -> list:
         return lines + ["  not run"]
     source = "cache hit" if stage2["cache_hit"] else f"{stage2['attempts']} API call(s)"
     fallback = " (fallback model)" if stage2["fallback_used"] else ""
-    lines.append(f"  model: {stage2['model_used']}{fallback}, prompt {stage2['prompt_version']}, {source}")
+    lines.append(f"  answered by: {stage2['provider']}:{stage2['model_used']}{fallback}, "
+                 f"prompt {stage2['prompt_version']}, {source}")
     if stage2["error"]:
         return lines + [f"  ERROR: {stage2['error']} → no label (fail closed)"]
     judgment = stage2["judgment"]
@@ -93,9 +94,18 @@ def format_stage2(stage2: Optional[dict], latency: dict) -> list:
     lines.append(f"  figure: {judgment['figure_name'] or '-'}   confidence: {judgment['confidence']}")
     lines.append("  rationale:")
     lines.append(wrap(judgment["rationale"], indent="    "))
-    lines.append(f"  LLM latency (incl. retries): {stage2['llm_latency_s']}s   tokens in/out/thinking: "
-                 f"{stage2['input_tokens']}/{stage2['output_tokens']}/{stage2['thought_tokens']}")
+    tokens = f"{stage2['input_tokens']}/{stage2['output_tokens']}/{stage2['thought_tokens']}"
+    lines.append(f"  tokens in/out/thinking: {tokens}")
+    lines.append("  " + format_llm_timing(stage2))
     return lines
+
+
+def format_llm_timing(stage2: dict) -> str:
+    """Pure call latency with retry overhead and pacing shown separately (older runs: total only)."""
+    if "call_latency_s" not in stage2:  # runs before per-attempt timing was recorded
+        return f"LLM latency incl. retries: {stage2.get('llm_latency_s')}s (older run format)"
+    return (f"original call: {stage2['call_latency_s']}s API   retry overhead: {stage2['retry_overhead_s']}s   "
+            f"RPM pacing: {stage2['pacing_wait_s']}s   attempts: {stage2['attempt_latencies_s']}")
 
 
 def format_record(record: dict, run_id: str) -> str:
@@ -110,7 +120,8 @@ def format_record(record: dict, run_id: str) -> str:
         lines.append(f"  url      : {record['url']}")
     if record["load_error"]:
         return "\n".join(lines + [f"  LOAD ERROR: {record['load_error']}"])
-    lines.append(f"  images: {record['n_images']}   video: {record['has_video']}")
+    origin = record.get("post_origin") or "-"
+    lines.append(f"  images: {record['n_images']}   video: {record['has_video']}   loaded from: {origin}")
     lines += format_stage1(record["stage1"])
     lines += format_stage2(record["stage2"], record["latency_s"])
     timing = ", ".join(f"{stage} {seconds:.3f}s" for stage, seconds in record["latency_s"].items())

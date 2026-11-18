@@ -10,12 +10,15 @@ import logging
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Iterable, List, Mapping, Optional, Tuple
+from typing import TYPE_CHECKING, Any, Iterable, List, Mapping, Optional, Tuple
 
 import requests
 from atproto import Client
 
 from pylabel import post_from_url
+
+if TYPE_CHECKING:  # snapshots.py imports Post from here
+    from labeler.snapshots import PostSnapshots
 
 logger = logging.getLogger(__name__)
 
@@ -25,6 +28,11 @@ MAX_IMAGES = 4  # images handed to stage 2; Bluesky allows 4 attachments per pos
 
 SOURCE_REAL = "real"
 SOURCE_SYNTHETIC = "synthetic"
+
+# Where a Post's content came from (recorded per post in each run manifest).
+ORIGIN_LIVE = "live"  # fetched from Bluesky just now
+ORIGIN_SNAPSHOT = "snapshot"  # read from cache/posts/<id>/ (live post gone or no client)
+ORIGIN_LOCAL = "local"  # synthetic row: text in data.csv, images in data/images/
 
 LINK_FACET_TYPE = "app.bsky.richtext.facet#link"
 IMAGES_EMBED_TYPE = "app.bsky.embed.images"
@@ -74,6 +82,8 @@ class Post:
     embedded_texts: List[str] = field(default_factory=list)
     has_video: bool = False
     url: Optional[str] = None
+    origin: str = ""  # ORIGIN_LIVE / ORIGIN_SNAPSHOT / ORIGIN_LOCAL
+    facets: List[dict] = field(default_factory=list)  # raw rich-text facets (real posts), kept for snapshots
 
     def __post_init__(self) -> None:
         """Enforce that every image has exactly one (possibly empty) alt text."""
@@ -163,6 +173,8 @@ def post_from_bluesky_url(client: Client, url: str, source_id: Optional[str] = N
         embedded_texts=content.texts,
         has_video=content.has_video,
         url=url,
+        origin=ORIGIN_LIVE,
+        facets=[facet.model_dump(mode="json", by_alias=True) for facet in record.facets or []],
     )
 
 
@@ -289,6 +301,17 @@ def fetch_cdn_images(blob_images: List[BlobImage]) -> Tuple[List[bytes], List[st
     return images, alt_texts
 
 
+def image_mime_type(image: bytes) -> str:
+    """Sniff an image's MIME type from its magic bytes (CDN images are JPEG)."""
+    if image.startswith(b"\x89PNG"):
+        return "image/png"
+    if image.startswith(b"GIF8"):
+        return "image/gif"
+    if image[:4] == b"RIFF" and image[8:12] == b"WEBP":
+        return "image/webp"
+    return "image/jpeg"
+
+
 def fetch_image(url: str) -> Optional[bytes]:
     """GET one image, returning None (and logging) on any HTTP error."""
     try:
@@ -322,16 +345,38 @@ def post_from_row(row: Mapping[str, Any], base_dir: Path = Path(".")) -> Post:
         images=[read_image(base_dir / path) for path in image_paths],
         alt_texts=[""] * len(image_paths),  # data.csv has no alt-text column
         links=extract_links(text),
+        origin=ORIGIN_LOCAL,
     )
 
 
-def load_post(client: Optional[Client], row: Mapping[str, Any], base_dir: Path = Path(".")) -> Post:
-    """Load any data.csv row: real rows by URL, synthetic rows from disk."""
-    if cell(row, "source") == SOURCE_REAL:
+def load_post(
+    client: Optional[Client],
+    row: Mapping[str, Any],
+    base_dir: Path = Path("."),
+    snapshots: Optional["PostSnapshots"] = None,
+) -> Post:
+    """Load any data.csv row: real rows by URL, synthetic rows from disk.
+
+    With `snapshots`, a real post's first successful live load is saved to
+    cache/posts/<id>/, and that snapshot is used whenever the live post can't
+    be loaded (deleted, network down, no Bluesky client). `post.origin` says
+    which happened.
+    """
+    if cell(row, "source") != SOURCE_REAL:
+        return post_from_row(row, base_dir)
+    row_id = cell(row, "id")
+    try:
         if client is None:
-            raise ValueError(f"Row {cell(row, 'id')} is a real post; a client is required")
-        return post_from_bluesky_url(client, cell(row, "url"), source_id=cell(row, "id"))
-    return post_from_row(row, base_dir)
+            raise ValueError(f"Row {row_id} is a real post and no Bluesky client is available")
+        post = post_from_bluesky_url(client, cell(row, "url"), source_id=row_id)
+    except Exception as error:  # any live failure: fall back to the snapshot if we have one
+        if snapshots is None or not snapshots.exists(row_id):
+            raise
+        logger.warning("Using snapshot for %s (live load failed: %s)", row_id, error)
+        return snapshots.load(row_id)
+    if snapshots is not None and not snapshots.exists(row_id):
+        snapshots.save(post)
+    return post
 
 
 def cell(row: Mapping[str, Any], column: str) -> str:

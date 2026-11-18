@@ -110,14 +110,27 @@ def funnel(records: List[dict]) -> dict:
 
 
 def stage_latencies(records: List[dict]) -> dict:
-    """Latency per stage. `llm_call` is the original call latency (also known on cache hits)."""
+    """Latency per stage in this run, plus `llm_call`: the pure API latency of each
+    successful Stage 2 call (from the original call, so also known on cache hits)."""
     by_stage = defaultdict(list)
     for record in records:
         for stage, seconds in record["latency_s"].items():
             by_stage[stage].append(seconds)
-        if record["stage2"] and record["stage2"]["llm_latency_s"] is not None:
-            by_stage["llm_call"].append(record["stage2"]["llm_latency_s"])
+        if record["stage2"] and record["stage2"]["call_latency_s"] is not None:
+            by_stage["llm_call"].append(record["stage2"]["call_latency_s"])
     return {stage: latency_summary(values) for stage, values in sorted(by_stage.items())}
+
+
+def overhead_summary(records: List[dict], field_name: str) -> dict:
+    """Total / affected posts / mean for a per-judgment overhead (retry backoff or RPM pacing)."""
+    values = [record["stage2"][field_name] for record in records if record["stage2"]]
+    affected = [value for value in values if value > 0]
+    return {
+        "total": round(sum(values), 3),
+        "posts_affected": len(affected),
+        "mean_per_stage2_post": round(sum(values) / len(values), 3) if values else None,
+        "max": round(max(values), 3) if values else None,
+    }
 
 
 def api_usage(records: List[dict]) -> dict:
@@ -130,6 +143,7 @@ def api_usage(records: List[dict]) -> dict:
         "cache_hits": sum(result["cache_hit"] for result in judged),
         "fallback_used": sum(result["fallback_used"] for result in judged),
         "models_used": dict(Counter(result["model_used"] for result in judged if result["model_used"])),
+        "providers_used": dict(Counter(result["provider"] for result in judged)),
         "tokens": tokens,
         "mean_tokens_per_stage2_post": {
             kind: (round(total / len(judged), 1) if judged else None) for kind, total in tokens.items()
@@ -176,6 +190,7 @@ def compute_metrics(records: List[dict], rates: dict, peak_memory_bytes: int) ->
         "n_rows": len(records),
         "n_scored": len(usable),
         "n_load_errors": len(records) - len(usable),
+        "post_origins": dict(Counter(record.get("post_origin") or "load_error" for record in records)),
         "overall": summarize(usable),
         "per_category": grouped(usable, "category"),
         "per_source": grouped(usable, "source"),
@@ -185,6 +200,8 @@ def compute_metrics(records: List[dict], rates: dict, peak_memory_bytes: int) ->
         },
         "funnel": funnel(usable),
         "latency_s": stage_latencies(usable),
+        "llm_retry_overhead_s": overhead_summary(usable, "retry_overhead_s"),
+        "llm_pacing_wait_s": overhead_summary(usable, "pacing_wait_s"),
         "peak_memory_mb": round(peak_memory_bytes / 1_000_000, 2),
         "api": api_usage(usable),
         "cost": cost_estimate(usable, rates),

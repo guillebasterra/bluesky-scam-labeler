@@ -152,7 +152,7 @@ def ablation(metrics: dict, run_id: str) -> Path:
 
 
 STAGE_NAMES = {"load": "load post", "stage1": "Stage 1", "stage2": "Stage 2 (this run)",
-               "llm_call": "LLM call incl. retries"}
+               "llm_call": "LLM call (API time)"}
 
 
 def latency_by_stage(metrics: dict, run_id: str) -> Path:
@@ -176,8 +176,17 @@ def latency_by_stage(metrics: dict, run_id: str) -> Path:
     axis.set_xlabel("seconds per post (log scale)")
     axis.legend(loc="upper center", bbox_to_anchor=(0.5, -0.22), ncol=2)
     axis.set_title("Latency by stage", pad=30)
-    subtitle(axis, f"run {run_id}\nLLM call = original latency incl. retries/backoff (known for cache hits)")
+    subtitle(axis, f"run {run_id}\n{overhead_note(metrics)}")
     return save(figure, "latency_by_stage.png")
+
+
+def overhead_note(metrics: dict) -> str:
+    """Retry and pacing overhead, reported next to (not mixed into) pure call latency."""
+    retry, pacing = metrics.get("llm_retry_overhead_s"), metrics.get("llm_pacing_wait_s")
+    if retry is None:  # older run format: llm_call included retries
+        return "LLM call = original latency incl. retries/backoff (older run format)"
+    return (f"LLM call = pure API time of the original call · retry/backoff overhead "
+            f"{retry['total']} s over {retry['posts_affected']} post(s) · RPM pacing {pacing['total']} s")
 
 
 def format_seconds(value: float) -> str:

@@ -2,8 +2,10 @@
 
 One JSON file per entry (cache/llm/<sha256>.json), so teammates' runs merge
 without conflicts and a cached run reproduces without an API key. The key is
-source id + model + prompt version + a fingerprint of the post content, so
-editing a synthetic row (or its image) invalidates its entry.
+the model that actually answered + prompt version + a fingerprint of the post
+content. At temperature 0 those determine the verdict, so identical content
+reached by row id (eval) or by URL (course harness) shares one entry, and
+editing a synthetic row (or its image) invalidates it.
 """
 
 import hashlib
@@ -28,8 +30,8 @@ def post_fingerprint(post: Post) -> str:
 
 
 def cache_key(post: Post, model: str, prompt_version: str) -> str:
-    """Stable key for one post judged by one model with one prompt version."""
-    raw = "|".join([post.source_id, model, prompt_version, post_fingerprint(post)])
+    """Stable key for one post's content judged by one model with one prompt version."""
+    raw = "|".join([model, prompt_version, post_fingerprint(post)])
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()
 
 
