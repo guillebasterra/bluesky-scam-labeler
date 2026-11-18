@@ -92,10 +92,10 @@ appear in the image). Goal: stage-1 recall ≈ 95%+ on positives.
 
 ### 3.3 Stage 2 — LLM judgment (`labeler/llm_judge.py`)
 - Zero-cost LLM, provider set in `.env` (`LLM_PROVIDER`):
-  - `gemini` (default): Gemini API free tier via Google AI Studio key, no card needed. Vision included. Rate-limited per day, so the disk cache matters: every post is judged at most once.
+  - `gemini` (default): Gemini API free tier via Google AI Studio key, no card needed. Model `gemini-3.8-flash` (free tier, image input); fall back to `gemini-3.5-flash-lite` on daily-limit 429s. 3.8 Flash thinks by default, so set a low thinking level to keep latency down. Vision included. Rate-limited per day, so the disk cache matters: every post is judged at most once.
   - `ollama`: local open-weights vision model (e.g. `qwen2.5vl:7b` or `gemma3`). Free and unlimited, slower; also gives the report an on-device efficiency comparison.
   - One `judge(post) -> dict` interface with a backend per provider, so swapping costs nothing.
-- Handle 429 rate-limit errors with backoff; never silently drop a post.
+- Handle 429 (rate limit) and 503 (model overloaded, seen in setup) with retry + backoff, then switch to `LLM_FALLBACK_MODEL`; never silently drop a post.
 - Input: post text, alt text, links, up to 4 images.
 - Output (strict JSON):
   `{depicts_political_figure, figure_name, likely_manipulated_or_fabricated, financial_ask, claims_endorsement, confidence, rationale}`
