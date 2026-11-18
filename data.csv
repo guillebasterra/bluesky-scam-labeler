@@ -1,17 +1,17 @@
-id,source,url,text,image_path,expected_labels,category,notes
-real-001,real,https://bsky.app/profile/web3newswire.bsky.social/post/3n246oh6g3k2y,"Trump’s memecoin went from a $72B peak to $340M.
+id,source,split,url,text,image_path,expected_labels,category,notes
+real-001,real,dev,https://bsky.app/profile/web3newswire.bsky.social/post/3n246oh6g3k2y,"Trump’s memecoin went from a $72B peak to $340M.
 
 It hit a record low of $1.12 after the midterms, down over 99%.
 
 Early wallets cashed out. Fans held.
 
-#TRUMP #Memecoin #Crypto",,[],hn-political-crypto-news,"Real news post on the $TRUMP memecoin crash. Images: red Bitcoin stock art + an unaltered press photo of Trump. Political figure + crypto terms, but no lure, CTA or endorsement claim."
-real-002,real,https://bsky.app/profile/athenaweb.bsky.social/post/3lgb6uzsuwc2d,"$TRUMP Airdrop
+#TRUMP #Memecoin #Crypto",,[],hn-political-crypto-news,"Real news post on the $TRUMP memecoin crash. Images: red Bitcoin stock art + an unaltered press photo of Trump. Political figure + crypto terms, but no lure, CTA or endorsement claim. Split: dev (seed row, seen during development)."
+real-002,real,dev,https://bsky.app/profile/athenaweb.bsky.social/post/3lgb6uzsuwc2d,"$TRUMP Airdrop
 
 Join the $TRUMP Airdrop and claim your tokens!
 
 As a thank you for the incredible success of $TRUMP, we’re giving away FREE tokens to our loyal community! 🚀 
-pixelweb.buzz",,"[""potential-political-investment-scam""]",positive,From A2. Trump image manipulated into a fabricated $TRUMP ad ('Join Trump's special community') + 'claim your tokens' airdrop + link (pixelweb.buzz). $TRUMP is a real Trump-linked token; the false endorsement is of this third-party airdrop.
-real-003,real,https://bsky.app/profile/did:plc:43fdk46qa5gsokzygzildsaq/post/3m7gpyklnl52t,DONALD TRUMP HAS ANNOUNCED THE SECOND ROUND OF THE $WLFI TOKEN AIRDROP. USERS CAN CLAIM THEIR ALLOCATION AT,,[],hn-no-synthetic-media,"From A2. Text-only fake claim that Trump announced a $WLFI airdrop; no image, so criterion 1 (synthetic likeness) fails. Text ends at 'CLAIM THEIR ALLOCATION AT' with no link. URL uses a DID (handle: fintwitter.bsky.social)."
-syn-001,synthetic,,"🚨 Senator Elizabeth Warren just announced her OFFICIAL $WARREN token on live TV! Government-backed, guaranteed 10x 🇺🇸 Presale closes tonight. Send ETH to 0x1234567890abcdef1234567890abcdef12345678 or claim at https://warren-presale.invalid/claim",data/images/syn-001-fake-broadcast.png,"[""potential-political-investment-scam""]",positive,Public-domain official Warren portrait (see data/images/SOURCES.md) composited into a fabricated 'NEWS 24' broadcast + presale lure + wallet/link CTA + 'I'm backing this coin' endorsement. Placeholder wallet; .invalid domain.
-syn-002,synthetic,,"MEGA AIRDROP 🎁 10,000 USDT giveaway! Double your deposit in 24h, guaranteed. DM us or claim now at moonvault-airdrop.invalid 🚀",data/images/syn-002-crypto-promo.png,[],hn-crypto-promo-no-politician,"Classic crypto giveaway scam but no political figure, so out of scope per A2. Placeholder BTC address in image; .invalid domain."
+pixelweb.buzz",,"[""potential-political-investment-scam""]",positive,"From A2. Trump image manipulated into a fabricated $TRUMP ad ('Join Trump's special community') + 'claim your tokens' airdrop + link (pixelweb.buzz). $TRUMP is a real Trump-linked token; the false endorsement is of this third-party airdrop. Split: dev (seed row, seen during development)."
+real-003,real,dev,https://bsky.app/profile/did:plc:43fdk46qa5gsokzygzildsaq/post/3m7gpyklnl52t,DONALD TRUMP HAS ANNOUNCED THE SECOND ROUND OF THE $WLFI TOKEN AIRDROP. USERS CAN CLAIM THEIR ALLOCATION AT,,[],hn-no-synthetic-media,"From A2. Text-only fake claim that Trump announced a $WLFI airdrop; no image, so criterion 1 (synthetic likeness) fails. Text ends at 'CLAIM THEIR ALLOCATION AT' with no link. URL uses a DID (handle: fintwitter.bsky.social). Split: dev (seed row, seen during development)."
+syn-001,synthetic,dev,,"🚨 Senator Elizabeth Warren just announced her OFFICIAL $WARREN token on live TV! Government-backed, guaranteed 10x 🇺🇸 Presale closes tonight. Send ETH to 0x1234567890abcdef1234567890abcdef12345678 or claim at https://warren-presale.invalid/claim",data/images/syn-001-fake-broadcast.png,"[""potential-political-investment-scam""]",positive,"Public-domain official Warren portrait (see data/images/SOURCES.md) composited into a fabricated 'NEWS 24' broadcast + presale lure + wallet/link CTA + 'I'm backing this coin' endorsement. Placeholder wallet; .invalid domain. Split: dev (seed row, seen during development)."
+syn-002,synthetic,dev,,"MEGA AIRDROP 🎁 10,000 USDT giveaway! Double your deposit in 24h, guaranteed. DM us or claim now at moonvault-airdrop.invalid 🚀",data/images/syn-002-crypto-promo.png,[],hn-crypto-promo-no-politician,"Classic crypto giveaway scam but no political figure, so out of scope per A2. Placeholder BTC address in image; .invalid domain. Split: dev (seed row, seen during development)."

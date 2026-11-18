@@ -67,3 +67,15 @@ The report's iteration section and `docs/TEAM_HANDOFF.md` are written from this 
   `likely_manipulated_or_fabricated: false` from `qwen2.5vl:7b` (Flash-Lite: `true`), which would be a FN. Switching
   providers mid-run changes results, hence the explicit, recorded switch.
 - **Plan §2:** item 9.
+
+## 2. Dev/test split (2026-11-18, Guillermo + Claude)
+- **Changed:** `data.csv` gains a `split` column (`dev` / `test`), about 1/3 dev per category, assigned stably by
+  `python -m scripts.assign_splits`. `evaluate.py --split dev|test|all` (default `dev`). Scoring test needs
+  `--final-test` and is refused a second time without `--rescore-test`. Prompt `v1` and flag rule `v1` unchanged.
+- **Why:** M6 grows the set to ~150 posts. From here on, every prompt / flag-rule / term-list change is tuned and
+  measured on dev only, and test is scored once at the end, so the reported test numbers aren't tuned on.
+- **Seed rows:** all 5 (`real-001..003`, `syn-001..002`) are `dev`, because they were seen during development
+  (baseline runs, prompt checks, tests).
+- **Before → after:** no new run (process change). Earlier runs (`20261118-1405_baseline`,
+  `20261118-1545_baseline-v2`) predate the split; they scored exactly these 5 now-dev rows.
+- **Plan §2:** item 10.

@@ -1,8 +1,13 @@
 """Evaluate the labeler on data.csv and save a reproducible run folder (plan §6, §6.1).
 
-    python evaluate.py --label baseline              # full pipeline (Stage 1 + LLM)
+    python evaluate.py --label baseline              # full pipeline on the dev split (default)
     python evaluate.py --label stage1-only --no-llm  # ablation: Stage 1 flags become labels
     python evaluate.py --label smoke --ids syn-001 real-002
+    python evaluate.py --label final --split test --final-test   # once, at the very end
+
+Tuning happens on dev only. Scoring test (or all) needs --final-test and is
+refused if a saved run already scored test rows, unless --rescore-test is given
+(log why in results/ITERATION_LOG.md).
 
 Writes results/runs/<YYYYMMDD-HHMM>_<label>/ with manifest.json, decisions.jsonl,
 metrics.json and errors.csv. Commit the folder (and cache/) with the change it
@@ -32,17 +37,22 @@ from typing import List, Optional, Tuple
 from atproto import Client
 from dotenv import load_dotenv
 
+from labeler.dataset import SPLIT_ALL, SPLIT_DEV, SPLIT_TEST, select_split, split_counts
+from labeler.dataset import read_rows as read_dataset
 from labeler.llm_judge import PROMPT_VERSION, Judge, QuotaExhausted
 from labeler.loader import SOURCE_REAL, load_post
 from labeler.snapshots import PostSnapshots
 from labeler.usage import DailyUsage, quota_day
 from labeler.metrics import OUTCOME_ERROR, compute_metrics, outcome
 from labeler.run_artifacts import (
+    MANIFEST_FILE,
     MODE_FULL,
     MODE_STAGE1_ONLY,
     directory_sha256,
     file_sha256,
+    RUNS_DIR,
     git_state,
+    list_runs,
     new_run_dir,
     read_json,
     write_run,
@@ -62,21 +72,46 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--data", type=Path, default=Path("data.csv"))
     parser.add_argument("--inputs", type=Path, default=Path("labeler-inputs"))
     parser.add_argument("--no-llm", action="store_true", help="Stage 1 only (ablation)")
-    parser.add_argument("--ids", nargs="*", help="only evaluate these row ids")
+    parser.add_argument("--split", choices=[SPLIT_DEV, SPLIT_TEST, SPLIT_ALL], default=SPLIT_DEV,
+                        help="which data.csv split to evaluate (default: dev)")
+    parser.add_argument("--final-test", action="store_true", help="required to score the test (or all) split")
+    parser.add_argument("--rescore-test", action="store_true", help="allow scoring test again (log why)")
+    parser.add_argument("--ids", nargs="*", help="only evaluate these row ids (within the split)")
     parser.add_argument("--notes", default="", help="free-text note stored in the manifest")
     return parser.parse_args()
 
 
-def read_rows(path: Path, ids: Optional[List[str]]) -> List[dict]:
-    """data.csv rows, optionally restricted to some ids (unknown ids are an error)."""
-    with open(path, newline="", encoding="utf-8") as file:
-        rows = list(csv.DictReader(file))
+def read_split_rows(path: Path, split: str, ids: Optional[List[str]]) -> List[dict]:
+    """data.csv rows of one split, optionally restricted to some ids (ids outside the split are an error)."""
+    rows = select_split(read_dataset(path), split)
     if ids:
         unknown = set(ids) - {row["id"] for row in rows}
         if unknown:
-            raise SystemExit(f"Unknown ids: {sorted(unknown)}")
+            raise SystemExit(f"Ids not in the {split} split: {sorted(unknown)}")
         rows = [row for row in rows if row["id"] in ids]
     return rows
+
+
+def previous_test_runs(runs_dir: Path = RUNS_DIR) -> List[str]:
+    """Saved runs that scored any test rows (split test or all)."""
+    runs = []
+    for run in list_runs(runs_dir, mode=None):
+        if read_json(run / MANIFEST_FILE).get("split") in (SPLIT_TEST, SPLIT_ALL):
+            runs.append(run.name)
+    return runs
+
+
+def check_test_guard(args) -> None:
+    """Test is scored once, at the end: require --final-test, refuse a second time without --rescore-test."""
+    if args.split == SPLIT_DEV:
+        return
+    if not args.final_test:
+        raise SystemExit(f"--split {args.split} scores test rows. Tune on dev; pass --final-test only for "
+                         "the final, once-only test evaluation (plan §6).")
+    earlier = previous_test_runs()
+    if earlier and not args.rescore_test:
+        raise SystemExit(f"Test rows were already scored in {earlier}. Pass --rescore-test (and log why "
+                         "in results/ITERATION_LOG.md) to score them again.")
 
 
 def login_if_needed(rows: List[dict]) -> Optional[Client]:
@@ -170,6 +205,8 @@ def build_manifest(args, run_dir: Path, judge: Optional[Judge], rows: List[dict]
         "data_sha256": file_sha256(args.data),
         "inputs_dir": str(args.inputs),
         "inputs_sha256": directory_sha256(args.inputs),
+        "split": args.split,
+        "split_counts": split_counts(rows),
         "row_count": len(rows),
         "ids_filter": args.ids or None,
         "started_at": started.isoformat(timespec="seconds"),
@@ -247,7 +284,8 @@ def main() -> None:
     logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(name)s: %(message)s")
     load_dotenv(Path(".env"), override=True)
     args = parse_args()
-    rows = read_rows(args.data, args.ids)
+    check_test_guard(args)
+    rows = read_split_rows(args.data, args.split, args.ids)
     client = login_if_needed(rows)
     judge = None if args.no_llm else Judge.from_env()
     labeler = PolicyProposalLabeler(client, args.inputs, judge=judge, use_llm=not args.no_llm)

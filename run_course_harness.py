@@ -23,6 +23,7 @@ import pandas as pd
 from atproto import Client
 from dotenv import load_dotenv
 
+from labeler.dataset import read_rows
 from labeler.llm_judge import QuotaExhausted
 from labeler.loader import SOURCE_REAL
 from policy_proposal_labeler import PolicyProposalLabeler
@@ -37,8 +38,7 @@ DEFAULT_URLS_FILE = Path("data/real_post_urls.csv")
 
 def export_urls(data_file: Path = DATA_FILE, output: Path = DEFAULT_URLS_FILE) -> int:
     """Write the real rows of data.csv as a starter-format URL CSV; returns the row count."""
-    with open(data_file, newline="", encoding="utf-8") as file:
-        rows = [row for row in csv.DictReader(file) if row["source"] == SOURCE_REAL]
+    rows = [row for row in read_rows(data_file) if row["source"] == SOURCE_REAL]
     with open(output, "w", newline="", encoding="utf-8") as file:
         writer = csv.writer(file)
         writer.writerow(["URL", "Labels"])

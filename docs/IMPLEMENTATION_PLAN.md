@@ -72,6 +72,10 @@ Keep this list updated: the video and report must discuss what we had to change 
    opt-in (`LLM_PROVIDER_FALLBACK`) and recorded per post and in the manifest, never silent. A live check
    showed why this matters: on `syn-001`, `qwen2.5vl:7b` answered `likely_manipulated_or_fabricated: false`
    where Flash-Lite answered `true`. (ITERATION_LOG entry 1.)
+10. **Dev/test split.** A2 proposed no held-out set. With ~150 posts and an LLM prompt plus a flag rule to
+    tune, tuning on the whole set would overstate results. `data.csv` now has a `split` column: about 1/3
+    `dev` (all prompt / flag-rule / term-list tuning), 2/3 `test` (scored **once**, at the end), stratified
+    by category. The 5 seed rows are `dev` because they were seen during development. (ITERATION_LOG entry 2.)
 
 ---
 
@@ -212,6 +216,7 @@ Target **~150 posts**. Columns:
 |---|---|
 | `id` | stable id |
 | `source` | `real` or `synthetic` |
+| `split` | `dev` (tune on these) or `test` (scored once at the end); see below |
 | `url` | Bluesky URL (real posts) |
 | `text` | post text (synthetic posts; optional cache for real) |
 | `image_path` | `data/images/...` (synthetic) |
@@ -235,6 +240,11 @@ Target **~150 posts**. Columns:
 
 Hard negatives are where the precision story comes from: each category maps to an A2 out-of-scope rule.
 
+**Dev/test split** (§2 item 10, `labeler/dataset.py`): about 1/3 of each category is `dev`, the rest `test`
+(target ≈ 50 dev / 100 test). `python -m scripts.assign_splits` assigns rows without a split by a hash of their
+id, per category. Assignments never change once set, so growing the dataset never moves a test row into dev.
+Rows seen during development (the 5 seed rows) are `dev`.
+
 **Collection:** real posts via `app.bsky.feed.searchPosts` (queries like politician names × "airdrop",
 "presale", "giveaway", "memecoin"). Synthetic positives written by hand from A2's examples; images made
 by compositing (fake broadcast lower-thirds, fake tweet screenshots). No real scam wallets or links: use
@@ -248,6 +258,10 @@ pre-adjudication agreement (Cohen's κ).
 
 ## 6. Evaluation (`evaluate.py`)
 
+- **Tune on dev, score test once.** `python evaluate.py` runs the `dev` split by default. `--split test`
+  (or `all`) requires `--final-test` and is refused if a saved run already scored test rows (unless
+  `--rescore-test`, which must be explained in the iteration log). The manifest records `split` and
+  per-category `split_counts`.
 - **Classification:** confusion matrix, accuracy, precision, recall, F1; per-category breakdown
   (which hard-negative types cause false positives).
 - **Ablation:** stage 1 only (`--no-llm`) vs full pipeline. This shows what the LLM adds.
