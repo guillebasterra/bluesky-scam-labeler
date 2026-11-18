@@ -145,14 +145,14 @@ def ablation(metrics: dict, run_id: str) -> Path:
     axis.set_xticks(range(len(names)), ["precision", "recall", "F1"])
     axis.set_ylim(0, 1.12)
     axis.legend(loc="upper center", bbox_to_anchor=(0.5, -0.1), ncol=2)
-    axis.set_title("What the LLM adds (ablation)", pad=18)
+    axis.set_title("What the LLM adds (ablation)", pad=30)
     reached = metrics["funnel"]["pct_reaching_stage2"]
-    subtitle(axis, f"run {run_id} · Stage 1 only = every Stage 1 flag labeled · {reached}% of posts reached Stage 2")
+    subtitle(axis, f"run {run_id} · {reached}% of posts reached Stage 2\nStage 1 only = every Stage 1 flag labeled")
     return save(figure, "ablation_stage1_vs_full.png")
 
 
 STAGE_NAMES = {"load": "load post", "stage1": "Stage 1", "stage2": "Stage 2 (this run)",
-               "llm_call": "LLM call (uncached)"}
+               "llm_call": "LLM call incl. retries"}
 
 
 def latency_by_stage(metrics: dict, run_id: str) -> Path:
@@ -174,14 +174,17 @@ def latency_by_stage(metrics: dict, run_id: str) -> Path:
     axis.set_yticks(range(len(stages)), [STAGE_NAMES[s] for s in stages])
     axis.invert_yaxis()
     axis.set_xlabel("seconds per post (log scale)")
-    axis.legend(loc="lower right")
-    axis.set_title("Latency by stage", pad=18)
-    subtitle(axis, f"run {run_id} · LLM call = original API latency, also known for cache hits")
+    axis.legend(loc="upper center", bbox_to_anchor=(0.5, -0.22), ncol=2)
+    axis.set_title("Latency by stage", pad=30)
+    subtitle(axis, f"run {run_id}\nLLM call = original latency incl. retries/backoff (known for cache hits)")
     return save(figure, "latency_by_stage.png")
 
 
 def format_seconds(value: float) -> str:
-    return f"{value * 1000:.2g} ms" if value < 1 else f"{value:.1f} s"
+    """0.5 ms, 250 ms, 45.3 s."""
+    if value < 0.01:
+        return f"{value * 1000:.1f} ms"
+    return f"{value * 1000:.0f} ms" if value < 1 else f"{value:.1f} s"
 
 
 def iteration_trend(runs: List[Path]) -> Path:
@@ -195,13 +198,15 @@ def iteration_trend(runs: List[Path]) -> Path:
     figure, axis = plt.subplots(figsize=(max(5.5, 1.1 * len(runs) + 3), 3.8))
     axis.grid(axis="x", visible=False)
     positions = list(range(len(runs)))
-    for values, label, color in ((precision, "precision", SERIES[0]), (recall, "recall", SERIES[1])):
+    series = ((precision, "precision", SERIES[0], 9), (recall, "recall", SERIES[1], -9))
+    for values, label, color, label_offset in series:
         points = [(p, v) for p, v in zip(positions, values) if v is not None]
         if points:
             xs, ys = zip(*points)
             axis.plot(xs, ys, color=color, linewidth=2, marker="o", markersize=8,
                       markeredgecolor=SURFACE, markeredgewidth=2, label=label)
-            axis.annotate(f"{label} {ys[-1]:.2f}", (xs[-1], ys[-1]), xytext=(8, 0), textcoords="offset points",
+            axis.annotate(f"{label} {ys[-1]:.2f}", (xs[-1], ys[-1]), xytext=(10, label_offset),
+                          textcoords="offset points",
                           va="center", fontsize=8, color=INK_SECONDARY)
     axis.set_xticks(positions, labels, rotation=20 if len(runs) > 4 else 0, ha="right" if len(runs) > 4 else "center")
     axis.set_xlim(-0.5, len(runs) - 0.5 + 0.8)

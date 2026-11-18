@@ -30,6 +30,12 @@ The report's iteration section and `docs/TEAM_HANDOFF.md` are written from this 
 ## 0. Baseline: M3–M5 pipeline (2026-11-18, Guillermo + Claude)
 - **Changed:** first end-to-end version. Prompt `v1`, flag rule `v1`, 5-row seed `data.csv`.
 - **Why:** baseline for all later comparisons.
-- **Before → after:** (none) → see the runs listed below
-- **Deltas:** n/a
+- **Runs:** `20261118-1405_baseline` (full) and `20261118-1405_stage1-only` (same commit `b5e4d5f`, clean tree)
+- **Result:** 5/5 correct in both (TP 2, TN 3); 40% of posts reached Stage 2 (the 2 flagged ones); `real-003`
+  was removed by the no-image rule. Est. $334.78 per 1M posts at paid rates. With n=5 these numbers
+  only show that the pipeline works; they are not a performance claim.
+- **Note:** both Stage 2 verdicts came from the **fallback** `gemini-3.5-flash-lite`, because `gemini-3.8-flash`
+  returned 503 (overloaded) on every retry. `manifest.json` records `fallback_used: true`. The `real-002`
+  LLM latency (70s) is mostly retries/backoff.
+- **Deltas:** n/a (baseline)
 - **Plan §2:** items 1–8 as of this commit

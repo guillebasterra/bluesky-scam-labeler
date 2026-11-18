@@ -93,7 +93,7 @@ def format_stage2(stage2: Optional[dict], latency: dict) -> list:
     lines.append(f"  figure: {judgment['figure_name'] or '-'}   confidence: {judgment['confidence']}")
     lines.append("  rationale:")
     lines.append(wrap(judgment["rationale"], indent="    "))
-    lines.append(f"  LLM call latency: {stage2['llm_latency_s']}s   tokens in/out/thinking: "
+    lines.append(f"  LLM latency (incl. retries): {stage2['llm_latency_s']}s   tokens in/out/thinking: "
                  f"{stage2['input_tokens']}/{stage2['output_tokens']}/{stage2['thought_tokens']}")
     return lines
 
