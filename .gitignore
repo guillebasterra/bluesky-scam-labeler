@@ -7,3 +7,7 @@ __pycache__/
 .pytest_cache/
 cache/
 results/runs/
+# Synthetic scam images are rebuilt locally (python -m scripts.make_sample_images);
+# the repo is public, so they are never committed.
+data/images/*.png
+data/images/portraits/

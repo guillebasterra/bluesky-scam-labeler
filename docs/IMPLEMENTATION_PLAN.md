@@ -46,6 +46,13 @@ Keep this list updated: the video and report must discuss what we had to change 
    (downrank, remove, ban) assumed a platform-level moderator; a third-party labeler can only label.
 4. **Synthetic positives.** A2 found only one real in-scope post on Bluesky. Our test set's positives
    are mostly synthetic; real posts are used mainly as hard negatives.
+5. **"Synthetic likeness" includes compositing.** A2 criterion 1 says the likeness is "AI-generated or
+   materially altered". We count a real photo composited into a fabricated broadcast or ad (as in the A2
+   `$TRUMP` example, `real-002`) as materially altered, and build synthetic positives the same way from
+   public-domain official portraits. A real photo with only a fake quote or caption stays out of scope
+   (`hn-real-photo-fake-quote`). This line is the fuzziest one in the rubric, so the annotation rubric must spell it out.
+6. **Text-only fake claims are out of scope.** A fake "Trump announced an airdrop" post with no image fails
+   criterion 1 (no synthetic media), so it gets no label (`hn-no-synthetic-media`).
 
 ---
 
@@ -70,13 +77,27 @@ Keep this list updated: the video and report must discuss what we had to change 
 
 ### 3.1 Loader (`labeler/loader.py`)
 - `Post` dataclass: `source_id`, `text`, `images: list[bytes]`, `alt_texts`, `links`, `author_handle`, `source` (real/synthetic).
+  `alt_texts[i]` belongs to `images[i]` (`""` when missing); `Post` raises if the lengths differ, because stage 2 pairs them.
 - `post_from_bluesky_url(client, url)`: uses `pylabel.post_from_url` for the record; resolves image
   blobs via the Bluesky CDN (`https://cdn.bsky.app/img/feed_fullsize/plain/{did}/{cid}@jpeg`); pulls
-  links from facets and external embeds.
-- `post_from_row(row)`: builds a `Post` from a `data.csv` row (text + local image path) for synthetic posts.
+  links from facets and external embeds. URLs may use a DID instead of a handle
+  (`/profile/did:plc:…/post/…`); the handle is then looked up via `getProfile`, falling back to the DID.
+- `post_from_row(row, base_dir)`: builds a `Post` from a `data.csv` row (text + local image path) for synthetic posts.
+  `image_path` may hold several paths separated by `;`. Links are pulled from the text with a regex that also
+  catches bare domains (`claim.invalid`), matching how the Bluesky app auto-links them into facets.
+- `load_post(client, row, base_dir)`: dispatches on `source`: real rows go through the URL loader (keeping the
+  row `id` as `source_id`), synthetic rows are read from disk. URL-only posts use their `at://` URI as `source_id`.
+- Image download failures are logged and the image is dropped with its alt text (the post still loads); a missing
+  local image raises, since it's a data bug.
+- Smoke test: `python -m scripts.show_posts` loads and prints every `data.csv` row.
 
 **Decision:** synthetic scam posts stay local (text + image files in `data/images/`). We don't publish
-fake scams on a public Bluesky account. Real posts are referenced by URL.
+fake scams on a public Bluesky account. Real posts are referenced by URL. Synthetic images composite
+public-domain official portraits (Wikimedia Commons; source + license in `data/images/SOURCES.md`) into
+fabricated broadcast/ad templates, with placeholder wallets and the reserved `.invalid` TLD for domains. No
+"synthetic" watermark, since it would leak into the LLM judgment; `source=synthetic` in `data.csv` marks them instead.
+Because the GitHub repo is public, the generated images are **gitignored** and rebuilt locally with
+`python -m scripts.make_sample_images` (for Gradescope, run it and include `data/images/` in the upload).
 
 ### 3.2 Stage 1 — signals (`labeler/signals.py`)
 Small, separately unit-tested functions, each returning what matched (for explainability):
@@ -120,6 +141,7 @@ evaluate.py                  # metrics + efficiency
 labeler/                     # loader.py, signals.py, llm_judge.py, cache.py
 labeler-inputs/              # political_figures.csv, financial_terms.csv, cta_phrases.csv
 data/images/                 # synthetic post images
+scripts/                     # show_posts.py (loader smoke test), make_sample_images.py
 results/                     # metrics.json, errors.csv, runs (gitignored except final)
 tests/                       # pytest unit tests for signals + decision logic
 pylabel/                     # course starter (unchanged)
@@ -155,6 +177,7 @@ Target **~150 posts**. Columns:
 | `hn-real-photo-fake-quote` — real photo + fabricated quote + lure (out of scope per A2) | 10 | no |
 | `hn-celebrity-scam` — non-political celebrity deepfake scam (out of scope) | 10 | no |
 | `hn-genuine-endorsement` — figure actually promoting something they're tied to | 10 | no |
+| `hn-no-synthetic-media` — fake political crypto claim in text only, no manipulated image (fails criterion 1) | 5 | no |
 | `hn-political-neutral` — ordinary political posts with links / donation asks | 25 | no |
 
 Hard negatives are where the precision story comes from: each category maps to an A2 out-of-scope rule.
@@ -198,7 +221,7 @@ pre-adjudication agreement (Cohen's κ).
 ## 8. Build order
 
 - [ ] **M0 setup:** `.env` (Bluesky + Anthropic key), venv, `python get_post_test.py` works
-- [ ] **M1 loader:** `Post` model, URL + row loaders, image fetch; 3 sample rows load
+- [x] **M1 loader:** `Post` model, URL + row loaders, image fetch; 3 sample rows load
 - [ ] **M2 stage 1:** signal functions + flag rule + pytest tests
 - [ ] **M3 stage 2:** LLM judge, JSON parsing, cache, logging
 - [ ] **M4 wiring:** `policy_proposal_labeler.py`; seed `data.csv` with ~10 rows; end-to-end run ← **Wednesday version**
