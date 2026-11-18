@@ -1,0 +1,34 @@
+name,aliases,role,country,party
+Donald Trump,trump;donald trump;president trump;realdonaldtrump,president,US,Republican
+Joe Biden,biden;joe biden;president biden,former president,US,Democratic
+Kamala Harris,kamala;kamala harris;vp harris;vice president harris,former vice president,US,Democratic
+JD Vance,jd vance;j.d. vance;vp vance;vice president vance;senator vance,vice president,US,Republican
+Barack Obama,obama;barack obama,former president,US,Democratic
+Elizabeth Warren,elizabeth warren;senator warren;sen. warren;$warren,senator,US,Democratic
+Bernie Sanders,bernie sanders;senator sanders;sen. sanders,senator,US,Independent
+Alexandria Ocasio-Cortez,ocasio-cortez;ocasio cortez;alexandria ocasio-cortez;aoc,representative,US,Democratic
+Nancy Pelosi,pelosi;nancy pelosi,representative,US,Democratic
+Ron DeSantis,desantis;ron desantis;governor desantis,governor,US,Republican
+Marjorie Taylor Greene,marjorie taylor greene,former representative,US,Republican
+Robert F. Kennedy Jr.,rfk jr;rfk;robert f. kennedy jr;robert f kennedy jr;robert kennedy jr,secretary of health,US,Independent
+Gavin Newsom,newsom;gavin newsom;governor newsom,governor,US,Democratic
+Zohran Mamdani,mamdani;zohran mamdani;mayor mamdani,mayor,US,Democratic
+Tucker Carlson,tucker carlson,political commentator,US,
+Rachel Maddow,rachel maddow;maddow,political commentator,US,
+Mark Carney,mark carney;prime minister carney;pm carney,prime minister,Canada,Liberal
+Justin Trudeau,trudeau;justin trudeau,former prime minister,Canada,Liberal
+Pierre Poilievre,poilievre;pierre poilievre,opposition leader,Canada,Conservative
+Keir Starmer,starmer;keir starmer,prime minister,UK,Labour
+Rishi Sunak,sunak;rishi sunak,former prime minister,UK,Conservative
+Nigel Farage,farage;nigel farage,party leader,UK,Reform UK
+Emmanuel Macron,macron;emmanuel macron,president,France,Renaissance
+Friedrich Merz,friedrich merz;chancellor merz,chancellor,Germany,CDU
+Ursula von der Leyen,von der leyen;ursula von der leyen,commission president,EU,EPP
+Volodymyr Zelensky,zelensky;zelenskyy;zelenskiy;volodymyr zelensky,president,Ukraine,Servant of the People
+Narendra Modi,modi;narendra modi;pm modi,prime minister,India,BJP
+Luiz Inacio Lula da Silva,lula;lula da silva,president,Brazil,PT
+Jair Bolsonaro,bolsonaro;jair bolsonaro,former president,Brazil,PL
+Javier Milei,milei;javier milei,president,Argentina,La Libertad Avanza
+Claudia Sheinbaum,sheinbaum;claudia sheinbaum,president,Mexico,Morena
+Nayib Bukele,bukele;nayib bukele,president,El Salvador,Nuevas Ideas
+Anthony Albanese,albanese;anthony albanese,prime minister,Australia,Labor

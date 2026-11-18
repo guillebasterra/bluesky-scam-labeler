@@ -46,13 +46,23 @@ Keep this list updated: the video and report must discuss what we had to change 
    (downrank, remove, ban) assumed a platform-level moderator; a third-party labeler can only label.
 4. **Synthetic positives.** A2 found only one real in-scope post on Bluesky. Our test set's positives
    are mostly synthetic; real posts are used mainly as hard negatives.
-5. **"Synthetic likeness" includes compositing.** A2 criterion 1 says the likeness is "AI-generated or
-   materially altered". We count a real photo composited into a fabricated broadcast or ad (as in the A2
-   `$TRUMP` example, `real-002`) as materially altered, and build synthetic positives the same way from
-   public-domain official portraits. A real photo with only a fake quote or caption stays out of scope
-   (`hn-real-photo-fake-quote`). This line is the fuzziest one in the rubric, so the annotation rubric must spell it out.
+5. **"Synthetic likeness" includes compositing into fabricated branded material.** A2 criterion 1 says the
+   likeness is "AI-generated or materially altered". Decided line (see `docs/ANNOTATION_RUBRIC.md` Q1):
+   **in scope** if the image is AI-generated/AI-edited, *or* a real photo is composited into a fake ad,
+   fake broadcast/news graphic, fake official announcement or fake promo (the image itself impersonates a
+   media artifact, as in the A2 `$TRUMP` example `real-002`). **Out of scope:** an unedited photo with the
+   fake claim only in the post text, or a plain quote card (real photo + quote overlay, no ad/broadcast/
+   official framing). Synthetic positives are built by compositing public-domain official portraits.
 6. **Text-only fake claims are out of scope.** A fake "Trump announced an airdrop" post with no image fails
    criterion 1 (no synthetic media), so it gets no label (`hn-no-synthetic-media`).
+7. **Scope rule: no image → `[]` before any LLM call.** Criterion 1 needs a synthetic likeness in an
+   image, and we only handle images. "Has image" counts every image the loader surfaces: direct
+   attachments, quote-post media, the quoted post's images, and link-card thumbnails (scammers can put
+   the fake ad in a link card). Stage 1 still computes signals for these posts so explanations can show
+   what matched, but never flags them. This also cuts LLM calls.
+8. **Scope rule: video-only → `[]`.** A post with video but no image is out of scope (audio/video
+   dropped in item 1). Logged as its own skip reason (`video-only`, vs. `no-image`) so the eval can
+   report how many posts each rule removes.
 
 ---
 
@@ -82,6 +92,11 @@ Keep this list updated: the video and report must discuss what we had to change 
   blobs via the Bluesky CDN (`https://cdn.bsky.app/img/feed_fullsize/plain/{did}/{cid}@jpeg`); pulls
   links from facets and external embeds. URLs may use a DID instead of a handle
   (`/profile/did:plc:…/post/…`); the handle is then looked up via `getProfile`, falling back to the DID.
+- Images come from every place the post shows one, in this order: attachments (incl. quote-with-media),
+  link-card thumbnail, then the quoted post's images (fetched one level deep, from the quoted author's
+  repo). Capped at 4. `embedded_texts` holds link-card title/description, quoted post text, and video
+  alt text; `Post.all_text()` joins body, alt texts and embedded texts for Stage 1. `has_video` marks
+  any video embed. A quoted post that can't be fetched is logged and skipped.
 - `post_from_row(row, base_dir)`: builds a `Post` from a `data.csv` row (text + local image path) for synthetic posts.
   `image_path` may hold several paths separated by `;`. Links are pulled from the text with a regex that also
   catches bare domains (`claim.invalid`), matching how the Bluesky app auto-links them into facets.
@@ -99,17 +114,27 @@ fabricated broadcast/ad templates, with placeholder wallets and the reserved `.i
 Because the GitHub repo is public, the generated images are **gitignored** and rebuilt locally with
 `python -m scripts.make_sample_images` (for Gradescope, run it and include `data/images/` in the upload).
 
-### 3.2 Stage 1 — signals (`labeler/signals.py`)
+### 3.2 Stage 1 — signals (`labeler/signals.py`, term lists in `labeler/lexicon.py`)
 Small, separately unit-tested functions, each returning what matched (for explainability):
 - `match_political_figures(text)` — names, nicknames, handles from `labeler-inputs/political_figures.csv`
 - `match_financial_terms(text)` — `labeler-inputs/financial_terms.csv` (airdrop, presale, giveaway, guaranteed return, USDT, double your, etc.)
 - `find_wallet_addresses(text)` — BTC (legacy + bech32), ETH (`0x` + 40 hex), SOL (base58, 32–44 chars, context-gated to avoid false hits)
 - `find_calls_to_action(post)` — links, "DM", "claim", "send", "scan", QR mentions
-- Normalization: lowercase, strip accents, collapse whitespace; also scan alt text.
+- Normalization: lowercase, strip accents, unify curly quotes, collapse whitespace; also scan alt text,
+  link-card text and quoted text (`Post.all_text()`).
+- Implementation notes: each list compiles to one whole-word regex (longest phrase first; financial
+  terms and CTAs also match plurals). Figure aliases avoid shared names ("Warren" alone would hit
+  Warren Buffett scams, which are `hn-celebrity-scam`), and cashtags count (`$TRUMP`). Wallet regexes run on
+  raw text (base58 is case-sensitive) and don't validate checksums, so placeholder addresses match. SOL
+  candidates need a Solana context word, a digit and mixed case, and must not sit inside a URL. CTAs are
+  phrases only; links and wallets are separate signals that the rule also accepts as "action".
+- Scope check first (`scope_skip_reason`, §2 items 7–8): no image → `no-image`, video only → `video-only`.
 
-**Flag rule (v1, tune later):** `political_figure AND (financial_term OR wallet) AND (cta OR link OR wallet)`.
-Also flag `financial_term AND wallet AND has_image` even without a named figure (the figure may only
-appear in the image). Goal: stage-1 recall ≈ 95%+ on positives.
+**Flag rule (v1, tune later):** `political_figure AND (financial_term OR wallet) AND (cta OR link OR wallet)`
+(reason `named-figure`). Also flag `financial_term AND wallet` even without a named figure (reason
+`wallet-lure`; the post has an image by the scope rule, and the figure may only appear in it). Goal:
+stage-1 recall ≈ 95%+ on positives. Known gap: an image-only figure with a link but no wallet isn't
+flagged; revisit in M7 with eval data.
 
 ### 3.3 Stage 2 — LLM judgment (`labeler/llm_judge.py`)
 - Zero-cost LLM, provider set in `.env` (`LLM_PROVIDER`):
@@ -138,7 +163,7 @@ appear in the image). Goal: stage-1 recall ≈ 95%+ on positives.
 policy_proposal_labeler.py   # required by spec
 data.csv                     # required by spec — test set
 evaluate.py                  # metrics + efficiency
-labeler/                     # loader.py, signals.py, llm_judge.py, cache.py
+labeler/                     # loader.py, lexicon.py, signals.py, llm_judge.py, cache.py
 labeler-inputs/              # political_figures.csv, financial_terms.csv, cta_phrases.csv
 data/images/                 # synthetic post images
 scripts/                     # show_posts.py (loader smoke test), make_sample_images.py
@@ -146,7 +171,7 @@ results/                     # metrics.json, errors.csv, runs (gitignored except
 tests/                       # pytest unit tests for signals + decision logic
 pylabel/                     # course starter (unchanged)
 test_labeler.py, get_post_test.py   # course starter
-docs/                        # PDFs + this plan + annotation rubric
+docs/                        # PDFs + this plan + ANNOTATION_RUBRIC.md
 ```
 
 ---
@@ -220,9 +245,9 @@ pre-adjudication agreement (Cohen's κ).
 
 ## 8. Build order
 
-- [ ] **M0 setup:** `.env` (Bluesky + Anthropic key), venv, `python get_post_test.py` works
+- [x] **M0 setup:** `.env` (Bluesky + Gemini key), venv, `python get_post_test.py` works
 - [x] **M1 loader:** `Post` model, URL + row loaders, image fetch; 3 sample rows load
-- [ ] **M2 stage 1:** signal functions + flag rule + pytest tests
+- [x] **M2 stage 1:** signal functions + flag rule + pytest tests
 - [ ] **M3 stage 2:** LLM judge, JSON parsing, cache, logging
 - [ ] **M4 wiring:** `policy_proposal_labeler.py`; seed `data.csv` with ~10 rows; end-to-end run ← **Wednesday version**
 - [ ] **M5 eval:** `evaluate.py` with metrics, ablation, efficiency, error report

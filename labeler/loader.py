@@ -1,7 +1,8 @@
 """Turn Bluesky URLs and local data.csv rows into a common Post object.
 
-Real posts are fetched through the starter's `post_from_url`, and their image
-blobs are downloaded from the Bluesky CDN. Synthetic posts never leave the
+Real posts are fetched through the starter's `post_from_url`; every image the
+post shows (attachments, link-card thumbnail, quoted post images) is
+downloaded from the Bluesky CDN. Synthetic posts never leave the
 machine: their text lives in data.csv and their images in data/images/.
 """
 
@@ -20,9 +21,7 @@ logger = logging.getLogger(__name__)
 
 CDN_IMAGE_URL = "https://cdn.bsky.app/img/feed_fullsize/plain/{did}/{cid}@jpeg"
 IMAGE_FETCH_TIMEOUT_SECONDS = 10
-MAX_IMAGES = 4  # Bluesky allows at most 4 images per post
-
-ImageRef = Tuple[str, str]  # (blob CID, alt text)
+MAX_IMAGES = 4  # images handed to stage 2; Bluesky allows 4 attachments per post
 
 SOURCE_REAL = "real"
 SOURCE_SYNTHETIC = "synthetic"
@@ -30,16 +29,26 @@ SOURCE_SYNTHETIC = "synthetic"
 LINK_FACET_TYPE = "app.bsky.richtext.facet#link"
 IMAGES_EMBED_TYPE = "app.bsky.embed.images"
 EXTERNAL_EMBED_TYPE = "app.bsky.embed.external"
+VIDEO_EMBED_TYPE = "app.bsky.embed.video"
+QUOTE_EMBED_TYPE = "app.bsky.embed.record"
 RECORD_WITH_MEDIA_EMBED_TYPE = "app.bsky.embed.recordWithMedia"
+POST_COLLECTION = "app.bsky.feed.post"
 
 IMAGE_PATH_SEPARATOR = ";"
+
+# Top-level domains recognized without "https://" or a path: common ones plus
+# TLDs popular with scam sites, and the reserved ones our synthetic data uses.
+BARE_DOMAIN_TLDS = (
+    "com", "net", "org", "io", "co", "xyz", "app", "finance", "buzz", "site", "online",
+    "top", "live", "club", "vip", "pro", "info", "shop", "fun", "cc", "invalid", "example",
+)
 
 # Explicit URLs, or bare domains like "claim.example/airdrop". Bluesky's app
 # turns both into link facets, so synthetic text gets the same treatment.
 LINK_PATTERN = re.compile(
     r"https?://[^\s<>\"']+"
     r"|\b(?:[a-z0-9-]+\.)+[a-z]{2,24}/[^\s<>\"']*"
-    r"|\b(?:[a-z0-9-]+\.)+(?:com|net|org|io|xyz|app|finance|invalid|example)\b",
+    r"|\b(?:[a-z0-9-]+\.)+(?:" + "|".join(BARE_DOMAIN_TLDS) + r")\b",
     re.IGNORECASE,
 )
 TRAILING_PUNCTUATION = ".,;:!?)]}"
@@ -47,7 +56,13 @@ TRAILING_PUNCTUATION = ".,;:!?)]}"
 
 @dataclass
 class Post:
-    """A post in the shape every pipeline stage expects, whatever its origin."""
+    """A post in the shape every pipeline stage expects, whatever its origin.
+
+    `images` holds every image the post shows: attached images, a link card's
+    thumbnail, and a quoted post's images, in that order (capped at MAX_IMAGES).
+    `embedded_texts` holds text the post shows outside its own body: link-card
+    titles/descriptions, quoted post text, and video alt text.
+    """
 
     source_id: str
     text: str
@@ -56,6 +71,8 @@ class Post:
     images: List[bytes] = field(default_factory=list)
     alt_texts: List[str] = field(default_factory=list)  # alt_texts[i] describes images[i]; "" if none
     links: List[str] = field(default_factory=list)
+    embedded_texts: List[str] = field(default_factory=list)
+    has_video: bool = False
     url: Optional[str] = None
 
     def __post_init__(self) -> None:
@@ -64,6 +81,10 @@ class Post:
             raise ValueError(
                 f"{self.source_id}: {len(self.images)} images but {len(self.alt_texts)} alt texts"
             )
+
+    def all_text(self) -> str:
+        """Every piece of text a reader of the post would see, newline-joined."""
+        return "\n".join(part for part in [self.text, *self.alt_texts, *self.embedded_texts] if part)
 
     def summary(self) -> str:
         """Return a short human-readable description (image bytes elided)."""
@@ -74,10 +95,39 @@ class Post:
                 f"  author: {self.author_handle or '-'}",
                 f"  url:    {self.url or '-'}",
                 f"  text:   {self.text!r}",
-                f"  images: {len(self.images)} ({image_sizes or 'none'})",
+                f"  images: {len(self.images)} ({image_sizes or 'none'})  video: {self.has_video}",
                 f"  alt:    {self.alt_texts}",
+                f"  embed:  {self.embedded_texts}",
                 f"  links:  {self.links}",
             ]
+        )
+
+
+@dataclass(frozen=True)
+class BlobImage:
+    """An image blob to fetch from the CDN: whose repo it lives in, and its alt text."""
+
+    did: str
+    cid: str
+    alt: str = ""
+
+
+@dataclass
+class EmbedContent:
+    """What an embed contributes to a post: images, text, links, video presence."""
+
+    images: List[BlobImage] = field(default_factory=list)
+    texts: List[str] = field(default_factory=list)
+    links: List[str] = field(default_factory=list)
+    has_video: bool = False
+
+    def merge(self, other: "EmbedContent") -> "EmbedContent":
+        """Combine two contents, keeping this one's items first."""
+        return EmbedContent(
+            images=self.images + other.images,
+            texts=self.texts + other.texts,
+            links=self.links + other.links,
+            has_video=self.has_video or other.has_video,
         )
 
 
@@ -87,7 +137,7 @@ class Post:
 
 
 def post_from_bluesky_url(client: Client, url: str, source_id: Optional[str] = None) -> Post:
-    """Fetch a Bluesky post by URL, including its images from the CDN.
+    """Fetch a Bluesky post by URL, including every image it shows.
 
     Args:
         client: A logged-in atproto client.
@@ -97,9 +147,11 @@ def post_from_bluesky_url(client: Client, url: str, source_id: Optional[str] = N
     """
     response = post_from_url(client, url)
     record = response.value
-    did = did_from_at_uri(response.uri)
-    image_refs = image_refs_from_embed(record.embed)[:MAX_IMAGES]
-    images, alt_texts = fetch_cdn_images(did, image_refs)
+    content = content_from_embed(record.embed, did_from_at_uri(response.uri))
+    quoted_uri = quoted_post_uri(record.embed)
+    if quoted_uri:
+        content = content.merge(content_from_quoted_post(client, quoted_uri))
+    images, alt_texts = fetch_cdn_images(content.images[:MAX_IMAGES])
     return Post(
         source_id=source_id or response.uri,
         text=record.text or "",
@@ -107,7 +159,9 @@ def post_from_bluesky_url(client: Client, url: str, source_id: Optional[str] = N
         author_handle=resolve_author_handle(client, handle_from_post_url(url)),
         images=images,
         alt_texts=alt_texts,
-        links=dedupe(links_from_facets(record.facets) + links_from_embed(record.embed)),
+        links=dedupe(links_from_facets(record.facets) + content.links),
+        embedded_texts=content.texts,
+        has_video=content.has_video,
         url=url,
     )
 
@@ -154,23 +208,65 @@ def media_from_embed(embed: Any) -> Any:
     return embed
 
 
-def links_from_embed(embed: Any) -> List[str]:
-    """Return the link-card URL if the post embeds an external link."""
-    media = media_from_embed(embed)
-    if media is not None and media.py_type == EXTERNAL_EMBED_TYPE:
-        return [media.external.uri]
-    return []
+def content_from_embed(embed: Any, did: str) -> EmbedContent:
+    """Collect images, text, links and video presence from a post's own media.
 
-
-def image_refs_from_embed(embed: Any) -> List[ImageRef]:
-    """Return (blob CID, alt text) pairs for every image in the embed.
-
-    Videos and other media types are ignored (out of scope, see plan §2).
+    `did` is the repo that owns the blobs (the post's author). Quoted posts
+    are handled separately by `content_from_quoted_post`.
     """
     media = media_from_embed(embed)
-    if media is None or media.py_type != IMAGES_EMBED_TYPE:
-        return []
-    return [(str(image.image.cid), image.alt or "") for image in media.images]
+    if media is None:
+        return EmbedContent()
+    if media.py_type == IMAGES_EMBED_TYPE:
+        return EmbedContent(
+            images=[BlobImage(did, str(image.image.cid), image.alt or "") for image in media.images]
+        )
+    if media.py_type == EXTERNAL_EMBED_TYPE:
+        return content_from_link_card(media.external, did)
+    if media.py_type == VIDEO_EMBED_TYPE:
+        return EmbedContent(texts=[media.alt] if media.alt else [], has_video=True)
+    return EmbedContent()
+
+
+def content_from_link_card(card: Any, did: str) -> EmbedContent:
+    """A link card adds its URL, its title/description, and its thumbnail image."""
+    thumb = [BlobImage(did, str(card.thumb.cid))] if card.thumb else []
+    texts = [text for text in (card.title, card.description) if text]
+    return EmbedContent(images=thumb, texts=texts, links=[card.uri])
+
+
+def quoted_post_uri(embed: Any) -> Optional[str]:
+    """Return the at:// URI of a quoted post, or None if nothing is quoted.
+
+    Quotes of non-post records (feeds, lists, starter packs) are ignored.
+    """
+    if embed is None:
+        return None
+    if embed.py_type == QUOTE_EMBED_TYPE:
+        uri = embed.record.uri
+    elif embed.py_type == RECORD_WITH_MEDIA_EMBED_TYPE:
+        uri = embed.record.record.uri
+    else:
+        return None
+    return uri if f"/{POST_COLLECTION}/" in uri else None
+
+
+def content_from_quoted_post(client: Client, at_uri: str) -> EmbedContent:
+    """Fetch a quoted post (one level deep) and return its text, links and media.
+
+    A quoted post that can't be fetched (deleted, blocked) is logged and skipped.
+    """
+    did = did_from_at_uri(at_uri)
+    rkey = at_uri.rstrip("/").split("/")[-1]
+    try:
+        record = client.get_post(rkey, did).value
+    except Exception as error:  # deleted or blocked quotes shouldn't sink the post
+        logger.warning("Could not fetch quoted post %s: %s", at_uri, error)
+        return EmbedContent()
+    own = EmbedContent(
+        texts=[record.text] if record.text else [], links=links_from_facets(record.facets)
+    )
+    return own.merge(content_from_embed(record.embed, did))
 
 
 def cdn_image_url(did: str, cid: str) -> str:
@@ -178,18 +274,18 @@ def cdn_image_url(did: str, cid: str) -> str:
     return CDN_IMAGE_URL.format(did=did, cid=cid)
 
 
-def fetch_cdn_images(did: str, image_refs: List[ImageRef]) -> Tuple[List[bytes], List[str]]:
-    """Download each referenced image, returning aligned (images, alt_texts).
+def fetch_cdn_images(blob_images: List[BlobImage]) -> Tuple[List[bytes], List[str]]:
+    """Download each image blob, returning aligned (images, alt_texts).
 
     An image that fails to download is logged and dropped together with its
     alt text, so the two lists always stay index-aligned.
     """
     images, alt_texts = [], []
-    for cid, alt in image_refs:
-        image = fetch_image(cdn_image_url(did, cid))
+    for blob in blob_images:
+        image = fetch_image(cdn_image_url(blob.did, blob.cid))
         if image is not None:
             images.append(image)
-            alt_texts.append(alt)
+            alt_texts.append(blob.alt)
     return images, alt_texts
 
 
