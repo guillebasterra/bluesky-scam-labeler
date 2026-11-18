@@ -39,3 +39,31 @@ The report's iteration section and `docs/TEAM_HANDOFF.md` are written from this 
   LLM latency (70s) is mostly retries/backoff.
 - **Deltas:** n/a (baseline)
 - **Plan §2:** items 1–8 as of this commit
+
+## 1. One model, answering-model provenance, pure call latency (2026-11-18, Guillermo + Claude)
+- **Changed:** `LLM_MODEL` `gemini-3.8-flash` → **`gemini-3.5-flash-lite`** for every evaluated run, with no model
+  fallback (`LLM_FALLBACK_MODEL` empty). The cache is now keyed by the model that **answered** + prompt version +
+  post content (no row id). Per-attempt API latency is recorded separately from retry/backoff overhead and RPM
+  pacing. Also: post snapshots (`cache/posts/`), free-tier pacing + daily counter, quota stop / opt-in Ollama
+  switch. Prompt (`v1`) and flag rule (`v1`) are **unchanged**, so no version bump.
+- **Why:** in run `20261118-1405_baseline` the manifest's `model` said `gemini-3.8-flash`, but both Stage 2
+  verdicts came from the fallback Flash-Lite (3.8 returned 503 on every retry; `fallback_used: true`), and both
+  were cached under the 3.8 key. Its `llm_latency_s` (20.6s for `syn-001`, 70.0s for `real-002`) was mostly
+  retries/backoff, not model time. The two old cache entries were discarded (they stay in git history; that
+  run's `decisions.jsonl` already shows `model_used: gemini-3.5-flash-lite`).
+- **Before → after:** `20261118-1405_baseline` → `20261118-1545_baseline-v2` (commit `e3d06b7`, clean tree)
+- **Deltas:** (from `python -m scripts.compare_runs`)
+  | metric | before → after |
+  |---|---|
+  | precision / recall / F1 / accuracy | 1.0 → 1.0 |
+  | TP / FP / TN / FN | 2 / 0 / 3 / 0 → 2 / 0 / 3 / 0 |
+  | % reaching stage 2 | 40.0 → 40.0 |
+  | est. $ / 1M posts | 334.78 → 315.28 (−19.5; fresh calls used slightly fewer tokens) |
+  | LLM call p50 | 45.3s *incl. retries* → **3.68s pure API time** (retry overhead 0s; RPM pacing 2.06s, reported separately) |
+- **Provenance in baseline-v2:** `models_answered: {gemini:gemini-3.5-flash-lite: 2}`, `mixed_providers: false`,
+  `fallback_used: false`, `post_origins`: 3 live (now snapshotted) + 2 local.
+- **Outcome changes:** none. Both positives are still TP with fresh Flash-Lite verdicts.
+- **Related observation (not a run):** a live check of the Ollama fallback on `syn-001` returned
+  `likely_manipulated_or_fabricated: false` from `qwen2.5vl:7b` (Flash-Lite: `true`), which would be a FN. Switching
+  providers mid-run changes results, hence the explicit, recorded switch.
+- **Plan §2:** item 9.

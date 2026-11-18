@@ -1,0 +1,67 @@
+{
+  "format": 1,
+  "source_id": "real-001",
+  "url": "https://bsky.app/profile/web3newswire.bsky.social/post/3n246oh6g3k2y",
+  "author_handle": "web3newswire.bsky.social",
+  "fetched_at": "2026-11-18T20:45:20+00:00",
+  "text": "Trump’s memecoin went from a $72B peak to $340M.\n\nIt hit a record low of $1.12 after the midterms, down over 99%.\n\nEarly wallets cashed out. Fans held.\n\n#TRUMP #Memecoin #Crypto",
+  "facets": [
+    {
+      "features": [
+        {
+          "tag": "TRUMP",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 161,
+        "byteStart": 155,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "Memecoin",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 171,
+        "byteStart": 162,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "Crypto",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 179,
+        "byteStart": 172,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    }
+  ],
+  "links": [],
+  "embedded_texts": [],
+  "has_video": false,
+  "images": [
+    {
+      "file": "image_1.jpg",
+      "alt": "",
+      "sha256": "0d99b8a31214cbc36e179bb1961f36caf9d420adf5b835ddab2d4c27add37ed4"
+    },
+    {
+      "file": "image_2.jpg",
+      "alt": "",
+      "sha256": "77172a42eee2912dfbea4a98c5340dca634692bfd99612a8e7d1e9211c4425d0"
+    }
+  ]
+}

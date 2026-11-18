@@ -175,7 +175,7 @@ def latency_by_stage(metrics: dict, run_id: str) -> Path:
     axis.invert_yaxis()
     axis.set_xlabel("seconds per post (log scale)")
     axis.legend(loc="upper center", bbox_to_anchor=(0.5, -0.22), ncol=2)
-    axis.set_title("Latency by stage", pad=30)
+    axis.set_title("Latency by stage", pad=42)
     subtitle(axis, f"run {run_id}\n{overhead_note(metrics)}")
     return save(figure, "latency_by_stage.png")
 
@@ -185,8 +185,9 @@ def overhead_note(metrics: dict) -> str:
     retry, pacing = metrics.get("llm_retry_overhead_s"), metrics.get("llm_pacing_wait_s")
     if retry is None:  # older run format: llm_call included retries
         return "LLM call = original latency incl. retries/backoff (older run format)"
-    return (f"LLM call = pure API time of the original call · retry/backoff overhead "
-            f"{retry['total']} s over {retry['posts_affected']} post(s) · RPM pacing {pacing['total']} s")
+    return (f"LLM call = pure API time of the original call\n"
+            f"retry/backoff overhead {retry['total']} s over {retry['posts_affected']} post(s) · "
+            f"RPM pacing {pacing['total']} s (reported separately)")
 
 
 def format_seconds(value: float) -> str:
@@ -207,12 +208,13 @@ def iteration_trend(runs: List[Path]) -> Path:
     figure, axis = plt.subplots(figsize=(max(5.5, 1.1 * len(runs) + 3), 3.8))
     axis.grid(axis="x", visible=False)
     positions = list(range(len(runs)))
-    series = ((precision, "precision", SERIES[0], 9), (recall, "recall", SERIES[1], -9))
-    for values, label, color, label_offset in series:
+    # Recall is dashed and drawn on top, so equal values still show both lines.
+    series = ((precision, "precision", SERIES[0], 9, "-"), (recall, "recall", SERIES[1], -9, (0, (4, 3))))
+    for values, label, color, label_offset, style in series:
         points = [(p, v) for p, v in zip(positions, values) if v is not None]
         if points:
             xs, ys = zip(*points)
-            axis.plot(xs, ys, color=color, linewidth=2, marker="o", markersize=8,
+            axis.plot(xs, ys, color=color, linewidth=2, linestyle=style, marker="o", markersize=8,
                       markeredgecolor=SURFACE, markeredgewidth=2, label=label)
             axis.annotate(f"{label} {ys[-1]:.2f}", (xs[-1], ys[-1]), xytext=(10, label_offset),
                           textcoords="offset points",

@@ -1,0 +1,29 @@
+{
+  "attempt_latencies_s": [
+    3.684
+  ],
+  "call_latency_s": 3.684,
+  "created_at": "2026-11-18T20:45:24+00:00",
+  "fallback_used": false,
+  "first_source_id": "real-002",
+  "input_tokens": 1659,
+  "judgment": {
+    "claims_endorsement": true,
+    "confidence": 0.99,
+    "depicts_political_figure": true,
+    "figure_name": "Donald Trump",
+    "financial_ask": true,
+    "likely_manipulated_or_fabricated": true,
+    "rationale": "The post and attached promotional graphic feature Donald Trump and promote a crypto token airdrop with a link to claim tokens. The image is a fabricated promotional artifact using his likeness to endorse a speculative crypto scheme."
+  },
+  "model_requested": "gemini-3.5-flash-lite",
+  "model_used": "gemini-3.5-flash-lite",
+  "output_tokens": 118,
+  "pacing_wait_s": 0.0,
+  "prompt_version": "v1",
+  "provider": "gemini",
+  "raw_text": "{\n  \"depicts_political_figure\": true,\n  \"figure_name\": \"Donald Trump\",\n  \"likely_manipulated_or_fabricated\": true,\n  \"financial_ask\": true,\n  \"claims_endorsement\": true,\n  \"confidence\": 0.99,\n  \"rationale\": \"The post and attached promotional graphic feature Donald Trump and promote a crypto token airdrop with a link to claim tokens. The image is a fabricated promotional artifact using his likeness to endorse a speculative crypto scheme.\"\n}",
+  "retry_overhead_s": 0.0,
+  "thought_tokens": 0,
+  "total_latency_s": 3.684
+}

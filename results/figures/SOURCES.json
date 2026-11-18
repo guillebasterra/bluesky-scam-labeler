@@ -1,17 +1,18 @@
 {
   "confusion_matrix.png": [
-    "20261118-1405_baseline"
+    "20261118-1545_baseline-v2"
   ],
   "errors_by_category.png": [
-    "20261118-1405_baseline"
+    "20261118-1545_baseline-v2"
   ],
   "ablation_stage1_vs_full.png": [
-    "20261118-1405_baseline"
+    "20261118-1545_baseline-v2"
   ],
   "latency_by_stage.png": [
-    "20261118-1405_baseline"
+    "20261118-1545_baseline-v2"
   ],
   "iteration_precision_recall.png": [
-    "20261118-1405_baseline"
+    "20261118-1405_baseline",
+    "20261118-1545_baseline-v2"
   ]
 }

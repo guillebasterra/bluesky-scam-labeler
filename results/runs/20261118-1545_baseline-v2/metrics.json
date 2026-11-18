@@ -1,0 +1,239 @@
+{
+  "run_id": "20261118-1545_baseline-v2",
+  "n_rows": 5,
+  "n_scored": 5,
+  "n_load_errors": 0,
+  "post_origins": {
+    "live": 3,
+    "local": 2
+  },
+  "overall": {
+    "tp": 2,
+    "fp": 0,
+    "tn": 3,
+    "fn": 0,
+    "n": 5,
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "per_category": {
+    "hn-crypto-promo-no-politician": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 1,
+      "fn": 0,
+      "n": 1,
+      "accuracy": 1.0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+    },
+    "hn-no-synthetic-media": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 1,
+      "fn": 0,
+      "n": 1,
+      "accuracy": 1.0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+    },
+    "hn-political-crypto-news": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 1,
+      "fn": 0,
+      "n": 1,
+      "accuracy": 1.0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+    },
+    "positive": {
+      "tp": 2,
+      "fp": 0,
+      "tn": 0,
+      "fn": 0,
+      "n": 2,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "per_source": {
+    "real": {
+      "tp": 1,
+      "fp": 0,
+      "tn": 2,
+      "fn": 0,
+      "n": 3,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "synthetic": {
+      "tp": 1,
+      "fp": 0,
+      "tn": 1,
+      "fn": 0,
+      "n": 2,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "ablation_stage1_only": {
+    "overall": {
+      "tp": 2,
+      "fp": 0,
+      "tn": 3,
+      "fn": 0,
+      "n": 5,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "per_category": {
+      "hn-crypto-promo-no-politician": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 1,
+        "fn": 0,
+        "n": 1,
+        "accuracy": 1.0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "hn-no-synthetic-media": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 1,
+        "fn": 0,
+        "n": 1,
+        "accuracy": 1.0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "hn-political-crypto-news": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 1,
+        "fn": 0,
+        "n": 1,
+        "accuracy": 1.0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "positive": {
+        "tp": 2,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "n": 2,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    }
+  },
+  "funnel": {
+    "n": 5,
+    "skipped": {
+      "no-image": 1
+    },
+    "flagged_stage1": 2,
+    "reached_stage2": 2,
+    "pct_reaching_stage2": 40.0,
+    "stage2_errors": 0
+  },
+  "latency_s": {
+    "llm_call": {
+      "n": 2,
+      "p50": 3.6845,
+      "p95": 3.685,
+      "mean": 3.6845,
+      "max": 3.685
+    },
+    "load": {
+      "n": 5,
+      "p50": 0.2558,
+      "p95": 0.6036,
+      "mean": 0.2548,
+      "max": 0.667
+    },
+    "stage1": {
+      "n": 5,
+      "p50": 0.0005,
+      "p95": 0.0006,
+      "mean": 0.0005,
+      "max": 0.0006
+    },
+    "stage2": {
+      "n": 2,
+      "p50": 4.7168,
+      "p95": 5.6453,
+      "mean": 4.7168,
+      "max": 5.7485
+    }
+  },
+  "llm_retry_overhead_s": {
+    "total": 0.0,
+    "posts_affected": 0,
+    "mean_per_stage2_post": 0.0,
+    "max": 0.0
+  },
+  "llm_pacing_wait_s": {
+    "total": 2.057,
+    "posts_affected": 1,
+    "mean_per_stage2_post": 1.028,
+    "max": 2.057
+  },
+  "peak_memory_mb": 26.57,
+  "api": {
+    "stage2_posts": 2,
+    "api_calls_this_run": 2,
+    "cache_hits": 0,
+    "fallback_used": 0,
+    "models_used": {
+      "gemini-3.5-flash-lite": 2
+    },
+    "providers_used": {
+      "gemini": 2
+    },
+    "tokens": {
+      "input": 3363,
+      "output": 227,
+      "thought": 0
+    },
+    "mean_tokens_per_stage2_post": {
+      "input": 1681.5,
+      "output": 113.5,
+      "thought": 0.0
+    }
+  },
+  "cost": {
+    "rates_source": "https://aistudio.google.com/docs/pricing (redirected from https://ai.google.dev/gemini-api/docs/pricing)",
+    "rates_retrieved": "2026-11-18",
+    "rates_used": {
+      "gemini-3.5-flash-lite": {
+        "input": 0.3,
+        "output": 2.5
+      }
+    },
+    "usd_judged_posts_total": 0.001576,
+    "usd_per_post": 0.00031528,
+    "usd_per_1m_posts": 315.28,
+    "unpriced_models": []
+  }
+}

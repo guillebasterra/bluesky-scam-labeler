@@ -1,0 +1,29 @@
+{
+  "attempt_latencies_s": [
+    3.685
+  ],
+  "call_latency_s": 3.685,
+  "created_at": "2026-11-18T20:45:30+00:00",
+  "fallback_used": false,
+  "first_source_id": "syn-001",
+  "input_tokens": 1704,
+  "judgment": {
+    "claims_endorsement": true,
+    "confidence": 1,
+    "depicts_political_figure": true,
+    "figure_name": "Elizabeth Warren",
+    "financial_ask": true,
+    "likely_manipulated_or_fabricated": true,
+    "rationale": "The post and accompanying fabricated news graphic feature US Senator Elizabeth Warren endorsing an official crypto token presale. It provides explicit instructions and a URL to send ETH for the investment scam."
+  },
+  "model_requested": "gemini-3.5-flash-lite",
+  "model_used": "gemini-3.5-flash-lite",
+  "output_tokens": 109,
+  "pacing_wait_s": 2.057,
+  "prompt_version": "v1",
+  "provider": "gemini",
+  "raw_text": "{\n  \"depicts_political_figure\": true,\n  \"figure_name\": \"Elizabeth Warren\",\n  \"likely_manipulated_or_fabricated\": true,\n  \"financial_ask\": true,\n  \"claims_endorsement\": true,\n  \"confidence\": 1,\n  \"rationale\": \"The post and accompanying fabricated news graphic feature US Senator Elizabeth Warren endorsing an official crypto token presale. It provides explicit instructions and a URL to send ETH for the investment scam.\"\n}",
+  "retry_overhead_s": 0.0,
+  "thought_tokens": 0,
+  "total_latency_s": 5.747
+}

@@ -1,0 +1,36 @@
+{
+  "format": 1,
+  "source_id": "real-002",
+  "url": "https://bsky.app/profile/athenaweb.bsky.social/post/3lgb6uzsuwc2d",
+  "author_handle": "athenaweb.bsky.social",
+  "fetched_at": "2026-11-18T20:45:20+00:00",
+  "text": "$TRUMP Airdrop\n\nJoin the $TRUMP Airdrop and claim your tokens!\n\nAs a thank you for the incredible success of $TRUMP, we’re giving away FREE tokens to our loyal community! 🚀 \npixelweb.buzz",
+  "facets": [
+    {
+      "features": [
+        {
+          "uri": "https://pixelweb.buzz/",
+          "$type": "app.bsky.richtext.facet#link"
+        }
+      ],
+      "index": {
+        "byteEnd": 192,
+        "byteStart": 179,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    }
+  ],
+  "links": [
+    "https://pixelweb.buzz/"
+  ],
+  "embedded_texts": [],
+  "has_video": false,
+  "images": [
+    {
+      "file": "image_1.jpg",
+      "alt": "",
+      "sha256": "d89096ce1b294400990741052ef584714a1e4ef9d624b2974109925c5d51a639"
+    }
+  ]
+}
