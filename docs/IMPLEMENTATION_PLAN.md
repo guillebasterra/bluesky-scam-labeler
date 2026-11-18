@@ -91,7 +91,11 @@ Also flag `financial_term AND wallet AND has_image` even without a named figure 
 appear in the image). Goal: stage-1 recall ≈ 95%+ on positives.
 
 ### 3.3 Stage 2 — LLM judgment (`labeler/llm_judge.py`)
-- Anthropic API, model from `.env` (`LLM_MODEL`, default `claude-haiku-5-5`; try `claude-sonnet-5-5` if accuracy is poor).
+- Zero-cost LLM, provider set in `.env` (`LLM_PROVIDER`):
+  - `gemini` (default): Gemini API free tier via Google AI Studio key, no card needed. Vision included. Rate-limited per day, so the disk cache matters: every post is judged at most once.
+  - `ollama`: local open-weights vision model (e.g. `qwen2.5vl:7b` or `gemma3`). Free and unlimited, slower; also gives the report an on-device efficiency comparison.
+  - One `judge(post) -> dict` interface with a backend per provider, so swapping costs nothing.
+- Handle 429 rate-limit errors with backoff; never silently drop a post.
 - Input: post text, alt text, links, up to 4 images.
 - Output (strict JSON):
   `{depicts_political_figure, figure_name, likely_manipulated_or_fabricated, financial_ask, claims_endorsement, confidence, rationale}`
@@ -172,7 +176,7 @@ pre-adjudication agreement (Cohen's κ).
   (which hard-negative types cause false positives).
 - **Ablation:** stage 1 only (`--no-llm`) vs full pipeline. This shows what the LLM adds.
 - **Efficiency:** per-post latency (stage 1 vs stage 2), share of posts reaching stage 2, peak memory
-  (`tracemalloc`), API calls + tokens per post, estimated $ per 1M posts.
+  (`tracemalloc`), API calls + tokens per post, estimated $ per 1M posts at paid-tier rates (for the scale discussion).
 - **Error report:** `results/errors.csv` with signals fired + LLM rationale for every FP/FN.
 - **Targets (from A2 §3.3):** precision ≈ 90%, recall ≈ 75%.
 - Course harness check: `python test_labeler.py labeler-inputs <url-csv>` must also run.

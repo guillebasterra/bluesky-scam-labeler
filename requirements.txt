@@ -1,5 +1,6 @@
 atproto
-anthropic
+google-genai
+ollama
 pandas
 python-dotenv
 requests
