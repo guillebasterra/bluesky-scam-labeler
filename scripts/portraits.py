@@ -2,7 +2,7 @@
 
 Every file is checked against Commons' license metadata (only "Public domain"
 is accepted) before it is downloaded. Portraits and their metadata are cached
-in data/images/portraits/ (gitignored); data/images/SOURCES.md (committed)
+in data/images/portraits/ (committed); data/images/SOURCES.md (committed)
 records title, link, license, author and source for each.
 """
 
@@ -169,8 +169,8 @@ def write_sources(used_in: Dict[str, List[str]]) -> None:
     lines = [
         "# Image sources",
         "",
-        "Synthetic images are built locally by `python -m scripts.make_sample_images` and are gitignored",
-        "(the repo is public; synthetic scam content stays local). Portraits are files Wikimedia Commons lists",
+        "Synthetic images are built by `python -m scripts.make_sample_images` and committed (the repo is private;",
+        "never post them anywhere public), so cached verdicts reproduce byte-for-byte. Portraits are files Wikimedia Commons lists",
         "as **public domain**, mostly official US government portraits and US government photographers;",
         "the script refuses anything else. No image carries a watermark; `source=synthetic` in data.csv marks them.",
         "",

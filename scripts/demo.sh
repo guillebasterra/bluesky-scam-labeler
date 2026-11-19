@@ -29,7 +29,7 @@ quiet() { grep -v -E "httpx|^INFO|^WARNING" || true; }
 
 if [ ! -f .env ]; then echo "Missing .env (copy .env-TEMPLATE and fill it in)."; exit 1; fi
 if [ ! -f "data/images/$SYNTHETIC_EXAMPLE.png" ]; then
-  echo "Synthetic images are local-only; building them now (downloads public-domain portraits once)..."
+  echo "Synthetic images missing (they're committed; was the checkout partial?); rebuilding them now..."
   "$PY" -m scripts.make_sample_images
 fi
 

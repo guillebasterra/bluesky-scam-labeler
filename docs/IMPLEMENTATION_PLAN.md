@@ -128,8 +128,9 @@ fake scams on a public Bluesky account. Real posts are referenced by URL. Synthe
 public-domain official portraits (Wikimedia Commons; source + license in `data/images/SOURCES.md`) into
 fabricated broadcast/ad templates, with placeholder wallets and the reserved `.invalid` TLD for domains. No
 "synthetic" watermark, since it would leak into the LLM judgment; `source=synthetic` in `data.csv` marks them instead.
-Because the GitHub repo is public, the generated images are **gitignored** and rebuilt locally with
-`python -m scripts.make_sample_images` (for Gradescope, run it and include `data/images/` in the upload).
+The GitHub repo is **private** (since 2026-11-19), so the generated images and portraits are **committed**: the LLM
+cache is keyed on image bytes, and committing the exact PNGs makes every cached verdict reproduce on any machine
+(`python -m scripts.make_sample_images` can still rebuild them). They must never be posted to Bluesky or anywhere public.
 
 ### 3.2 Stage 1 — signals (`labeler/signals.py`, term lists in `labeler/lexicon.py`)
 Small, separately unit-tested functions, each returning what matched (for explainability):
@@ -379,7 +380,7 @@ rerunning anything. Nothing in the report may come from a run that wasn't saved.
   list across parties/countries; per-figure FP rates in eval.
 - **Satire/AI art false positives:** the three-criteria AND keeps parody without a financial ask unlabeled.
 - **Hedged label** avoids accusing posters; labels only posts, never accounts.
-- **Synthetic data stays local**; no fake scams published.
+- **Synthetic data is never published**: it lives only in the private repo; no fake scams posted.
 - **Adversarial adaptation:** scammers can evade term lists (leetspeak, text-in-image). Discuss as a limitation.
 
 ---

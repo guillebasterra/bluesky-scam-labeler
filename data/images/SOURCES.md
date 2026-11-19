@@ -1,7 +1,7 @@
 # Image sources
 
-Synthetic images are built locally by `python -m scripts.make_sample_images` and are gitignored
-(the repo is public; synthetic scam content stays local). Portraits are files Wikimedia Commons lists
+Synthetic images are built by `python -m scripts.make_sample_images` and committed (the repo is private;
+never post them anywhere public), so cached verdicts reproduce byte-for-byte. Portraits are files Wikimedia Commons lists
 as **public domain**, mostly official US government portraits and US government photographers;
 the script refuses anything else. No image carries a watermark; `source=synthetic` in data.csv marks them.
 

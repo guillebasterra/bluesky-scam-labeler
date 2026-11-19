@@ -9,7 +9,7 @@ Run from the repo root:  python -m scripts.make_sample_images
 
 No watermark (it would leak into the LLM judgment); rows are marked
 source=synthetic in data.csv instead. Wallets are placeholders and domains use
-the reserved `.invalid` TLD. Output is gitignored and must never be posted.
+the reserved `.invalid` TLD. Output is committed (private repo) and must never be posted publicly.
 Sources and licenses go to data/images/SOURCES.md.
 """
 

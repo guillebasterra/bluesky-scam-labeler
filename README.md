@@ -14,7 +14,7 @@ python get_post_test.py  # should print "Successfully loaded post"
 
 ## Run
 ```bash
-python -m scripts.make_sample_images   # build synthetic images (gitignored; downloads PD portraits)
+python -m scripts.make_sample_images   # rebuild synthetic images (already committed; downloads PD portraits)
 python -m scripts.show_posts          # print every data.csv row + Stage 1 result (real rows need .env)
 pytest                                # offline unit tests
 
@@ -44,7 +44,7 @@ without an API key and the report is written from saved runs only.
 
 ## Files
 - `data.csv` — test set (schema in plan §5)
-- `data/images/` — synthetic post images, built locally and gitignored; `SOURCES.md` lists portrait sources + licenses
+- `data/images/` — synthetic post images (committed; private repo, never post them) and the public-domain portraits; `SOURCES.md` lists sources + licenses
 - `scripts/make_sample_images.py` — builds the synthetic images
 - `policy_proposal_labeler.py` — `PolicyProposalLabeler(client, input_dir)`: `moderate_post(url)`, `moderate_record(post)`, `decide`, `explain`
 - `evaluate.py` — runs the eval and writes a run folder (manifest, decisions, metrics, errors)

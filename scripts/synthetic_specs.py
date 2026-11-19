@@ -1,8 +1,8 @@
 """Specs for every synthetic data.csv row: post text, image template, and image text.
 
 Deterministic (fixed seed), so `make_sample_images` and `add_synthetic_rows`
-always produce the same rows. Synthetic content stays local: images are
-gitignored, wallets are placeholders, domains use the reserved `.invalid` TLD.
+always produce the same rows. Synthetic content is never posted publicly (the repo is private);
+wallets are placeholders, domains use the reserved `.invalid` TLD.
 
 Categories built here (plan §5):
   positive                  ~45: real portrait composited into a fake broadcast / tweet screenshot /

@@ -10,7 +10,8 @@ CS 5342 Assignment 3: a Bluesky labeler for political deepfake investment scams.
   - Keep the starter's `__init__(client, input_dir)` and `moderate_post(url) -> List[str]` signatures.
   - `pylabel/`, `test_labeler.py`, `get_post_test.py` are course starter code. Don't change their behavior.
   - Never emit labels to Bluesky during development (no `--emit_labels`).
-  - Never commit `.env`. Synthetic scam content stays local; never post it to Bluesky.
+  - Never commit `.env`. The GitHub repo is **private**: synthetic scam images (`data/images/`) are committed so cached
+    verdicts reproduce byte-for-byte, but synthetic scam content must never be posted to Bluesky or anywhere public.
   - Use placeholder wallet addresses and dead domains in synthetic data.
 - Style is graded: small helper functions, docstrings, meaningful names, pytest tests for signal logic.
 - When we change something from the A2 policy, add it to §2 of the implementation plan.

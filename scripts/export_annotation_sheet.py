@@ -11,7 +11,7 @@ from the rubric, so the sheet always matches it.
 Sheets are blind: row ids like `syn-pos-024`, image file names, source, category,
 expected label and design notes would all give the answer away, so posts get
 opaque ids (`post-3fa9c1d2`) and their images are copied under opaque names to
-annotations/blind/ (gitignored, like all synthetic images). The id mapping is in
+annotations/blind/ (gitignored: regenerable copies). The id mapping is in
 annotations/blind_key.csv: annotators must not open it; merge_annotations uses it.
 Row order is shuffled per annotator (deterministically) to avoid order effects.
 Existing sheets are never overwritten without --force.
@@ -146,7 +146,7 @@ def export(annotators: List[str], ids: Optional[List[str]], split: str, force: b
 def build_packet(sheet: Path, output_dir: Path = OUTPUT_DIR) -> Path:
     """Zip one annotator's sheet, the images it references, and the instructions (never the key).
 
-    Packets go to annotations/packets/ (gitignored: they contain synthetic images) and are sent
+    Packets go to annotations/packets/ (gitignored: regenerable; they contain synthetic images) and are sent
     to annotators privately. Image paths in the sheet are relative, so the zip works anywhere.
     """
     packet_dir = output_dir / PACKET_DIR_NAME
