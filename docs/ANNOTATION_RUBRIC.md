@@ -93,6 +93,19 @@ Which criterion fails is the hard-negative category:
 
 ## Process (plan §5)
 
+Tools:
+```bash
+python -m scripts.export_annotation_sheet --annotators <a> <b>   # blind sheets in annotations/
+python -m scripts.merge_annotations annotations/<a>.csv annotations/<b>.csv          # dry run: kappa + disagreements
+python -m scripts.merge_annotations annotations/<a>.csv annotations/<b>.csv \
+    --adjudication annotations/disagreements.csv --write                              # after adjudication
+```
+Sheets are blind: opaque post ids (`post-3fa9c1d2`), images copied under opaque names to
+`annotations/blind/`, no source / category / expected label. **Don't open `annotations/blind_key.csv`**
+(the id mapping, only for the merge script). Answer every question `yes`/`no`; the `label` column must be
+`yes` exactly when all three are `yes` (the merge rejects contradictions). For a post with no image, answer
+Q1 `no` (scope check).
+
 1. **Two annotators per post**, working independently. Each records Q1–Q3 as `yes`/`no`
    and a short reason for any `no` they hesitated on.
 2. **Agreement first.** Before discussing, compute Cohen's κ between the two annotators on the final

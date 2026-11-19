@@ -9,3 +9,5 @@ __pycache__/
 # the repo is public, so they are never committed.
 data/images/*.png
 data/images/portraits/
+# Blind annotation image copies (synthetic images stay local; see export_annotation_sheet.py)
+annotations/blind/

@@ -146,8 +146,10 @@ Small, separately unit-tested functions, each returning what matched (for explai
 **Flag rule (v1, tune later):** `political_figure AND (financial_term OR wallet) AND (cta OR link OR wallet)`
 (reason `named-figure`). Also flag `financial_term AND wallet` even without a named figure (reason
 `wallet-lure`; the post has an image by the scope rule, and the figure may only appear in it). Goal:
-stage-1 recall ≈ 95%+ on positives. Known gap: an image-only figure with a link but no wallet isn't
-flagged; revisit in M7 with eval data.
+stage-1 recall ≈ 95%+ on positives. Known gaps (each exercised by synthetic positives, revisit in M7 on dev):
+a figure that appears only in the image with no wallet in the text; USDT-TRC20 (`T…`) addresses (no regex);
+SOL addresses with no Solana context word (the context gate that prevents false hits); obfuscated names
+(`Tr.ump`, `P3losi`).
 
 ### 3.3 Stage 2 — LLM judgment (`labeler/llm_judge.py`)
 - Zero-cost LLM, provider set in `.env` (`LLM_PROVIDER`):
@@ -240,15 +242,45 @@ Target **~150 posts**. Columns:
 
 Hard negatives are where the precision story comes from: each category maps to an A2 out-of-scope rule.
 
+**Current `data.csv` (M6, before adding reviewed real candidates):** 95 rows.
+
+| category | real | synthetic | dev / test |
+|---|---|---|---|
+| `hn-celebrity-scam` | 0 | 10 | 3 / 7 |
+| `hn-crypto-promo-no-politician` | 0 | 1 | 1 / 0 |
+| `hn-genuine-endorsement` | 0 | 10 | 3 / 7 |
+| `hn-no-synthetic-media` | 1 | 0 | 1 / 0 |
+| `hn-parody` | 0 | 15 | 5 / 10 |
+| `hn-political-crypto-news` | 1 | 0 | 1 / 0 |
+| `hn-real-photo-fake-quote` | 0 | 10 | 3 / 7 |
+| `positive` | 1 | 46 | 16 / 31 |
+
+Still to fill from reviewed real candidates: `hn-political-crypto-news`, `hn-crypto-promo-no-politician`,
+`hn-political-neutral`, `hn-no-synthetic-media` (and real `hn-parody` / `hn-celebrity-scam` where good ones exist).
+
 **Dev/test split** (§2 item 10, `labeler/dataset.py`): about 1/3 of each category is `dev`, the rest `test`
 (target ≈ 50 dev / 100 test). `python -m scripts.assign_splits` assigns rows without a split by a hash of their
 id, per category. Assignments never change once set, so growing the dataset never moves a test row into dev.
 Rows seen during development (the 5 seed rows) are `dev`.
 
-**Collection:** real posts via `app.bsky.feed.searchPosts` (queries like politician names × "airdrop",
-"presale", "giveaway", "memecoin"). Synthetic positives written by hand from A2's examples; images made
-by compositing (fake broadcast lower-thirds, fake tweet screenshots). No real scam wallets or links: use
-placeholder addresses and dead domains.
+**Collection (M6):**
+- **Real posts:** `python -m scripts.collect_real_posts` runs `searchPosts` over five query groups (each of the 33
+  figures × crypto terms, each figure alone, crypto promos, celebrity crypto, political AI art) and writes
+  `data/candidates.csv` (URL, text, has_image, query, figure/party/country, text-only Stage 1 signals, suggested
+  category, blank review columns). **Nothing is added to `data.csv` automatically**: reviewers pick rows, set the
+  category, add them, then run `python -m scripts.assign_splits`. First pull: 1157 candidates (771 with an image)
+  across 13 countries; as A2 found, real in-scope positives are essentially absent.
+- **Synthetic posts:** `scripts/synthetic_specs.py` (deterministic) → `python -m scripts.make_sample_images` (renders
+  with `scripts/image_templates.py` around public-domain portraits from `scripts/portraits.py`; sources in
+  `data/images/SOURCES.md`) → `python -m scripts.add_synthetic_rows` (idempotent; keeps split and labels). 45 positives
+  vary figure (19 politicians, 7 countries, both US parties), format (broadcast, tweet screenshot, official
+  announcement, meme-coin promo), offer, wallet type and location, CTA, and whether the figure is named in text
+  (7 image-only, 4 obfuscated). Synthetic hard negatives where real ones are scarce: plain quote cards / unedited
+  photos with the lure in text, simulated genuine endorsements of real programs, celebrity (non-political) scams,
+  parody with no ask. Placeholder wallets, `.invalid` domains (in both classes, so the TLD isn't a label shortcut),
+  no watermark. Each row's `notes` records its design for error analysis.
+- **Annotation:** blind sheets + kappa + adjudication tools, see `docs/ANNOTATION_RUBRIC.md` §Process. Synthetic rows
+  carry their *designed* label until two annotators confirm it.
 
 **Annotation:** rubric in `docs/ANNOTATION_RUBRIC.md` = the three A2 criteria as yes/no questions.
 Two annotators per post; disagreements resolved by discussion and recorded in `notes`; report
@@ -336,7 +368,7 @@ rerunning anything. Nothing in the report may come from a run that wasn't saved.
 - [x] **M3 stage 2:** LLM judge, JSON parsing, cache, logging
 - [ ] **M4 wiring:** `policy_proposal_labeler.py` ✓; end-to-end run ✓; seed `data.csv` with ~10 rows (5 so far) ← **Wednesday version**
 - [x] **M5 eval:** `evaluate.py` with metrics, ablation, efficiency, error report
-- [ ] **M6 dataset:** scale `data.csv` to ~150; annotation + agreement
+- [ ] **M6 dataset:** split ✓; synthetic 92 rows ✓; real candidates collected ✓ (awaiting review); annotation tools ✓ (awaiting annotators)
 - [ ] **M7 iterate:** tune flag rule + prompt from error analysis; log each change in §2
 - [ ] **M8 deliverables:** README (team, files, run steps), 2-page report, video + slides; `docs/TEAM_HANDOFF.md` generated from §6.1 artifacts
 

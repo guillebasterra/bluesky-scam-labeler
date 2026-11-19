@@ -18,7 +18,7 @@ python -m scripts.make_sample_images   # build synthetic images (gitignored; dow
 python -m scripts.show_posts          # print every data.csv row + Stage 1 result (real rows need .env)
 pytest                                # offline unit tests
 
-python evaluate.py --label <name>     # full eval → results/runs/<YYYYMMDD-HHMM>_<name>/ (commit it)
+python evaluate.py --label <name>     # full eval on the dev split → results/runs/<YYYYMMDD-HHMM>_<name>/ (commit it)
 python evaluate.py --label stage1-only --no-llm   # Stage 1 only
 python -m scripts.make_figures        # PNGs in results/figures/ from saved runs only
 python -m scripts.explain <id>        # one post's decision trail from the latest run
@@ -53,6 +53,10 @@ without an API key and the report is written from saved runs only.
 - `labeler/snapshots.py` — committed snapshots of real posts (`cache/posts/<id>/`), used if a post is deleted
 - `labeler/usage.py` — RPM pacing and the daily call counter (`cache/usage.json`)
 - `run_course_harness.py`, `data/real_post_urls.csv` — course harness wrapper and its URL list
+- `labeler/dataset.py` — data.csv schema, dev/test split; `scripts/assign_splits.py`
+- `scripts/collect_real_posts.py` → `data/candidates.csv` — real-post candidates for human review
+- `scripts/synthetic_specs.py`, `scripts/image_templates.py`, `scripts/portraits.py`, `scripts/add_synthetic_rows.py` — synthetic rows
+- `scripts/export_annotation_sheet.py`, `scripts/merge_annotations.py`, `labeler/agreement.py` — blind annotation, kappa, adjudication
 - `labeler/metrics.py`, `labeler/run_artifacts.py` — metrics from decision records; run folders
 - `results/runs/` — saved eval runs; `results/figures/` — report figures; `results/ITERATION_LOG.md`; `results/paid_rates.json`
 - `scripts/explain.py`, `scripts/compare_runs.py`, `scripts/make_figures.py` — read saved runs only

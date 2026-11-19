@@ -79,3 +79,18 @@ The report's iteration section and `docs/TEAM_HANDOFF.md` are written from this 
 - **Before → after:** no new run (process change). Earlier runs (`20261118-1405_baseline`,
   `20261118-1545_baseline-v2`) predate the split; they scored exactly these 5 now-dev rows.
 - **Plan §2:** item 10.
+
+## 3. Dataset growth to 95 rows (M6, 2026-11-18, Guillermo + Claude)
+- **Changed:** `data.csv` 5 → 95 rows: 45 synthetic positives + 45 synthetic hard negatives (10 real-photo-fake-quote,
+  10 genuine endorsement, 10 celebrity scam, 15 parody), built from 22 public-domain portraits. 1157 real candidates
+  collected for review (`data/candidates.csv`), not yet added. Prompt `v1` and flag rule `v1` unchanged; no runs yet
+  on the new rows.
+- **Dev-only Stage 1 sanity check (no run saved, informational):** flags 14/15 dev positives. The miss (`syn-pos-042`)
+  is the documented image-only-figure + wallet-in-image + QR gap. All 3 dev celebrity scams and all 3 dev
+  real-photo-fake-quote posts are flagged (Stage 2 must reject them via Q1); 0/3 genuine endorsements and 0/5
+  parody are flagged.
+- **Building the data surfaced two Stage 1 gaps**, now listed in plan §3.2: SOL addresses with no Solana context
+  word, and USDT-TRC20 addresses, are not detected. Image-only / obfuscated positives also leaked the name through
+  their scam domain; fixed in the specs so those rows test what they're meant to.
+- **Next:** review candidates → add real rows → annotate → first dev run on the full dev split.
+- **Plan §2:** no policy change (synthetic positives were already item 4).
