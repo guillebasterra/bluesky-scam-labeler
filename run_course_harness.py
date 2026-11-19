@@ -69,7 +69,7 @@ def main():
     labeler = PolicyProposalLabeler(client, args.labeler_inputs_dir)
 
     urls = pd.read_csv(args.input_urls)
-    num_correct, total = 0, urls.shape[0]
+    num_correct, total, load_errors = 0, urls.shape[0], 0
     for index, row in urls.iterrows():
         url, expected_labels = row["URL"], json.loads(row["Labels"])
         try:
@@ -78,12 +78,18 @@ def main():
             print(f"LLM quota exhausted after {index} of {total} URLs ({quota.provider}:{quota.model}). "
                   "Verdicts so far are cached; rerun after the quota resets to resume.")
             sys.exit(3)
+        except Exception as error:  # deleted / blocked post: count it as wrong and keep going
+            load_errors += 1
+            print(f"For {url}, could not load the post ({type(error).__name__}); counted as incorrect")
+            continue
         if sorted(labels) == sorted(expected_labels):
             num_correct += 1
         else:
             print(f"For {url}, labeler produced {labels}, expected {expected_labels}")
     print(f"The labeler produced {num_correct} correct labels assignments out of {total}")
     print(f"Overall ratio of correct label assignments {num_correct/total}")
+    if load_errors:
+        print(f"({load_errors} post(s) could not be loaded; evaluate.py uses committed snapshots for those)")
 
 
 if __name__ == "__main__":

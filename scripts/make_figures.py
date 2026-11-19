@@ -3,8 +3,9 @@
     python -m scripts.make_figures                 # latest full run
     python -m scripts.make_figures --run <run_id>  # a specific full run
 
-Writes PNGs to results/figures/ plus SOURCES.json, which records the run IDs
-behind each figure so the report can cite them.
+Writes PNGs to results/figures/<run_id>/ plus SOURCES.json, which records the run IDs
+behind each figure so the report can cite them. The iteration trend uses only tuning
+runs (dev split, or runs from before the split existed), never test runs.
 """
 
 import argparse
@@ -28,7 +29,8 @@ from labeler.run_artifacts import (  # noqa: E402
     read_json,
 )
 
-FIGURES_DIR = Path("results/figures")
+FIGURES_ROOT = Path("results/figures")
+FIGURES_DIR = FIGURES_ROOT  # set per run in main()
 
 # Reference palette (dataviz skill), light mode. Categorical slots in fixed order.
 SURFACE = "#fcfcfb"
@@ -274,18 +276,20 @@ def main() -> None:
         sys.exit("No full run found. Run `python evaluate.py --label <label>` first.")
     if read_json(run_dir / MANIFEST_FILE)["mode"] != MODE_FULL:
         sys.exit(f"{run_dir.name} is not a full-pipeline run.")
+    global FIGURES_DIR
+    FIGURES_DIR = FIGURES_ROOT / run_dir.name
     FIGURES_DIR.mkdir(parents=True, exist_ok=True)
     apply_style()
 
     metrics, run_id = read_json(run_dir / METRICS_FILE), run_dir.name
-    full_runs = list_runs(mode=MODE_FULL)
-    full_runs = full_runs[: full_runs.index(run_dir) + 1] if run_dir in full_runs else full_runs
+    tuning_runs = [run for run in list_runs(mode=MODE_FULL)
+                   if read_json(run / MANIFEST_FILE).get("split", "dev") == "dev" and run.name <= run_dir.name]
     outputs = {
         confusion_matrix(metrics, run_id).name: [run_id],
         errors_by_category(metrics, run_id).name: [run_id],
         ablation(metrics, run_id).name: [run_id],
         latency_by_stage(metrics, run_id).name: [run_id],
-        iteration_trend(full_runs).name: [run.name for run in full_runs],
+        iteration_trend(tuning_runs).name: [run.name for run in tuning_runs],
     }
     (FIGURES_DIR / "SOURCES.json").write_text(json.dumps(outputs, indent=2) + "\n")
     for name, runs in outputs.items():

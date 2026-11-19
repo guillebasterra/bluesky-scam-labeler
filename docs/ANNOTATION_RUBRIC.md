@@ -104,7 +104,11 @@ Which criterion fails is the hard-negative category:
 
 ## Process (plan §5)
 
-Tools:
+**Current process:** labels were assigned by construction (synthetic) and by Guillermo during shortlist review
+(real), applying this rubric. See `docs/LABELING_PROCESS.md`. The two-annotator round below is **optional**: the
+tools are kept, but it wasn't run (the spec doesn't require agreement statistics).
+
+Optional tools:
 ```bash
 python -m scripts.export_annotation_sheet --annotators <a> <b> --packets   # blind sheets + zip packets (sheet, images, instructions)
 python -m scripts.merge_annotations annotations/<a>.csv annotations/<b>.csv          # dry run: kappa + disagreements
@@ -116,6 +120,8 @@ Sheets are blind: opaque post ids (`post-3fa9c1d2`), images copied under opaque 
 (the id mapping, only for the merge script). Answer every question `yes`/`no`; the `label` column must be
 `yes` exactly when all three are `yes` (the merge rejects contradictions). For a post with no image, answer
 Q1 `no` (scope check).
+
+Optional two-annotator procedure:
 
 1. **Two annotators per post**, working independently. Each records Q1–Q3 as `yes`/`no`
    and a short reason for any `no` they hesitated on.

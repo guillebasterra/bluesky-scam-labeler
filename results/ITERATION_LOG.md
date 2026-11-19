@@ -121,3 +121,11 @@ The report's iteration section and `docs/TEAM_HANDOFF.md` are written from this 
 - **Data:** 172 rows, 56 dev / 116 test; 80 real URLs in `data/real_post_urls.csv`.
 - **Before → after:** no new run. Prompt `v1`, flag rule `v1` unchanged. Next: two-annotator labeling of all 172 rows.
 - **Plan §2:** no policy change (finer labels for A2's existing out-of-scope cases).
+
+## 6. Labeling process finalized; two-annotator round dropped (2026-11-19, Guillermo + Claude)
+- **Changed:** no inter-annotator agreement. Synthetic labels are by construction; real labels were assigned by
+  Guillermo during shortlist review against the rubric (borderline rules for scam warnings, fundraising, composites and
+  genuine endorsements are written into the rubric). `docs/LABELING_PROCESS.md` documents it; `data.csv` notes now
+  say how each label was assigned. The kappa / adjudication tools are kept as optional.
+- **Why:** not required by the A3 spec; no time for a two-annotator round before the deadline.
+- **Before → after:** no run. **Plan §2:** item 11.

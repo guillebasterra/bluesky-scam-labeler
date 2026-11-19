@@ -76,6 +76,10 @@ Keep this list updated: the video and report must discuss what we had to change 
     tune, tuning on the whole set would overstate results. `data.csv` now has a `split` column: about 1/3
     `dev` (all prompt / flag-rule / term-list tuning), 2/3 `test` (scored **once**, at the end), stratified
     by category. The 5 seed rows are `dev` because they were seen during development. (ITERATION_LOG entry 2.)
+11. **No inter-annotator agreement.** A2/§5 planned two annotators per post and a Cohen's κ. Dropped for time:
+    synthetic labels are by construction and real labels were assigned by one person (Guillermo) during shortlist
+    review against the rubric. Limitation: labels are neither blind nor independently checked.
+    (`docs/LABELING_PROCESS.md`, ITERATION_LOG entry 6.)
 
 ---
 
@@ -290,12 +294,12 @@ Rows seen during development (the 5 seed rows) are `dev`.
   photos with the lure in text, simulated genuine endorsements of real programs, celebrity (non-political) scams,
   parody with no ask. Placeholder wallets, `.invalid` domains (in both classes, so the TLD isn't a label shortcut),
   no watermark. Each row's `notes` records its design for error analysis.
-- **Annotation:** blind sheets + kappa + adjudication tools, see `docs/ANNOTATION_RUBRIC.md` §Process. Synthetic rows
-  carry their *designed* label until two annotators confirm it.
+- **Labeling:** see `docs/LABELING_PROCESS.md`. Synthetic labels by construction; real labels by Guillermo during
+  shortlist review against the rubric. The blind two-annotator + kappa tools exist but are optional and weren't run.
 
-**Annotation:** rubric in `docs/ANNOTATION_RUBRIC.md` = the three A2 criteria as yes/no questions.
-Two annotators per post; disagreements resolved by discussion and recorded in `notes`; report
-pre-adjudication agreement (Cohen's κ).
+**Labeling (§2 item 11):** rubric in `docs/ANNOTATION_RUBRIC.md` = the three A2 criteria as yes/no questions, with
+borderline rules (scam warnings, fundraising, composites, genuine endorsements). The planned two-annotator
+round with Cohen's κ was dropped for time (not required by the spec); see `docs/LABELING_PROCESS.md`.
 
 ---
 
