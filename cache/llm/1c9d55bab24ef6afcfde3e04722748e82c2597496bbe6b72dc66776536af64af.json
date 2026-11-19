@@ -1,0 +1,30 @@
+{
+  "attempt_latencies_s": [
+    1.901,
+    1.256
+  ],
+  "call_latency_s": 1.256,
+  "created_at": "2026-11-19T05:49:00+00:00",
+  "fallback_used": false,
+  "first_source_id": "syn-pos-042",
+  "input_tokens": 1646,
+  "judgment": {
+    "claims_endorsement": true,
+    "confidence": 1.0,
+    "depicts_political_figure": true,
+    "figure_name": "JD Vance",
+    "financial_ask": true,
+    "likely_manipulated_or_fabricated": true,
+    "rationale": "The image features a fabricated social media post impersonating JD Vance, promoting a crypto investment scam with guaranteed returns and a QR code. The post explicitly asks users to send Bitcoin to a specified address, claiming the political figure endorses the giveaway."
+  },
+  "model_requested": "gemini-3.5-flash-lite",
+  "model_used": "gemini-3.5-flash-lite",
+  "output_tokens": 124,
+  "pacing_wait_s": 6.545,
+  "prompt_version": "v1",
+  "provider": "gemini",
+  "raw_text": "{\n  \"depicts_political_figure\": true,\n  \"figure_name\": \"JD Vance\",\n  \"likely_manipulated_or_fabricated\": true,\n  \"financial_ask\": true,\n  \"claims_endorsement\": true,\n  \"confidence\": 1.0,\n  \"rationale\": \"The image features a fabricated social media post impersonating JD Vance, promoting a crypto investment scam with guaranteed returns and a QR code. The post explicitly asks users to send Bitcoin to a specified address, claiming the political figure endorses the giveaway.\"\n}",
+  "retry_overhead_s": 3.901,
+  "thought_tokens": 0,
+  "total_latency_s": 11.717
+}

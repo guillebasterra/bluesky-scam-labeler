@@ -1,0 +1,144 @@
+{
+  "run_id": "20261119-0049_dev-v2-flagrule",
+  "label": "dev-v2-flagrule",
+  "mode": "full",
+  "notes": "Iteration 1: flag rule v2 (TRC20, SOL gate, image-lure); 5 attempts on 503; prompt v1",
+  "command": "python evaluate.py --split dev --label dev-v2-flagrule --notes Iteration 1: flag rule v2 (TRC20, SOL gate, image-lure); 5 attempts on 503; prompt v1",
+  "git_sha": "e351660023a3572f2332b5f35ddb97acffce4145",
+  "git_branch": "guillebasterra/post-dataclass-loaders",
+  "git_dirty": false,
+  "git_dirty_files": [],
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "fallback_model": null,
+  "fallback_used": false,
+  "models_answered": {
+    "gemini:gemini-3.5-flash-lite": 35
+  },
+  "providers_used": {
+    "gemini": 35
+  },
+  "mixed_providers": false,
+  "provider_switch": null,
+  "max_rpm": 10.0,
+  "llm_usage_today": {
+    "gemini:gemini-3.5-flash-lite": 50
+  },
+  "post_origins": {
+    "real-001": "live",
+    "real-002": "live",
+    "real-003": "live",
+    "syn-001": "local",
+    "syn-002": "local",
+    "syn-pos-001": "local",
+    "syn-pos-004": "local",
+    "syn-pos-007": "local",
+    "syn-pos-012": "local",
+    "syn-pos-014": "local",
+    "syn-pos-015": "local",
+    "syn-pos-016": "local",
+    "syn-pos-018": "local",
+    "syn-pos-025": "local",
+    "syn-pos-028": "local",
+    "syn-pos-034": "local",
+    "syn-pos-036": "local",
+    "syn-pos-042": "local",
+    "syn-pos-044": "local",
+    "syn-quote-002": "local",
+    "syn-quote-003": "local",
+    "syn-quote-005": "local",
+    "syn-genuine-001": "local",
+    "syn-genuine-005": "local",
+    "syn-genuine-006": "local",
+    "syn-celeb-005": "local",
+    "syn-celeb-007": "local",
+    "syn-celeb-010": "local",
+    "syn-parody-002": "local",
+    "syn-parody-003": "local",
+    "syn-parody-006": "local",
+    "syn-parody-007": "local",
+    "syn-parody-013": "local",
+    "real-004": "live",
+    "real-007": "live",
+    "real-011": "live",
+    "real-012": "live",
+    "real-013": "live",
+    "real-021": "live",
+    "real-022": "live",
+    "real-027": "live",
+    "real-031": "live",
+    "real-032": "live",
+    "real-036": "live",
+    "real-038": "live",
+    "real-039": "live",
+    "real-040": "live",
+    "real-054": "live",
+    "real-056": "live",
+    "real-059": "live",
+    "real-061": "live",
+    "real-067": "live",
+    "real-068": "live",
+    "real-071": "live",
+    "real-073": "live",
+    "real-078": "live"
+  },
+  "prompt_version": "v1",
+  "flag_rule_version": "v2",
+  "data_file": "data.csv",
+  "data_sha256": "ed9db9df9760481e826dae5c24f1856eb69f97e403b3f1a22b133da87a24d83f",
+  "inputs_dir": "labeler-inputs",
+  "inputs_sha256": "12c2f7ae69bc3ebe1ac3365ddf5abeeeb6013b5e846a68d077ffcd339eff2b1f",
+  "split": "dev",
+  "split_counts": {
+    "hn-celebrity-scam": {
+      "dev": 4,
+      "test": 0
+    },
+    "hn-crypto-promo-no-politician": {
+      "dev": 3,
+      "test": 0
+    },
+    "hn-genuine-endorsement": {
+      "dev": 3,
+      "test": 0
+    },
+    "hn-no-synthetic-media": {
+      "dev": 1,
+      "test": 0
+    },
+    "hn-parody": {
+      "dev": 6,
+      "test": 0
+    },
+    "hn-political-crypto-news": {
+      "dev": 7,
+      "test": 0
+    },
+    "hn-political-fundraising": {
+      "dev": 3,
+      "test": 0
+    },
+    "hn-political-neutral": {
+      "dev": 8,
+      "test": 0
+    },
+    "hn-real-photo-fake-quote": {
+      "dev": 3,
+      "test": 0
+    },
+    "hn-scam-warning": {
+      "dev": 2,
+      "test": 0
+    },
+    "positive": {
+      "dev": 16,
+      "test": 0
+    }
+  },
+  "row_count": 56,
+  "ids_filter": null,
+  "started_at": "2026-11-19T05:48:33+00:00",
+  "finished_at": "2026-11-19T05:49:19+00:00",
+  "wall_time_s": 45.72,
+  "python": "3.14.7"
+}

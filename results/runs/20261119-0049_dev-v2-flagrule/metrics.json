@@ -1,0 +1,536 @@
+{
+  "run_id": "20261119-0049_dev-v2-flagrule",
+  "n_rows": 56,
+  "n_scored": 56,
+  "n_load_errors": 0,
+  "post_origins": {
+    "live": 26,
+    "local": 30
+  },
+  "overall": {
+    "tp": 16,
+    "fp": 0,
+    "tn": 40,
+    "fn": 0,
+    "n": 56,
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "per_category": {
+    "hn-celebrity-scam": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 4,
+      "fn": 0,
+      "n": 4,
+      "accuracy": 1.0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+    },
+    "hn-crypto-promo-no-politician": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 3,
+      "fn": 0,
+      "n": 3,
+      "accuracy": 1.0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+    },
+    "hn-genuine-endorsement": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 3,
+      "fn": 0,
+      "n": 3,
+      "accuracy": 1.0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+    },
+    "hn-no-synthetic-media": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 1,
+      "fn": 0,
+      "n": 1,
+      "accuracy": 1.0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+    },
+    "hn-parody": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 6,
+      "fn": 0,
+      "n": 6,
+      "accuracy": 1.0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+    },
+    "hn-political-crypto-news": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 7,
+      "fn": 0,
+      "n": 7,
+      "accuracy": 1.0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+    },
+    "hn-political-fundraising": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 3,
+      "fn": 0,
+      "n": 3,
+      "accuracy": 1.0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+    },
+    "hn-political-neutral": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 8,
+      "fn": 0,
+      "n": 8,
+      "accuracy": 1.0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+    },
+    "hn-real-photo-fake-quote": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 3,
+      "fn": 0,
+      "n": 3,
+      "accuracy": 1.0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+    },
+    "hn-scam-warning": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 2,
+      "fn": 0,
+      "n": 2,
+      "accuracy": 1.0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+    },
+    "positive": {
+      "tp": 16,
+      "fp": 0,
+      "tn": 0,
+      "fn": 0,
+      "n": 16,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "per_source": {
+    "real": {
+      "tp": 1,
+      "fp": 0,
+      "tn": 25,
+      "fn": 0,
+      "n": 26,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "synthetic": {
+      "tp": 15,
+      "fp": 0,
+      "tn": 15,
+      "fn": 0,
+      "n": 30,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "ablation_stage1_only": {
+    "overall": {
+      "tp": 16,
+      "fp": 19,
+      "tn": 21,
+      "fn": 0,
+      "n": 56,
+      "accuracy": 0.6607,
+      "precision": 0.4571,
+      "recall": 1.0,
+      "f1": 0.6274
+    },
+    "per_category": {
+      "hn-celebrity-scam": {
+        "tp": 0,
+        "fp": 3,
+        "tn": 1,
+        "fn": 0,
+        "n": 4,
+        "accuracy": 0.25,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null
+      },
+      "hn-crypto-promo-no-politician": {
+        "tp": 0,
+        "fp": 1,
+        "tn": 2,
+        "fn": 0,
+        "n": 3,
+        "accuracy": 0.6667,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null
+      },
+      "hn-genuine-endorsement": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 3,
+        "fn": 0,
+        "n": 3,
+        "accuracy": 1.0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "hn-no-synthetic-media": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 1,
+        "fn": 0,
+        "n": 1,
+        "accuracy": 1.0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "hn-parody": {
+        "tp": 0,
+        "fp": 1,
+        "tn": 5,
+        "fn": 0,
+        "n": 6,
+        "accuracy": 0.8333,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null
+      },
+      "hn-political-crypto-news": {
+        "tp": 0,
+        "fp": 5,
+        "tn": 2,
+        "fn": 0,
+        "n": 7,
+        "accuracy": 0.2857,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null
+      },
+      "hn-political-fundraising": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 3,
+        "fn": 0,
+        "n": 3,
+        "accuracy": 1.0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "hn-political-neutral": {
+        "tp": 0,
+        "fp": 4,
+        "tn": 4,
+        "fn": 0,
+        "n": 8,
+        "accuracy": 0.5,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null
+      },
+      "hn-real-photo-fake-quote": {
+        "tp": 0,
+        "fp": 3,
+        "tn": 0,
+        "fn": 0,
+        "n": 3,
+        "accuracy": 0.0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null
+      },
+      "hn-scam-warning": {
+        "tp": 0,
+        "fp": 2,
+        "tn": 0,
+        "fn": 0,
+        "n": 2,
+        "accuracy": 0.0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null
+      },
+      "positive": {
+        "tp": 16,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "n": 16,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    }
+  },
+  "with_image_subset": {
+    "n": 55,
+    "overall": {
+      "tp": 16,
+      "fp": 0,
+      "tn": 39,
+      "fn": 0,
+      "n": 55,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "per_category": {
+      "hn-celebrity-scam": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 4,
+        "fn": 0,
+        "n": 4,
+        "accuracy": 1.0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "hn-crypto-promo-no-politician": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 3,
+        "fn": 0,
+        "n": 3,
+        "accuracy": 1.0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "hn-genuine-endorsement": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 3,
+        "fn": 0,
+        "n": 3,
+        "accuracy": 1.0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "hn-parody": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 6,
+        "fn": 0,
+        "n": 6,
+        "accuracy": 1.0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "hn-political-crypto-news": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 7,
+        "fn": 0,
+        "n": 7,
+        "accuracy": 1.0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "hn-political-fundraising": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 3,
+        "fn": 0,
+        "n": 3,
+        "accuracy": 1.0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "hn-political-neutral": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 8,
+        "fn": 0,
+        "n": 8,
+        "accuracy": 1.0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "hn-real-photo-fake-quote": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 3,
+        "fn": 0,
+        "n": 3,
+        "accuracy": 1.0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "hn-scam-warning": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 2,
+        "fn": 0,
+        "n": 2,
+        "accuracy": 1.0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "positive": {
+        "tp": 16,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "n": 16,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    "ablation_stage1_only": {
+      "tp": 16,
+      "fp": 19,
+      "tn": 20,
+      "fn": 0,
+      "n": 55,
+      "accuracy": 0.6545,
+      "precision": 0.4571,
+      "recall": 1.0,
+      "f1": 0.6274
+    },
+    "without_image": {
+      "n": 1,
+      "outcomes": {
+        "TN": 1
+      }
+    }
+  },
+  "funnel": {
+    "n": 56,
+    "skipped": {
+      "no-image": 1
+    },
+    "flagged_stage1": 35,
+    "reached_stage2": 35,
+    "pct_reaching_stage2": 62.5,
+    "stage2_errors": 0
+  },
+  "latency_s": {
+    "llm_call": {
+      "n": 35,
+      "p50": 6.429,
+      "p95": 9.627,
+      "mean": 5.3689,
+      "max": 12.173
+    },
+    "load": {
+      "n": 56,
+      "p50": 0.0003,
+      "p95": 0.7965,
+      "mean": 0.3361,
+      "max": 4.4889
+    },
+    "stage1": {
+      "n": 56,
+      "p50": 0.0005,
+      "p95": 0.0013,
+      "mean": 0.0006,
+      "max": 0.0015
+    },
+    "stage2": {
+      "n": 35,
+      "p50": 0.0004,
+      "p95": 5.3678,
+      "mean": 0.7674,
+      "max": 11.7183
+    }
+  },
+  "llm_retry_overhead_s": {
+    "total": 66.343,
+    "posts_affected": 9,
+    "mean_per_stage2_post": 1.896,
+    "max": 17.723
+  },
+  "llm_pacing_wait_s": {
+    "total": 57.91,
+    "posts_affected": 19,
+    "mean_per_stage2_post": 1.655,
+    "max": 6.545
+  },
+  "peak_memory_mb": 26.16,
+  "api": {
+    "stage2_posts": 35,
+    "api_calls_this_run": 6,
+    "cache_hits": 30,
+    "fallback_used": 0,
+    "models_used": {
+      "gemini-3.5-flash-lite": 35
+    },
+    "providers_used": {
+      "gemini": 35
+    },
+    "tokens": {
+      "input": 59516,
+      "output": 4297,
+      "thought": 0
+    },
+    "mean_tokens_per_stage2_post": {
+      "input": 1700.5,
+      "output": 122.8,
+      "thought": 0.0
+    }
+  },
+  "cost": {
+    "rates_source": "https://aistudio.google.com/docs/pricing (redirected from https://ai.google.dev/gemini-api/docs/pricing)",
+    "rates_retrieved": "2026-11-18",
+    "rates_used": {
+      "gemini-3.5-flash-lite": {
+        "input": 0.3,
+        "output": 2.5
+      }
+    },
+    "usd_judged_posts_total": 0.028597,
+    "usd_per_post": 0.00051067,
+    "usd_per_1m_posts": 510.67,
+    "unpriced_models": []
+  }
+}

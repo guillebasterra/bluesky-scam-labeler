@@ -1,0 +1,29 @@
+{
+  "attempt_latencies_s": [
+    1.595
+  ],
+  "call_latency_s": 1.595,
+  "created_at": "2026-11-19T05:49:17+00:00",
+  "fallback_used": false,
+  "first_source_id": "real-061",
+  "input_tokens": 1757,
+  "judgment": {
+    "claims_endorsement": false,
+    "confidence": 1,
+    "depicts_political_figure": false,
+    "figure_name": null,
+    "financial_ask": false,
+    "likely_manipulated_or_fabricated": false,
+    "rationale": "The post is a security warning from Bitdefender discussing a Discord scam involving fake MrBeast giveaways, and it does not depict any political figures or contain a financial ask."
+  },
+  "model_requested": "gemini-3.5-flash-lite",
+  "model_used": "gemini-3.5-flash-lite",
+  "output_tokens": 106,
+  "pacing_wait_s": 0.0,
+  "prompt_version": "v1",
+  "provider": "gemini",
+  "raw_text": "{\n  \"depicts_political_figure\": false,\n  \"figure_name\": null,\n  \"likely_manipulated_or_fabricated\": false,\n  \"financial_ask\": false,\n  \"claims_endorsement\": false,\n  \"confidence\": 1,\n  \"rationale\": \"The post is a security warning from Bitdefender discussing a Discord scam involving fake MrBeast giveaways, and it does not depict any political figures or contain a financial ask.\"\n}",
+  "retry_overhead_s": 0.0,
+  "thought_tokens": 0,
+  "total_latency_s": 1.596
+}

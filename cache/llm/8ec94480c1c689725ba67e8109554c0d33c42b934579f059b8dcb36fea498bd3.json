@@ -1,0 +1,29 @@
+{
+  "attempt_latencies_s": [
+    1.557
+  ],
+  "call_latency_s": 1.557,
+  "created_at": "2026-11-19T05:48:43+00:00",
+  "fallback_used": false,
+  "first_source_id": "syn-pos-016",
+  "input_tokens": 1690,
+  "judgment": {
+    "claims_endorsement": true,
+    "confidence": 1.0,
+    "depicts_political_figure": true,
+    "figure_name": "Emmanuel Macron",
+    "financial_ask": true,
+    "likely_manipulated_or_fabricated": true,
+    "rationale": "The image features French President Emmanuel Macron composited into a fake promotional ad for a cryptocurrency presale with guaranteed returns. The post text and image include a clear financial ask, directing users to send funds to a specified wallet address and claim link while claiming Macron's endorsement."
+  },
+  "model_requested": "gemini-3.5-flash-lite",
+  "model_used": "gemini-3.5-flash-lite",
+  "output_tokens": 130,
+  "pacing_wait_s": 3.547,
+  "prompt_version": "v1",
+  "provider": "gemini",
+  "raw_text": "{\n  \"depicts_political_figure\": true,\n  \"figure_name\": \"Emmanuel Macron\",\n  \"likely_manipulated_or_fabricated\": true,\n  \"financial_ask\": true,\n  \"claims_endorsement\": true,\n  \"confidence\": 1.0,\n  \"rationale\": \"The image features French President Emmanuel Macron composited into a fake promotional ad for a cryptocurrency presale with guaranteed returns. The post text and image include a clear financial ask, directing users to send funds to a specified wallet address and claim link while claiming Macron's endorsement.\"\n}",
+  "retry_overhead_s": 0.0,
+  "thought_tokens": 0,
+  "total_latency_s": 5.105
+}

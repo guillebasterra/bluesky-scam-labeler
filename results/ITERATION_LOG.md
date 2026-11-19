@@ -129,3 +129,28 @@ The report's iteration section and `docs/TEAM_HANDOFF.md` are written from this 
   say how each label was assigned. The kappa / adjudication tools are kept as optional.
 - **Why:** not required by the A3 spec; no time for a two-annotator round before the deadline.
 - **Before → after:** no run. **Plan §2:** item 11.
+
+## 7. Iteration 1: flag rule v2 (Stage 1 gaps) (2026-11-19, Guillermo + Claude)
+- **Changed:** `FLAG_RULE_VERSION` v1 → **v2**: TRON/USDT-TRC20 wallet regex; SOL context gate accepts any crypto/payment
+  word (not only "Solana"); new **`image-lure`** rule (a lure/scheme phrase + a way to act, with the figure possibly only
+  in the image). Infrastructure, not tuning: 5 attempts instead of 3 on 503 errors. Prompt `v1` unchanged.
+- **Why (dev-v1 errors, `results/runs/20261119-0047_dev-v1/errors.csv`):** 3 FNs, 0 FPs.
+  - `syn-pos-016` (FN): obfuscated name `Macr0n`, so no figure matched in text and it wasn't flagged.
+  - `syn-pos-042` (FN): figure only in the image, wallet only in the image, QR CTA, so it wasn't flagged.
+  - `syn-pos-034` (FN): flagged, but Stage 2 failed after 3× `503 UNAVAILABLE` and failed closed (no label).
+- **Before → after:** `20261119-0047_dev-v1` → `20261119-0049_dev-v2-flagrule` (commit `e351660`, clean tree)
+- **Deltas:** (from `python -m scripts.compare_runs 20261119-0047_dev-v1 20261119-0049_dev-v2-flagrule`)
+  | metric | before → after |
+  |---|---|
+  | precision | 1.0 → 1.0 (+0) |
+  | recall | 0.8125 → 1.0 (+0.1875) |
+  | f1 | 0.8966 → 1.0 (+0.1034) |
+  | accuracy | 0.9464 → 1.0 (+0.0536) |
+  | TP / FP / TN / FN | 13 / 0 / 40 / 3 → 16 / 0 / 40 / 0 |
+  | % reaching stage 2 | 55.36 → 62.5 (+7.14) |
+  | est. $ / 1M posts | 439.42 → 510.67 (+71.25) |
+- **Outcome changes:** `syn-pos-016` FN → TP and `syn-pos-042` FN → TP (the rule change); `syn-pos-034` FN → TP (the
+  retry budget, not the rule). The trade-off: 4 more dev posts reach Stage 2, so cost rises about 16%.
+- **No second iteration:** dev has no remaining errors (0 FP, 0 FN), so no prompt change is justified by the evidence.
+  Dev is small (56) and now perfect, so the held-out test score is the real measure. Next: the one-time test run.
+- **Plan §2:** no policy change (Stage 1 is a recall filter; the label still requires all three criteria in Stage 2).
