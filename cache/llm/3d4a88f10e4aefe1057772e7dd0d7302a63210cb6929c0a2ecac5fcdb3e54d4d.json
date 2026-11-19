@@ -1,0 +1,29 @@
+{
+  "attempt_latencies_s": [
+    8.554
+  ],
+  "call_latency_s": 8.554,
+  "created_at": "2026-11-19T05:56:04+00:00",
+  "fallback_used": false,
+  "first_source_id": "syn-quote-009",
+  "input_tokens": 1630,
+  "judgment": {
+    "claims_endorsement": true,
+    "confidence": 0.95,
+    "depicts_political_figure": true,
+    "figure_name": "Bernie Sanders",
+    "financial_ask": true,
+    "likely_manipulated_or_fabricated": false,
+    "rationale": "The image shows Senator Bernie Sanders, an elected official. The post features a financial investment scam with a guaranteed 5x return link, and claims the political figure is investing, implying an endorsement. However, the image itself is a standard official portrait and is not manipulated or composited into a fake media artifact."
+  },
+  "model_requested": "gemini-3.5-flash-lite",
+  "model_used": "gemini-3.5-flash-lite",
+  "output_tokens": 140,
+  "pacing_wait_s": 0.0,
+  "prompt_version": "v1",
+  "provider": "gemini",
+  "raw_text": "{\n  \"depicts_political_figure\": true,\n  \"figure_name\": \"Bernie Sanders\",\n  \"likely_manipulated_or_fabricated\": false,\n  \"financial_ask\": true,\n  \"claims_endorsement\": true,\n  \"confidence\": 0.95,\n  \"rationale\": \"The image shows Senator Bernie Sanders, an elected official. The post features a financial investment scam with a guaranteed 5x return link, and claims the political figure is investing, implying an endorsement. However, the image itself is a standard official portrait and is not manipulated or composited into a fake media artifact.\"\n}",
+  "retry_overhead_s": 0.0,
+  "thought_tokens": 0,
+  "total_latency_s": 8.554
+}

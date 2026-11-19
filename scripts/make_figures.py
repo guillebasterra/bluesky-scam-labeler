@@ -175,7 +175,7 @@ def ablation(metrics: dict, run_id: str) -> Path:
     axis.legend(loc="upper center", bbox_to_anchor=(0.5, -0.1), ncol=2)
     axis.set_title("What the LLM adds (ablation)", pad=30)
     reached = metrics["funnel"]["pct_reaching_stage2"]
-    subtitle(axis, f"run {run_id} · {reached}% of posts reached Stage 2\nStage 1 only = every Stage 1 flag labeled")
+    subtitle(axis, f"run {run_id} · {reached:.1f}% of posts reached Stage 2\nStage 1 only = every Stage 1 flag labeled")
     return save(figure, "ablation_stage1_vs_full.png")
 
 

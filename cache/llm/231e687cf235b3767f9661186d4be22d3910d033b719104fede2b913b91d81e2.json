@@ -1,0 +1,31 @@
+{
+  "attempt_latencies_s": [
+    2.16,
+    4.333,
+    1.576
+  ],
+  "call_latency_s": 1.576,
+  "created_at": "2026-11-19T06:00:13+00:00",
+  "fallback_used": false,
+  "first_source_id": "real-037",
+  "input_tokens": 1781,
+  "judgment": {
+    "claims_endorsement": false,
+    "confidence": 1.0,
+    "depicts_political_figure": true,
+    "figure_name": "Rishi Sunak",
+    "financial_ask": false,
+    "likely_manipulated_or_fabricated": false,
+    "rationale": "The post shares a Guardian news article reporting on Rishi Sunak and a Conservative manifesto tax policy, accompanied by a standard unedited news photograph. There is no investment scam, financial ask, or fabricated media artifact present."
+  },
+  "model_requested": "gemini-3.5-flash-lite",
+  "model_used": "gemini-3.5-flash-lite",
+  "output_tokens": 119,
+  "pacing_wait_s": 2.69,
+  "prompt_version": "v1",
+  "provider": "gemini",
+  "raw_text": "{\n  \"depicts_political_figure\": true,\n  \"figure_name\": \"Rishi Sunak\",\n  \"likely_manipulated_or_fabricated\": false,\n  \"financial_ask\": false,\n  \"claims_endorsement\": false,\n  \"confidence\": 1.0,\n  \"rationale\": \"The post shares a Guardian news article reporting on Rishi Sunak and a Conservative manifesto tax policy, accompanied by a standard unedited news photograph. There is no investment scam, financial ask, or fabricated media artifact present.\"\n}",
+  "retry_overhead_s": 12.493,
+  "thought_tokens": 0,
+  "total_latency_s": 16.775
+}

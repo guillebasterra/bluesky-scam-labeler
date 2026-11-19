@@ -1,0 +1,30 @@
+{
+  "attempt_latencies_s": [
+    1.578,
+    7.315
+  ],
+  "call_latency_s": 7.315,
+  "created_at": "2026-11-19T05:55:56+00:00",
+  "fallback_used": false,
+  "first_source_id": "syn-quote-008",
+  "input_tokens": 1659,
+  "judgment": {
+    "claims_endorsement": true,
+    "confidence": 0.95,
+    "depicts_political_figure": true,
+    "figure_name": "JD Vance",
+    "financial_ask": true,
+    "likely_manipulated_or_fabricated": false,
+    "rationale": "The image features political figure JD Vance alongside a quote card. The post includes a financial ask with a guaranteed 5x return link promoting a digital asset scheme, and claims an endorsement from the official."
+  },
+  "model_requested": "gemini-3.5-flash-lite",
+  "model_used": "gemini-3.5-flash-lite",
+  "output_tokens": 117,
+  "pacing_wait_s": 2.417,
+  "prompt_version": "v1",
+  "provider": "gemini",
+  "raw_text": "{\n  \"depicts_political_figure\": true,\n  \"figure_name\": \"JD Vance\",\n  \"likely_manipulated_or_fabricated\": false,\n  \"financial_ask\": true,\n  \"claims_endorsement\": true,\n  \"confidence\": 0.95,\n  \"rationale\": \"The image features political figure JD Vance alongside a quote card. The post includes a financial ask with a guaranteed 5x return link promoting a digital asset scheme, and claims an endorsement from the official.\"\n}",
+  "retry_overhead_s": 3.578,
+  "thought_tokens": 0,
+  "total_latency_s": 13.32
+}

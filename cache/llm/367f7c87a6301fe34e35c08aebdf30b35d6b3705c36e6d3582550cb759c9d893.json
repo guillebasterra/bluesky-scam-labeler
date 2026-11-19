@@ -1,0 +1,29 @@
+{
+  "attempt_latencies_s": [
+    3.129
+  ],
+  "call_latency_s": 3.129,
+  "created_at": "2026-11-19T06:01:23+00:00",
+  "fallback_used": false,
+  "first_source_id": "real-069",
+  "input_tokens": 1755,
+  "judgment": {
+    "claims_endorsement": false,
+    "confidence": 1.0,
+    "depicts_political_figure": true,
+    "figure_name": "Pierre Poilievre",
+    "financial_ask": false,
+    "likely_manipulated_or_fabricated": true,
+    "rationale": "The post links to a satirical article from The Beaverton and includes a clearly manipulated image of Canadian politician Pierre Poilievre composited into a staged scene reminiscent of the Trump assassination attempt. However, there is no financial ask or fraudulent endorsement of an investment scheme, as it is purely satirical political commentary."
+  },
+  "model_requested": "gemini-3.5-flash-lite",
+  "model_used": "gemini-3.5-flash-lite",
+  "output_tokens": 140,
+  "pacing_wait_s": 1.448,
+  "prompt_version": "v1",
+  "provider": "gemini",
+  "raw_text": "{\n  \"depicts_political_figure\": true,\n  \"figure_name\": \"Pierre Poilievre\",\n  \"likely_manipulated_or_fabricated\": true,\n  \"financial_ask\": false,\n  \"claims_endorsement\": false,\n  \"confidence\": 1.0,\n  \"rationale\": \"The post links to a satirical article from The Beaverton and includes a clearly manipulated image of Canadian politician Pierre Poilievre composited into a staged scene reminiscent of the Trump assassination attempt. However, there is no financial ask or fraudulent endorsement of an investment scheme, as it is purely satirical political commentary.\"\n}",
+  "retry_overhead_s": 0.0,
+  "thought_tokens": 0,
+  "total_latency_s": 4.58
+}

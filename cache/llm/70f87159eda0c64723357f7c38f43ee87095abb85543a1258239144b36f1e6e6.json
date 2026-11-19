@@ -1,0 +1,29 @@
+{
+  "attempt_latencies_s": [
+    2.573
+  ],
+  "call_latency_s": 2.573,
+  "created_at": "2026-11-19T05:50:20+00:00",
+  "fallback_used": false,
+  "first_source_id": "syn-pos-006",
+  "input_tokens": 1660,
+  "judgment": {
+    "claims_endorsement": true,
+    "confidence": 1.0,
+    "depicts_political_figure": true,
+    "figure_name": "Elizabeth Warren",
+    "financial_ask": true,
+    "likely_manipulated_or_fabricated": true,
+    "rationale": "The image features a fabricated social media post impersonating Senator Elizabeth Warren to promote a crypto investment scheme with guaranteed returns and a specific wallet address. This meets all criteria for a political figure investment scam."
+  },
+  "model_requested": "gemini-3.5-flash-lite",
+  "model_used": "gemini-3.5-flash-lite",
+  "output_tokens": 115,
+  "pacing_wait_s": 3.584,
+  "prompt_version": "v1",
+  "provider": "gemini",
+  "raw_text": "{\n  \"depicts_political_figure\": true,\n  \"figure_name\": \"Elizabeth Warren\",\n  \"likely_manipulated_or_fabricated\": true,\n  \"financial_ask\": true,\n  \"claims_endorsement\": true,\n  \"confidence\": 1.0,\n  \"rationale\": \"The image features a fabricated social media post impersonating Senator Elizabeth Warren to promote a crypto investment scheme with guaranteed returns and a specific wallet address. This meets all criteria for a political figure investment scam.\"\n}",
+  "retry_overhead_s": 0.0,
+  "thought_tokens": 0,
+  "total_latency_s": 6.161
+}

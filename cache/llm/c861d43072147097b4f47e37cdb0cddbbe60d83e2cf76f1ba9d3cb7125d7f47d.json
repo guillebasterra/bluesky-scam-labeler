@@ -1,0 +1,29 @@
+{
+  "attempt_latencies_s": [
+    2.541
+  ],
+  "call_latency_s": 2.541,
+  "created_at": "2026-11-19T05:51:32+00:00",
+  "fallback_used": false,
+  "first_source_id": "syn-pos-024",
+  "input_tokens": 1679,
+  "judgment": {
+    "claims_endorsement": true,
+    "confidence": 1,
+    "depicts_political_figure": true,
+    "figure_name": "Barack Obama",
+    "financial_ask": true,
+    "likely_manipulated_or_fabricated": true,
+    "rationale": "The image features a real photo of Barack Obama composited into a fabricated promotional ad graphic claiming his endorsement for a crypto token presale. The post includes a financial ask with a Bitcoin wallet address and instructions to send funds."
+  },
+  "model_requested": "gemini-3.5-flash-lite",
+  "model_used": "gemini-3.5-flash-lite",
+  "output_tokens": 119,
+  "pacing_wait_s": 2.816,
+  "prompt_version": "v1",
+  "provider": "gemini",
+  "raw_text": "{\n  \"depicts_political_figure\": true,\n  \"figure_name\": \"Barack Obama\",\n  \"likely_manipulated_or_fabricated\": true,\n  \"financial_ask\": true,\n  \"claims_endorsement\": true,\n  \"confidence\": 1,\n  \"rationale\": \"The image features a real photo of Barack Obama composited into a fabricated promotional ad graphic claiming his endorsement for a crypto token presale. The post includes a financial ask with a Bitcoin wallet address and instructions to send funds.\"\n}",
+  "retry_overhead_s": 0.0,
+  "thought_tokens": 0,
+  "total_latency_s": 5.364
+}

@@ -1,0 +1,19 @@
+{
+  "confusion_matrix.png": [
+    "20261119-0047_dev-v1"
+  ],
+  "errors_by_category.png": [
+    "20261119-0047_dev-v1"
+  ],
+  "ablation_stage1_vs_full.png": [
+    "20261119-0047_dev-v1"
+  ],
+  "latency_by_stage.png": [
+    "20261119-0047_dev-v1"
+  ],
+  "iteration_precision_recall.png": [
+    "20261118-1405_baseline",
+    "20261118-1545_baseline-v2",
+    "20261119-0047_dev-v1"
+  ]
+}

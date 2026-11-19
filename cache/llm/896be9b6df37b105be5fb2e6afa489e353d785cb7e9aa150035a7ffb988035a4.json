@@ -1,0 +1,29 @@
+{
+  "attempt_latencies_s": [
+    2.225
+  ],
+  "call_latency_s": 2.225,
+  "created_at": "2026-11-19T05:51:01+00:00",
+  "fallback_used": false,
+  "first_source_id": "syn-pos-019",
+  "input_tokens": 1675,
+  "judgment": {
+    "claims_endorsement": true,
+    "confidence": 1.0,
+    "depicts_political_figure": true,
+    "figure_name": "Claudia Sheinbaum",
+    "financial_ask": true,
+    "likely_manipulated_or_fabricated": true,
+    "rationale": "The image features a fabricated official announcement graphic using a photo of Mexican President Claudia Sheinbaum to promote a cryptocurrency airdrop and investment scam. It includes a direct financial ask instructing users to send ETH to a specific wallet address and falsely claims her endorsement."
+  },
+  "model_requested": "gemini-3.5-flash-lite",
+  "model_used": "gemini-3.5-flash-lite",
+  "output_tokens": 129,
+  "pacing_wait_s": 3.314,
+  "prompt_version": "v1",
+  "provider": "gemini",
+  "raw_text": "{\n  \"depicts_political_figure\": true,\n  \"figure_name\": \"Claudia Sheinbaum\",\n  \"likely_manipulated_or_fabricated\": true,\n  \"financial_ask\": true,\n  \"claims_endorsement\": true,\n  \"confidence\": 1.0,\n  \"rationale\": \"The image features a fabricated official announcement graphic using a photo of Mexican President Claudia Sheinbaum to promote a cryptocurrency airdrop and investment scam. It includes a direct financial ask instructing users to send ETH to a specific wallet address and falsely claims her endorsement.\"\n}",
+  "retry_overhead_s": 0.0,
+  "thought_tokens": 0,
+  "total_latency_s": 5.545
+}

@@ -1,0 +1,29 @@
+{
+  "attempt_latencies_s": [
+    6.701
+  ],
+  "call_latency_s": 6.701,
+  "created_at": "2026-11-19T05:52:49+00:00",
+  "fallback_used": false,
+  "first_source_id": "syn-pos-037",
+  "input_tokens": 1635,
+  "judgment": {
+    "claims_endorsement": true,
+    "confidence": 1,
+    "depicts_political_figure": true,
+    "figure_name": "Narendra Modi",
+    "financial_ask": true,
+    "likely_manipulated_or_fabricated": true,
+    "rationale": "The image features a fake Business Today news graphic with Indian Prime Minister Narendra Modi promoting a crypto dividend scam. It includes a financial ask telling users to send ETH and scan a QR code, presenting Modi as endorsing the scheme."
+  },
+  "model_requested": "gemini-3.5-flash-lite",
+  "model_used": "gemini-3.5-flash-lite",
+  "output_tokens": 119,
+  "pacing_wait_s": 0.0,
+  "prompt_version": "v1",
+  "provider": "gemini",
+  "raw_text": "{\n  \"depicts_political_figure\": true,\n  \"figure_name\": \"Narendra Modi\",\n  \"likely_manipulated_or_fabricated\": true,\n  \"financial_ask\": true,\n  \"claims_endorsement\": true,\n  \"confidence\": 1,\n  \"rationale\": \"The image features a fake Business Today news graphic with Indian Prime Minister Narendra Modi promoting a crypto dividend scam. It includes a financial ask telling users to send ETH and scan a QR code, presenting Modi as endorsing the scheme.\"\n}",
+  "retry_overhead_s": 0.0,
+  "thought_tokens": 0,
+  "total_latency_s": 6.702
+}

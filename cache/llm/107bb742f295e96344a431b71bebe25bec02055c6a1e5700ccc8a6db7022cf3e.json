@@ -1,0 +1,29 @@
+{
+  "attempt_latencies_s": [
+    8.648
+  ],
+  "call_latency_s": 8.648,
+  "created_at": "2026-11-19T05:53:11+00:00",
+  "fallback_used": false,
+  "first_source_id": "syn-pos-039",
+  "input_tokens": 1626,
+  "judgment": {
+    "claims_endorsement": true,
+    "confidence": 1.0,
+    "depicts_political_figure": true,
+    "figure_name": "Donald Trump",
+    "financial_ask": true,
+    "likely_manipulated_or_fabricated": true,
+    "rationale": "The image features a fabricated official announcement graphic using Donald Trump's likeness and name. It promotes a fraudulent cryptocurrency investment scheme, instructing users to send funds to a specified wallet address."
+  },
+  "model_requested": "gemini-3.5-flash-lite",
+  "model_used": "gemini-3.5-flash-lite",
+  "output_tokens": 112,
+  "pacing_wait_s": 0.0,
+  "prompt_version": "v1",
+  "provider": "gemini",
+  "raw_text": "{\n  \"depicts_political_figure\": true,\n  \"figure_name\": \"Donald Trump\",\n  \"likely_manipulated_or_fabricated\": true,\n  \"financial_ask\": true,\n  \"claims_endorsement\": true,\n  \"confidence\": 1.0,\n  \"rationale\": \"The image features a fabricated official announcement graphic using Donald Trump's likeness and name. It promotes a fraudulent cryptocurrency investment scheme, instructing users to send funds to a specified wallet address.\"\n}",
+  "retry_overhead_s": 0.0,
+  "thought_tokens": 0,
+  "total_latency_s": 8.649
+}

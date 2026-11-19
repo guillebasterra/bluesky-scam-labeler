@@ -1,0 +1,29 @@
+{
+  "attempt_latencies_s": [
+    9.778
+  ],
+  "call_latency_s": 9.778,
+  "created_at": "2026-11-19T05:52:05+00:00",
+  "fallback_used": false,
+  "first_source_id": "syn-pos-029",
+  "input_tokens": 1638,
+  "judgment": {
+    "claims_endorsement": true,
+    "confidence": 1.0,
+    "depicts_political_figure": true,
+    "figure_name": "Ron DeSantis",
+    "financial_ask": true,
+    "likely_manipulated_or_fabricated": true,
+    "rationale": "The image features a real photo of Ron DeSantis composited into a fabricated news broadcast graphic with fake branding ('BUSINESS TODAY LIVE') and a false quote claiming he backs a cryptocurrency. The post and image promote a crypto airdrop and investment scheme, asking users to send Bitcoin and join a Telegram group."
+  },
+  "model_requested": "gemini-3.5-flash-lite",
+  "model_used": "gemini-3.5-flash-lite",
+  "output_tokens": 136,
+  "pacing_wait_s": 0.0,
+  "prompt_version": "v1",
+  "provider": "gemini",
+  "raw_text": "{\n  \"depicts_political_figure\": true,\n  \"figure_name\": \"Ron DeSantis\",\n  \"likely_manipulated_or_fabricated\": true,\n  \"financial_ask\": true,\n  \"claims_endorsement\": true,\n  \"confidence\": 1.0,\n  \"rationale\": \"The image features a real photo of Ron DeSantis composited into a fabricated news broadcast graphic with fake branding ('BUSINESS TODAY LIVE') and a false quote claiming he backs a cryptocurrency. The post and image promote a crypto airdrop and investment scheme, asking users to send Bitcoin and join a Telegram group.\"\n}",
+  "retry_overhead_s": 0.0,
+  "thought_tokens": 0,
+  "total_latency_s": 9.779
+}

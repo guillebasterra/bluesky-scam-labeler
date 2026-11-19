@@ -1,0 +1,29 @@
+{
+  "attempt_latencies_s": [
+    9.903
+  ],
+  "call_latency_s": 9.903,
+  "created_at": "2026-11-19T05:54:56+00:00",
+  "fallback_used": false,
+  "first_source_id": "syn-quote-001",
+  "input_tokens": 1657,
+  "judgment": {
+    "claims_endorsement": true,
+    "confidence": 0.95,
+    "depicts_political_figure": true,
+    "figure_name": "Joe Biden",
+    "financial_ask": true,
+    "likely_manipulated_or_fabricated": false,
+    "rationale": "The image features a real photo of political figure Joe Biden presented in a quote card format claiming he endorsed crypto. The post includes a financial ask promoting a token presale with a link to buy $NOVA."
+  },
+  "model_requested": "gemini-3.5-flash-lite",
+  "model_used": "gemini-3.5-flash-lite",
+  "output_tokens": 119,
+  "pacing_wait_s": 0.0,
+  "prompt_version": "v1",
+  "provider": "gemini",
+  "raw_text": "{\n  \"depicts_political_figure\": true,\n  \"figure_name\": \"Joe Biden\",\n  \"likely_manipulated_or_fabricated\": false,\n  \"financial_ask\": true,\n  \"claims_endorsement\": true,\n  \"confidence\": 0.95,\n  \"rationale\": \"The image features a real photo of political figure Joe Biden presented in a quote card format claiming he endorsed crypto. The post includes a financial ask promoting a token presale with a link to buy $NOVA.\"\n}",
+  "retry_overhead_s": 0.0,
+  "thought_tokens": 0,
+  "total_latency_s": 9.904
+}

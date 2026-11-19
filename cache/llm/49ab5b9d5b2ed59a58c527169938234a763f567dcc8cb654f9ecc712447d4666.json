@@ -1,0 +1,29 @@
+{
+  "attempt_latencies_s": [
+    2.411
+  ],
+  "call_latency_s": 2.411,
+  "created_at": "2026-11-19T05:50:14+00:00",
+  "fallback_used": false,
+  "first_source_id": "syn-pos-005",
+  "input_tokens": 1663,
+  "judgment": {
+    "claims_endorsement": true,
+    "confidence": 1.0,
+    "depicts_political_figure": true,
+    "figure_name": "Barack Obama",
+    "financial_ask": true,
+    "likely_manipulated_or_fabricated": true,
+    "rationale": "The image features a fake news broadcast graphic with a photo of Barack Obama promoting a crypto investment scheme. The post and image contain a financial ask with a wallet address and claim the political figure is endorsing the platform."
+  },
+  "model_requested": "gemini-3.5-flash-lite",
+  "model_used": "gemini-3.5-flash-lite",
+  "output_tokens": 119,
+  "pacing_wait_s": 4.055,
+  "prompt_version": "v1",
+  "provider": "gemini",
+  "raw_text": "{\n  \"depicts_political_figure\": true,\n  \"figure_name\": \"Barack Obama\",\n  \"likely_manipulated_or_fabricated\": true,\n  \"financial_ask\": true,\n  \"claims_endorsement\": true,\n  \"confidence\": 1.0,\n  \"rationale\": \"The image features a fake news broadcast graphic with a photo of Barack Obama promoting a crypto investment scheme. The post and image contain a financial ask with a wallet address and claim the political figure is endorsing the platform.\"\n}",
+  "retry_overhead_s": 0.0,
+  "thought_tokens": 0,
+  "total_latency_s": 6.469
+}

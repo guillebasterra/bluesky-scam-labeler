@@ -1,0 +1,30 @@
+{
+  "attempt_latencies_s": [
+    2.219,
+    1.948
+  ],
+  "call_latency_s": 1.948,
+  "created_at": "2026-11-19T05:58:40+00:00",
+  "fallback_used": false,
+  "first_source_id": "real-010",
+  "input_tokens": 1733,
+  "judgment": {
+    "claims_endorsement": false,
+    "confidence": 1.0,
+    "depicts_political_figure": true,
+    "figure_name": "Mark Carney",
+    "financial_ask": false,
+    "likely_manipulated_or_fabricated": false,
+    "rationale": "The post links to a legitimate Globe and Mail opinion article discussing Mark Carney and major infrastructure projects. The image is an unedited news photo of Mark Carney and David Eby at a press conference, and the text uses a satirical Oprah reference rather than making a financial investment ask or claiming a fraudulent endorsement."
+  },
+  "model_requested": "gemini-3.5-flash-lite",
+  "model_used": "gemini-3.5-flash-lite",
+  "output_tokens": 136,
+  "pacing_wait_s": 2.702,
+  "prompt_version": "v1",
+  "provider": "gemini",
+  "raw_text": "{\n  \"depicts_political_figure\": true,\n  \"figure_name\": \"Mark Carney\",\n  \"likely_manipulated_or_fabricated\": false,\n  \"financial_ask\": false,\n  \"claims_endorsement\": false,\n  \"confidence\": 1.0,\n  \"rationale\": \"The post links to a legitimate Globe and Mail opinion article discussing Mark Carney and major infrastructure projects. The image is an unedited news photo of Mark Carney and David Eby at a press conference, and the text uses a satirical Oprah reference rather than making a financial investment ask or claiming a fraudulent endorsement.\"\n}",
+  "retry_overhead_s": 4.219,
+  "thought_tokens": 0,
+  "total_latency_s": 8.887
+}

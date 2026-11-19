@@ -1,0 +1,30 @@
+{
+  "attempt_latencies_s": [
+    4.961,
+    6.582
+  ],
+  "call_latency_s": 6.582,
+  "created_at": "2026-11-19T05:51:55+00:00",
+  "fallback_used": false,
+  "first_source_id": "syn-pos-027",
+  "input_tokens": 1624,
+  "judgment": {
+    "claims_endorsement": true,
+    "confidence": 1,
+    "depicts_political_figure": true,
+    "figure_name": "Alexandria Ocasio-Cortez",
+    "financial_ask": true,
+    "likely_manipulated_or_fabricated": true,
+    "rationale": "The post features an image designed to look like an official announcement from Alexandria Ocasio-Cortez promoting a fake government crypto dividend. It includes a financial ask telling users to send USDT and scan a QR code to participate, falsely claiming her endorsement."
+  },
+  "model_requested": "gemini-3.5-flash-lite",
+  "model_used": "gemini-3.5-flash-lite",
+  "output_tokens": 130,
+  "pacing_wait_s": 3.636,
+  "prompt_version": "v1",
+  "provider": "gemini",
+  "raw_text": "{\n  \"depicts_political_figure\": true,\n  \"figure_name\": \"Alexandria Ocasio-Cortez\",\n  \"likely_manipulated_or_fabricated\": true,\n  \"financial_ask\": true,\n  \"claims_endorsement\": true,\n  \"confidence\": 1,\n  \"rationale\": \"The post features an image designed to look like an official announcement from Alexandria Ocasio-Cortez promoting a fake government crypto dividend. It includes a financial ask telling users to send USDT and scan a QR code to participate, falsely claiming her endorsement.\"\n}",
+  "retry_overhead_s": 6.961,
+  "thought_tokens": 0,
+  "total_latency_s": 17.185
+}

@@ -1,0 +1,29 @@
+{
+  "attempt_latencies_s": [
+    5.269
+  ],
+  "call_latency_s": 5.269,
+  "created_at": "2026-11-19T05:59:19+00:00",
+  "fallback_used": false,
+  "first_source_id": "real-019",
+  "input_tokens": 1783,
+  "judgment": {
+    "claims_endorsement": false,
+    "confidence": 1.0,
+    "depicts_political_figure": true,
+    "figure_name": "Donald Trump",
+    "financial_ask": false,
+    "likely_manipulated_or_fabricated": false,
+    "rationale": "The post shares news articles discussing cryptocurrencies and political figures like Donald Trump and Nigel Farage, featuring a legitimate Guardian news image with coins. There is no financial ask or fabricated scam ad present in the post."
+  },
+  "model_requested": "gemini-3.5-flash-lite",
+  "model_used": "gemini-3.5-flash-lite",
+  "output_tokens": 118,
+  "pacing_wait_s": 1.282,
+  "prompt_version": "v1",
+  "provider": "gemini",
+  "raw_text": "{\n  \"depicts_political_figure\": true,\n  \"figure_name\": \"Donald Trump\",\n  \"likely_manipulated_or_fabricated\": false,\n  \"financial_ask\": false,\n  \"claims_endorsement\": false,\n  \"confidence\": 1.0,\n  \"rationale\": \"The post shares news articles discussing cryptocurrencies and political figures like Donald Trump and Nigel Farage, featuring a legitimate Guardian news image with coins. There is no financial ask or fabricated scam ad present in the post.\"\n}",
+  "retry_overhead_s": 0.0,
+  "thought_tokens": 0,
+  "total_latency_s": 6.552
+}

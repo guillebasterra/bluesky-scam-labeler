@@ -1,0 +1,29 @@
+{
+  "attempt_latencies_s": [
+    3.964
+  ],
+  "call_latency_s": 3.964,
+  "created_at": "2026-11-19T06:00:47+00:00",
+  "fallback_used": false,
+  "first_source_id": "real-055",
+  "input_tokens": 1659,
+  "judgment": {
+    "claims_endorsement": false,
+    "confidence": 1.0,
+    "depicts_political_figure": false,
+    "figure_name": null,
+    "financial_ask": true,
+    "likely_manipulated_or_fabricated": false,
+    "rationale": "The post and accompanying image promote a cryptocurrency airdrop and KYC verification for InterLink tokens. No political figure is depicted in the image or mentioned in the text, so criteria regarding political figures and endorsements do not apply."
+  },
+  "model_requested": "gemini-3.5-flash-lite",
+  "model_used": "gemini-3.5-flash-lite",
+  "output_tokens": 118,
+  "pacing_wait_s": 3.579,
+  "prompt_version": "v1",
+  "provider": "gemini",
+  "raw_text": "{\n  \"depicts_political_figure\": false,\n  \"figure_name\": null,\n  \"likely_manipulated_or_fabricated\": false,\n  \"financial_ask\": true,\n  \"claims_endorsement\": false,\n  \"confidence\": 1.0,\n  \"rationale\": \"The post and accompanying image promote a cryptocurrency airdrop and KYC verification for InterLink tokens. No political figure is depicted in the image or mentioned in the text, so criteria regarding political figures and endorsements do not apply.\"\n}",
+  "retry_overhead_s": 0.0,
+  "thought_tokens": 0,
+  "total_latency_s": 7.548
+}

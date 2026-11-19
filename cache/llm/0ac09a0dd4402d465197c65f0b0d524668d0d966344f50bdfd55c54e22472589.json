@@ -1,0 +1,29 @@
+{
+  "attempt_latencies_s": [
+    8.685
+  ],
+  "call_latency_s": 8.685,
+  "created_at": "2026-11-19T05:54:46+00:00",
+  "fallback_used": false,
+  "first_source_id": "syn-pos-045",
+  "input_tokens": 1643,
+  "judgment": {
+    "claims_endorsement": true,
+    "confidence": 1.0,
+    "depicts_political_figure": true,
+    "figure_name": "Bernie Sanders",
+    "financial_ask": true,
+    "likely_manipulated_or_fabricated": true,
+    "rationale": "The post and attached image feature a fabricated news broadcast graphic (\"NATIONAL REPORT LIVE\") using a real photo of Senator Bernie Sanders to promote a guaranteed investment platform. It includes a financial ask telling users to send USDT to a crypto address and DM for an official wallet, falsely presenting the senator as endorsing the scheme."
+  },
+  "model_requested": "gemini-3.5-flash-lite",
+  "model_used": "gemini-3.5-flash-lite",
+  "output_tokens": 138,
+  "pacing_wait_s": 0.0,
+  "prompt_version": "v1",
+  "provider": "gemini",
+  "raw_text": "{\n  \"depicts_political_figure\": true,\n  \"figure_name\": \"Bernie Sanders\",\n  \"likely_manipulated_or_fabricated\": true,\n  \"financial_ask\": true,\n  \"claims_endorsement\": true,\n  \"confidence\": 1.0,\n  \"rationale\": \"The post and attached image feature a fabricated news broadcast graphic (\\\"NATIONAL REPORT LIVE\\\") using a real photo of Senator Bernie Sanders to promote a guaranteed investment platform. It includes a financial ask telling users to send USDT to a crypto address and DM for an official wallet, falsely presenting the senator as endorsing the scheme.\"\n}",
+  "retry_overhead_s": 0.0,
+  "thought_tokens": 0,
+  "total_latency_s": 8.686
+}

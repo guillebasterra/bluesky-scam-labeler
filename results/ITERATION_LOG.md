@@ -154,3 +154,17 @@ The report's iteration section and `docs/TEAM_HANDOFF.md` are written from this 
 - **No second iteration:** dev has no remaining errors (0 FP, 0 FN), so no prompt change is justified by the evidence.
   Dev is small (56) and now perfect, so the held-out test score is the real measure. Next: the one-time test run.
 - **Plan §2:** no policy change (Stage 1 is a recall filter; the label still requires all three criteria in Stage 2).
+
+## 8. Final, one-time test evaluation (2026-11-19, Guillermo + Claude)
+- **Run:** `20261119-0101_final-test` (`--split test --final-test`, commit `38ea56b`, clean tree), configuration of
+  `20261119-0049_dev-v2-flagrule` (prompt `v1`, flag rule `v2`, `gemini-3.5-flash-lite` only, no mixed providers).
+- **Result (116 held-out posts):** TP 30 / FP 1 / TN 84 / FN 1; precision 0.968, recall 0.968, F1 0.968, accuracy 0.983.
+  Stage 1 only on the same posts: precision 0.437, recall 1.000. 61.2% of posts reached Stage 2; est. $494.49 per 1M
+  posts at paid rates. With-image subset (111 posts): identical precision/recall; the 5 no-image posts were all TN.
+- **Errors:** FP `real-009` (a user's warning about a fake CBC page about Trudeau; the model judged the scam in the
+  screenshot as a financial ask; prompt v1 predates the rubric's "warnings are not asks" rule). FN `syn-pos-040` (Stage 1
+  flagged it; Gemini returned 503 on all 5 attempts, so the judge failed closed).
+- **Not re-scored.** Both errors point to next steps (prompt v2 with the warning rule, a second provider for
+  retries) that would need dev tuning and a logged `--rescore-test`; not done.
+- **Course harness check** (`results/harness/20261119_course_harness.txt`): 79/80 real URLs correct, 0 new API calls (cached).
+- **Plan §2:** no policy change.

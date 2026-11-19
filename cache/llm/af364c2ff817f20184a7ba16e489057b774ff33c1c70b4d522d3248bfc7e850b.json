@@ -1,0 +1,29 @@
+{
+  "attempt_latencies_s": [
+    1.417
+  ],
+  "call_latency_s": 1.417,
+  "created_at": "2026-11-19T05:58:57+00:00",
+  "fallback_used": false,
+  "first_source_id": "real-016",
+  "input_tokens": 1728,
+  "judgment": {
+    "claims_endorsement": false,
+    "confidence": 1.0,
+    "depicts_political_figure": true,
+    "figure_name": "Emmanuel Macron",
+    "financial_ask": false,
+    "likely_manipulated_or_fabricated": false,
+    "rationale": "The post depicts French President Emmanuel Macron sharing news commentary regarding crypto regulation. The image is an unedited photo accompanying a news link, and there is no financial ask or endorsement of a crypto product."
+  },
+  "model_requested": "gemini-3.5-flash-lite",
+  "model_used": "gemini-3.5-flash-lite",
+  "output_tokens": 115,
+  "pacing_wait_s": 0.628,
+  "prompt_version": "v1",
+  "provider": "gemini",
+  "raw_text": "{\n  \"depicts_political_figure\": true,\n  \"figure_name\": \"Emmanuel Macron\",\n  \"likely_manipulated_or_fabricated\": false,\n  \"financial_ask\": false,\n  \"claims_endorsement\": false,\n  \"confidence\": 1.0,\n  \"rationale\": \"The post depicts French President Emmanuel Macron sharing news commentary regarding crypto regulation. The image is an unedited photo accompanying a news link, and there is no financial ask or endorsement of a crypto product.\"\n}",
+  "retry_overhead_s": 0.0,
+  "thought_tokens": 0,
+  "total_latency_s": 2.05
+}

@@ -390,10 +390,10 @@ rerunning anything. Nothing in the report may come from a run that wasn't saved.
 - [x] **M1 loader:** `Post` model, URL + row loaders, image fetch; 3 sample rows load
 - [x] **M2 stage 1:** signal functions + flag rule + pytest tests
 - [x] **M3 stage 2:** LLM judge, JSON parsing, cache, logging
-- [ ] **M4 wiring:** `policy_proposal_labeler.py` ✓; end-to-end run ✓; seed `data.csv` with ~10 rows (5 so far) ← **Wednesday version**
+- [x] **M4 wiring:** `policy_proposal_labeler.py`, end-to-end runs, course harness
 - [x] **M5 eval:** `evaluate.py` with metrics, ablation, efficiency, error report
-- [ ] **M6 dataset:** 172 rows ✓ (split, synthetic, reviewed real, fundraising); annotation sheets sent (due Sat 2026-11-21)
-- [ ] **M7 iterate:** tune flag rule + prompt from error analysis; log each change in §2
+- [x] **M6 dataset:** 172 rows (dev 56 / test 116); labels per `docs/LABELING_PROCESS.md` (kappa round dropped)
+- [x] **M7 iterate:** one dev iteration (flag rule v2, ITERATION_LOG 7); final test run `20261119-0101_final-test` (entry 8)
 - [ ] **M8 deliverables:** README (team, files, run steps), 2-page report, video + slides; `docs/TEAM_HANDOFF.md` generated from §6.1 artifacts
 
 ## 9. Deliverables checklist (Gradescope)

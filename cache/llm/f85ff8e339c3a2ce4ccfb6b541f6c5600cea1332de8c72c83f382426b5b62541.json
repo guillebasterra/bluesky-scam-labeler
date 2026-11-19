@@ -1,0 +1,29 @@
+{
+  "attempt_latencies_s": [
+    3.829
+  ],
+  "call_latency_s": 3.829,
+  "created_at": "2026-11-19T05:59:42+00:00",
+  "fallback_used": false,
+  "first_source_id": "real-026",
+  "input_tokens": 1794,
+  "judgment": {
+    "claims_endorsement": false,
+    "confidence": 0.95,
+    "depicts_political_figure": true,
+    "figure_name": "Donald Trump",
+    "financial_ask": false,
+    "likely_manipulated_or_fabricated": false,
+    "rationale": "The post shows Donald Trump in an interview context discussing cryptocurrency policy, but there is no financial ask or promotion of an investment scheme. The image resembles a standard broadcast or interview still rather than a fabricated investment ad."
+  },
+  "model_requested": "gemini-3.5-flash-lite",
+  "model_used": "gemini-3.5-flash-lite",
+  "output_tokens": 119,
+  "pacing_wait_s": 3.88,
+  "prompt_version": "v1",
+  "provider": "gemini",
+  "raw_text": "{\n  \"depicts_political_figure\": true,\n  \"figure_name\": \"Donald Trump\",\n  \"likely_manipulated_or_fabricated\": false,\n  \"financial_ask\": false,\n  \"claims_endorsement\": false,\n  \"confidence\": 0.95,\n  \"rationale\": \"The post shows Donald Trump in an interview context discussing cryptocurrency policy, but there is no financial ask or promotion of an investment scheme. The image resembles a standard broadcast or interview still rather than a fabricated investment ad.\"\n}",
+  "retry_overhead_s": 0.0,
+  "thought_tokens": 0,
+  "total_latency_s": 7.71
+}

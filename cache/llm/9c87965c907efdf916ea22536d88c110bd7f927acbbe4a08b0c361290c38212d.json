@@ -1,0 +1,29 @@
+{
+  "attempt_latencies_s": [
+    2.61
+  ],
+  "call_latency_s": 2.61,
+  "created_at": "2026-11-19T05:50:50+00:00",
+  "fallback_used": false,
+  "first_source_id": "syn-pos-013",
+  "input_tokens": 1681,
+  "judgment": {
+    "claims_endorsement": true,
+    "confidence": 1,
+    "depicts_political_figure": true,
+    "figure_name": "Mark Carney",
+    "financial_ask": true,
+    "likely_manipulated_or_fabricated": true,
+    "rationale": "The post and attached fabricated news graphic depict political figure Mark Carney endorsing a crypto presale. It includes a direct financial ask to send ETH and a link to claim the investment scam."
+  },
+  "model_requested": "gemini-3.5-flash-lite",
+  "model_used": "gemini-3.5-flash-lite",
+  "output_tokens": 110,
+  "pacing_wait_s": 3.903,
+  "prompt_version": "v1",
+  "provider": "gemini",
+  "raw_text": "{\n  \"depicts_political_figure\": true,\n  \"figure_name\": \"Mark Carney\",\n  \"likely_manipulated_or_fabricated\": true,\n  \"financial_ask\": true,\n  \"claims_endorsement\": true,\n  \"confidence\": 1,\n  \"rationale\": \"The post and attached fabricated news graphic depict political figure Mark Carney endorsing a crypto presale. It includes a direct financial ask to send ETH and a link to claim the investment scam.\"\n}",
+  "retry_overhead_s": 0.0,
+  "thought_tokens": 0,
+  "total_latency_s": 6.52
+}

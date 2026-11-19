@@ -1,0 +1,29 @@
+{
+  "attempt_latencies_s": [
+    5.542
+  ],
+  "call_latency_s": 5.542,
+  "created_at": "2026-11-19T05:58:19+00:00",
+  "fallback_used": false,
+  "first_source_id": "real-005",
+  "input_tokens": 1733,
+  "judgment": {
+    "claims_endorsement": false,
+    "confidence": 1,
+    "depicts_political_figure": true,
+    "figure_name": "Javier Milei",
+    "financial_ask": false,
+    "likely_manipulated_or_fabricated": false,
+    "rationale": "The post is a news article discussing an Argentine judge dropping an investigation regarding President Javier Milei. The attached image is a standard real news photograph of Milei with security personnel, and there is no financial ask or promotion of an investment scheme."
+  },
+  "model_requested": "gemini-3.5-flash-lite",
+  "model_used": "gemini-3.5-flash-lite",
+  "output_tokens": 124,
+  "pacing_wait_s": 0.0,
+  "prompt_version": "v1",
+  "provider": "gemini",
+  "raw_text": "{\n  \"depicts_political_figure\": true,\n  \"figure_name\": \"Javier Milei\",\n  \"likely_manipulated_or_fabricated\": false,\n  \"financial_ask\": false,\n  \"claims_endorsement\": false,\n  \"confidence\": 1,\n  \"rationale\": \"The post is a news article discussing an Argentine judge dropping an investigation regarding President Javier Milei. The attached image is a standard real news photograph of Milei with security personnel, and there is no financial ask or promotion of an investment scheme.\"\n}",
+  "retry_overhead_s": 0.0,
+  "thought_tokens": 0,
+  "total_latency_s": 5.544
+}

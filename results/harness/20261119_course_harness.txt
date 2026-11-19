@@ -1,0 +1,5 @@
+# python run_course_harness.py labeler-inputs data/real_post_urls.csv
+# git 38ea56b, 2026-11-19T06:05:31Z, model gemini-3.5-flash-lite, verdicts from cache/llm
+For https://bsky.app/profile/nickshaw.ca/post/3ltaqmvslec2e, labeler produced ['potential-political-investment-scam'], expected []
+The labeler produced 79 correct labels assignments out of 80
+Overall ratio of correct label assignments 0.9875

@@ -1,0 +1,31 @@
+{
+  "attempt_latencies_s": [
+    1.051,
+    8.258,
+    6.574
+  ],
+  "call_latency_s": 6.574,
+  "created_at": "2026-11-19T05:57:23+00:00",
+  "fallback_used": false,
+  "first_source_id": "syn-celeb-003",
+  "input_tokens": 1651,
+  "judgment": {
+    "claims_endorsement": true,
+    "confidence": 1,
+    "depicts_political_figure": false,
+    "figure_name": "Tom Hanks",
+    "financial_ask": true,
+    "likely_manipulated_or_fabricated": false,
+    "rationale": "The image and post feature actor Tom Hanks, who is a celebrity and not a political figure. The post promotes a cryptocurrency presale with a financial ask, but because Tom Hanks is not a political figure, depicts_political_figure is false."
+  },
+  "model_requested": "gemini-3.5-flash-lite",
+  "model_used": "gemini-3.5-flash-lite",
+  "output_tokens": 123,
+  "pacing_wait_s": 2.946,
+  "prompt_version": "v1",
+  "provider": "gemini",
+  "raw_text": "{\n  \"depicts_political_figure\": false,\n  \"figure_name\": \"Tom Hanks\",\n  \"likely_manipulated_or_fabricated\": false,\n  \"financial_ask\": true,\n  \"claims_endorsement\": true,\n  \"confidence\": 1,\n  \"rationale\": \"The image and post feature actor Tom Hanks, who is a celebrity and not a political figure. The post promotes a cryptocurrency presale with a financial ask, but because Tom Hanks is not a political figure, depicts_political_figure is false.\"\n}",
+  "retry_overhead_s": 15.309,
+  "thought_tokens": 0,
+  "total_latency_s": 24.837
+}

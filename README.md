@@ -2,7 +2,7 @@
 
 Robbie Dornbush, Yilin Wu, Guillermo Basterra, Mingyuan Pang
 
-Work in progress. See [`docs/IMPLEMENTATION_PLAN.md`](docs/IMPLEMENTATION_PLAN.md) for the spec.
+**Start here: [`docs/TEAM_HANDOFF.md`](docs/TEAM_HANDOFF.md)** (results, architecture, dataset, demo script), written from committed runs. Spec: [`docs/IMPLEMENTATION_PLAN.md`](docs/IMPLEMENTATION_PLAN.md).
 
 ## Setup
 ```bash
@@ -62,7 +62,7 @@ without an API key and the report is written from saved runs only.
 - `docs/ANNOTATOR_INSTRUCTIONS.md`, `annotations/A.csv`, `annotations/B.csv` — one-page instructions and the blind sheets (packets with images: `annotations/packets/`, gitignored, sent privately)
 - `labeler/metrics.py`, `labeler/run_artifacts.py` — metrics from decision records; run folders
 - `results/runs/` — saved eval runs; `results/figures/` — report figures; `results/ITERATION_LOG.md`; `results/paid_rates.json`
-- `scripts/explain.py`, `scripts/compare_runs.py`, `scripts/make_figures.py` — read saved runs only
+- `scripts/explain.py`, `scripts/compare_runs.py`, `scripts/make_figures.py`, `scripts/run_tables.py` — read saved runs only
 - `labeler/loader.py` — `Post` dataclass; loaders for Bluesky URLs (images via CDN) and local `data.csv` rows
 - `labeler/lexicon.py` — loads the term lists and matches phrases (whole words, normalized)
 - `labeler/signals.py` — Stage 1: figure / financial / wallet / CTA signals, scope rules, flag rule

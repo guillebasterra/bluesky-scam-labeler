@@ -1,0 +1,30 @@
+{
+  "attempt_latencies_s": [
+    8.813,
+    7.696
+  ],
+  "call_latency_s": 7.696,
+  "created_at": "2026-11-19T05:57:50+00:00",
+  "fallback_used": false,
+  "first_source_id": "syn-celeb-006",
+  "input_tokens": 1640,
+  "judgment": {
+    "claims_endorsement": true,
+    "confidence": 1,
+    "depicts_political_figure": false,
+    "figure_name": null,
+    "financial_ask": true,
+    "likely_manipulated_or_fabricated": false,
+    "rationale": "The post depicts Tom Hanks, who is an actor and celebrity rather than a political figure. The image is formatted as a fake official announcement featuring a financial scam with a crypto wallet address, and claims an endorsement from him."
+  },
+  "model_requested": "gemini-3.5-flash-lite",
+  "model_used": "gemini-3.5-flash-lite",
+  "output_tokens": 116,
+  "pacing_wait_s": 0.0,
+  "prompt_version": "v1",
+  "provider": "gemini",
+  "raw_text": "{\n  \"depicts_political_figure\": false,\n  \"figure_name\": null,\n  \"likely_manipulated_or_fabricated\": false,\n  \"financial_ask\": true,\n  \"claims_endorsement\": true,\n  \"confidence\": 1,\n  \"rationale\": \"The post depicts Tom Hanks, who is an actor and celebrity rather than a political figure. The image is formatted as a fake official announcement featuring a financial scam with a crypto wallet address, and claims an endorsement from him.\"\n}",
+  "retry_overhead_s": 10.813,
+  "thought_tokens": 0,
+  "total_latency_s": 18.515
+}

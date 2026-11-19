@@ -1,0 +1,29 @@
+{
+  "attempt_latencies_s": [
+    1.396
+  ],
+  "call_latency_s": 1.396,
+  "created_at": "2026-11-19T05:59:33+00:00",
+  "fallback_used": false,
+  "first_source_id": "real-025",
+  "input_tokens": 1804,
+  "judgment": {
+    "claims_endorsement": false,
+    "confidence": 1.0,
+    "depicts_political_figure": true,
+    "figure_name": "Marjorie Taylor Greene",
+    "financial_ask": false,
+    "likely_manipulated_or_fabricated": false,
+    "rationale": "The post depicts a real photo of political figure Marjorie Taylor Greene alongside a CNN news article link. There is no financial ask or claim of endorsement, and the image is not manipulated or used in a fake ad format."
+  },
+  "model_requested": "gemini-3.5-flash-lite",
+  "model_used": "gemini-3.5-flash-lite",
+  "output_tokens": 121,
+  "pacing_wait_s": 3.707,
+  "prompt_version": "v1",
+  "provider": "gemini",
+  "raw_text": "{\n  \"depicts_political_figure\": true,\n  \"figure_name\": \"Marjorie Taylor Greene\",\n  \"likely_manipulated_or_fabricated\": false,\n  \"financial_ask\": false,\n  \"claims_endorsement\": false,\n  \"confidence\": 1.0,\n  \"rationale\": \"The post depicts a real photo of political figure Marjorie Taylor Greene alongside a CNN news article link. There is no financial ask or claim of endorsement, and the image is not manipulated or used in a fake ad format.\"\n}",
+  "retry_overhead_s": 0.0,
+  "thought_tokens": 0,
+  "total_latency_s": 5.103
+}

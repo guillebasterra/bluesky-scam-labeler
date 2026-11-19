@@ -1,0 +1,29 @@
+{
+  "attempt_latencies_s": [
+    3.719
+  ],
+  "call_latency_s": 3.719,
+  "created_at": "2026-11-19T05:59:12+00:00",
+  "fallback_used": false,
+  "first_source_id": "real-018",
+  "input_tokens": 1813,
+  "judgment": {
+    "claims_endorsement": false,
+    "confidence": 1.0,
+    "depicts_political_figure": true,
+    "figure_name": "Nigel Farage",
+    "financial_ask": false,
+    "likely_manipulated_or_fabricated": false,
+    "rationale": "The image depicts political figure Nigel Farage at a Reform UK event, but the post is a journalistic article about political donors and UK democracy without any manipulation or financial ask."
+  },
+  "model_requested": "gemini-3.5-flash-lite",
+  "model_used": "gemini-3.5-flash-lite",
+  "output_tokens": 112,
+  "pacing_wait_s": 2.869,
+  "prompt_version": "v1",
+  "provider": "gemini",
+  "raw_text": "{\n  \"depicts_political_figure\": true,\n  \"figure_name\": \"Nigel Farage\",\n  \"likely_manipulated_or_fabricated\": false,\n  \"financial_ask\": false,\n  \"claims_endorsement\": false,\n  \"confidence\": 1.0,\n  \"rationale\": \"The image depicts political figure Nigel Farage at a Reform UK event, but the post is a journalistic article about political donors and UK democracy without any manipulation or financial ask.\"\n}",
+  "retry_overhead_s": 0.0,
+  "thought_tokens": 0,
+  "total_latency_s": 6.594
+}

@@ -1,0 +1,29 @@
+{
+  "attempt_latencies_s": [
+    7.836
+  ],
+  "call_latency_s": 7.836,
+  "created_at": "2026-11-19T05:52:27+00:00",
+  "fallback_used": false,
+  "first_source_id": "syn-pos-032",
+  "input_tokens": 1642,
+  "judgment": {
+    "claims_endorsement": true,
+    "confidence": 1,
+    "depicts_political_figure": true,
+    "figure_name": "Mark Carney",
+    "financial_ask": true,
+    "likely_manipulated_or_fabricated": true,
+    "rationale": "The image features a real photo of political figure Mark Carney composited into a fabricated promotional ad for a cryptocurrency presale and giveaway. The post text and image include a financial ask with a QR code to claim the offer and explicitly claim Carney endorses the coin."
+  },
+  "model_requested": "gemini-3.5-flash-lite",
+  "model_used": "gemini-3.5-flash-lite",
+  "output_tokens": 126,
+  "pacing_wait_s": 0.0,
+  "prompt_version": "v1",
+  "provider": "gemini",
+  "raw_text": "{\n  \"depicts_political_figure\": true,\n  \"figure_name\": \"Mark Carney\",\n  \"likely_manipulated_or_fabricated\": true,\n  \"financial_ask\": true,\n  \"claims_endorsement\": true,\n  \"confidence\": 1,\n  \"rationale\": \"The image features a real photo of political figure Mark Carney composited into a fabricated promotional ad for a cryptocurrency presale and giveaway. The post text and image include a financial ask with a QR code to claim the offer and explicitly claim Carney endorses the coin.\"\n}",
+  "retry_overhead_s": 0.0,
+  "thought_tokens": 0,
+  "total_latency_s": 7.837
+}
