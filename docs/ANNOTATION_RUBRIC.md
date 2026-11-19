@@ -106,7 +106,7 @@ Which criterion fails is the hard-negative category:
 
 Tools:
 ```bash
-python -m scripts.export_annotation_sheet --annotators <a> <b>   # blind sheets in annotations/
+python -m scripts.export_annotation_sheet --annotators <a> <b> --packets   # blind sheets + zip packets (sheet, images, instructions)
 python -m scripts.merge_annotations annotations/<a>.csv annotations/<b>.csv          # dry run: kappa + disagreements
 python -m scripts.merge_annotations annotations/<a>.csv annotations/<b>.csv \
     --adjudication annotations/disagreements.csv --write                              # after adjudication

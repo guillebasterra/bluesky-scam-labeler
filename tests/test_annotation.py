@@ -11,6 +11,7 @@ from labeler.agreement import cohen_kappa, normalize_answer, percent_agreement
 from scripts import merge_annotations as merge
 from scripts.export_annotation_sheet import (
     KEY_FILE_NAME,
+    build_packet,
     LABEL_COLUMN,
     export,
     opaque_id,
@@ -93,6 +94,30 @@ def test_export_is_blind_and_refuses_overwrite(tmp_path, monkeypatch):
     assert copied == sorted(f"{opaque_id(i)}_1.png" for i in ("p1", "n1", "n2"))
     with pytest.raises(SystemExit):
         export(["alice"], None, "all", False, tmp_path / "ann", data)
+
+
+def test_packet_has_sheet_images_and_instructions_but_not_the_key(tmp_path, monkeypatch):
+    import zipfile
+
+    monkeypatch.chdir(REPO_ROOT)  # rubric and instructions paths are relative
+    data = write_data(tmp_path / "data.csv")
+    rows = list(csv.DictReader(open(data)))
+    for row in rows:
+        (tmp_path / f"{row['id']}.png").write_bytes(b"\x89PNG fake")
+        row["image_path"] = str(tmp_path / f"{row['id']}.png")
+    with open(data, "w", newline="") as file:
+        writer = csv.DictWriter(file, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+    [sheet] = export(["alice"], None, "all", False, tmp_path / "ann", data)
+    with open(sheet, newline="") as file:
+        paths = [row["images"] for row in csv.DictReader(file)]
+    assert all(path.startswith("blind/post-") for path in paths)  # relative to the sheet
+
+    names = zipfile.ZipFile(build_packet(sheet, tmp_path / "ann")).namelist()
+    assert "alice.csv" in names and "ANNOTATOR_INSTRUCTIONS.md" in names
+    assert set(paths) <= set(names)  # every referenced image resolves inside the zip
+    assert not any("key" in name for name in names)
 
 
 def test_opaque_ids_are_stable_and_different_per_row():

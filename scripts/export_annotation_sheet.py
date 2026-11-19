@@ -23,6 +23,7 @@ import hashlib
 import random
 import re
 import shutil
+import zipfile
 from pathlib import Path
 from typing import Dict, List, Optional
 
@@ -34,6 +35,8 @@ OUTPUT_DIR = Path("annotations")
 BLIND_DIR_NAME = "blind"
 KEY_FILE_NAME = "blind_key.csv"
 OPAQUE_SALT = "cs5342-a3-team4-annotation"
+INSTRUCTIONS_FILE = Path("docs/ANNOTATOR_INSTRUCTIONS.md")
+PACKET_DIR_NAME = "packets"
 QUESTION_KEYS = ("q1", "q2", "q3")
 LABEL_COLUMN = "label (yes = all three yes)"
 NOTES_COLUMN = "notes"
@@ -80,7 +83,7 @@ def blind_images(row: dict, snapshots: PostSnapshots, blind_dir: Path) -> str:
         target = blind_dir / f"{opaque_id(row['id'])}_{index}{source.suffix}"
         if source.is_file():
             shutil.copyfile(source, target)
-        copies.append(str(target))
+        copies.append(target.relative_to(blind_dir.parent).as_posix())  # relative to the sheet: packets work anywhere
     return ";".join(copies)
 
 
@@ -140,6 +143,25 @@ def export(annotators: List[str], ids: Optional[List[str]], split: str, force: b
     return targets
 
 
+def build_packet(sheet: Path, output_dir: Path = OUTPUT_DIR) -> Path:
+    """Zip one annotator's sheet, the images it references, and the instructions (never the key).
+
+    Packets go to annotations/packets/ (gitignored: they contain synthetic images) and are sent
+    to annotators privately. Image paths in the sheet are relative, so the zip works anywhere.
+    """
+    packet_dir = output_dir / PACKET_DIR_NAME
+    packet_dir.mkdir(parents=True, exist_ok=True)
+    packet = packet_dir / f"{sheet.stem}_annotation_packet.zip"
+    with open(sheet, newline="", encoding="utf-8") as file:
+        images = sorted({path for row in csv.DictReader(file) for path in row["images"].split(";") if path.startswith("blind/")})
+    with zipfile.ZipFile(packet, "w", zipfile.ZIP_DEFLATED) as archive:
+        archive.write(sheet, sheet.name)
+        archive.write(INSTRUCTIONS_FILE, INSTRUCTIONS_FILE.name)
+        for image in images:
+            archive.write(output_dir / image, image)
+    return packet
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Write blind annotation sheets.")
     parser.add_argument("--annotators", nargs="+", required=True, help="one sheet per name")
@@ -147,6 +169,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--split", default=SPLIT_ALL, choices=["dev", "test", SPLIT_ALL],
                         help="labels are needed for every split (default: all)")
     parser.add_argument("--force", action="store_true", help="overwrite existing sheets")
+    parser.add_argument("--packets", action="store_true", help="also zip sheet + images + instructions per annotator")
     return parser.parse_args()
 
 
@@ -154,6 +177,8 @@ def main() -> None:
     args = parse_args()
     for path in export(args.annotators, args.ids, args.split, args.force):
         print(f"Wrote {path}")
+        if args.packets:
+            print(f"Wrote {build_packet(path)}")
     print(f"Answer yes/no per question and for the label; see {RUBRIC_FILE}. Then run "
           "`python -m scripts.merge_annotations annotations/<a>.csv annotations/<b>.csv`.")
 

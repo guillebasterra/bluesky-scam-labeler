@@ -58,6 +58,7 @@ without an API key and the report is written from saved runs only.
 - `data/shortlist.csv`, `scripts/add_reviewed_candidates.py` — reviewed shortlist → data.csv rows (snapshotted on add)
 - `scripts/synthetic_specs.py`, `scripts/image_templates.py`, `scripts/portraits.py`, `scripts/add_synthetic_rows.py` — synthetic rows
 - `scripts/export_annotation_sheet.py`, `scripts/merge_annotations.py`, `labeler/agreement.py` — blind annotation, kappa, adjudication
+- `docs/ANNOTATOR_INSTRUCTIONS.md`, `annotations/A.csv`, `annotations/B.csv` — one-page instructions and the blind sheets (packets with images: `annotations/packets/`, gitignored, sent privately)
 - `labeler/metrics.py`, `labeler/run_artifacts.py` — metrics from decision records; run folders
 - `results/runs/` — saved eval runs; `results/figures/` — report figures; `results/ITERATION_LOG.md`; `results/paid_rates.json`
 - `scripts/explain.py`, `scripts/compare_runs.py`, `scripts/make_figures.py` — read saved runs only
