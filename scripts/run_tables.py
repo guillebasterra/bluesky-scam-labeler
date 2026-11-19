@@ -47,26 +47,36 @@ def category_table(per_category: dict, subset: dict) -> str:
     return "\n".join(lines)
 
 
+def mapping_text(mapping: dict) -> str:
+    """{'no-image': 3} -> 'no-image 3' (readable in a report)."""
+    return ", ".join(f"{key} {value}" for key, value in mapping.items()) or "none"
+
+
+def rates_text(rates_used: dict) -> str:
+    """Paid rates as '$0.30 in / $2.50 out per 1M tokens (model)'."""
+    return "; ".join(f"${r['input']:.2f} in / ${r['output']:.2f} out per 1M tokens ({model})" for model, r in rates_used.items())
+
+
 def efficiency_table(metrics: dict) -> str:
     latency, funnel, api, cost = metrics["latency_s"], metrics["funnel"], metrics["api"], metrics["cost"]
     lines = ["| measure | value |", "|---|---|"]
     for stage, label in (("load", "load post"), ("stage1", "Stage 1 (signals)"), ("stage2", "Stage 2 (this run, incl. cache)"),
                          ("llm_call", "LLM call, pure API time")):
         if stage in latency:
-            lines.append(f"| latency {label}: p50 / p95 (s) | {fmt(latency[stage]['p50'])} / {fmt(latency[stage]['p95'])} (n={latency[stage]['n']}) |")
+            lines.append(f"| latency {label}: p50 / p95 | {latency[stage]['p50']:.3f} s / {latency[stage]['p95']:.3f} s (n={latency[stage]['n']}) |")
     retry, pacing = metrics.get("llm_retry_overhead_s", {}), metrics.get("llm_pacing_wait_s", {})
     lines += [
         f"| retry/backoff overhead (total s, posts affected) | {retry.get('total')} s, {retry.get('posts_affected')} |",
         f"| RPM pacing waits (total s) | {pacing.get('total')} s |",
-        f"| posts reaching Stage 2 | {funnel['reached_stage2']} of {funnel['n']} ({funnel['pct_reaching_stage2']}%) |",
-        f"| removed by scope rules | {funnel['skipped']} |",
+        f"| posts reaching Stage 2 | {funnel['reached_stage2']} of {funnel['n']} ({funnel['pct_reaching_stage2']:.1f}%) |",
+        f"| removed by scope rules | {mapping_text(funnel['skipped'])} |",
         f"| Stage 2 errors | {funnel['stage2_errors']} |",
         f"| API calls made in this run / cache hits | {api['api_calls_this_run']} / {api['cache_hits']} |",
-        f"| models that answered | {api['models_used']} |",
+        f"| models that answered (posts) | {mapping_text(api['models_used'])} |",
         f"| tokens (input / output / thinking) | {api['tokens']['input']} / {api['tokens']['output']} / {api['tokens']['thought']} |",
         f"| mean tokens per Stage 2 post (in / out) | {api['mean_tokens_per_stage2_post']['input']} / {api['mean_tokens_per_stage2_post']['output']} |",
         f"| peak memory (tracemalloc) | {metrics['peak_memory_mb']} MB |",
-        f"| est. cost per 1M posts at paid rates | ${cost['usd_per_1m_posts']} (rates {cost['rates_used']}, retrieved {cost['rates_retrieved']}) |",
+        f"| est. cost per 1M posts at paid rates | ${cost['usd_per_1m_posts']} ({rates_text(cost['rates_used'])}, retrieved {cost['rates_retrieved']}) |",
     ]
     return "\n".join(lines)
 

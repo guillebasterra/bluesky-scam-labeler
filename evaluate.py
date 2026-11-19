@@ -78,6 +78,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--rescore-test", action="store_true", help="allow scoring test again (log why)")
     parser.add_argument("--ids", nargs="*", help="only evaluate these row ids (within the split)")
     parser.add_argument("--notes", default="", help="free-text note stored in the manifest")
+    parser.add_argument("--runs-dir", type=Path, default=RUNS_DIR,
+                        help="where to write the run folder (default results/runs; demos use a temp dir)")
     return parser.parse_args()
 
 
@@ -299,7 +301,7 @@ def main() -> None:
     _current, peak = tracemalloc.get_traced_memory()
     tracemalloc.stop()
 
-    run_dir = new_run_dir(args.label, datetime.now())
+    run_dir = new_run_dir(args.label, datetime.now(), args.runs_dir)
     metrics = {
         "run_id": run_dir.name,
         **compute_metrics(records, read_json(PAID_RATES_FILE), peak),

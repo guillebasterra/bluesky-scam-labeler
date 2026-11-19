@@ -5,7 +5,7 @@
 
 Writes PNGs to results/figures/<run_id>/ plus SOURCES.json, which records the run IDs
 behind each figure so the report can cite them. The iteration trend uses only tuning
-runs (dev split, or runs from before the split existed), never test runs.
+runs (dev split only: no test runs, and not the 5-post smoke runs from before the split).
 """
 
 import argparse
@@ -263,14 +263,79 @@ def iteration_trend(runs: List[Path]) -> Path:
 # ---------------------------------------------------------------------------
 
 
+ARCHITECTURE_FILE = FIGURES_ROOT / "architecture.png"
+
+
+def draw_box(axis, xy, size, title, body, face, edge=SURFACE, title_color=INK):
+    """A rounded box with a bold title and a smaller body."""
+    from matplotlib.patches import FancyBboxPatch
+
+    x, y = xy
+    width, height = size
+    axis.add_patch(FancyBboxPatch((x, y), width, height, boxstyle="round,pad=0.02,rounding_size=0.08",
+                                  facecolor=face, edgecolor=edge, linewidth=1.5))
+    axis.text(x + width / 2, y + height - 0.17, title, ha="center", va="top", fontsize=11, fontweight="bold",
+              color=title_color)
+    axis.text(x + width / 2, y + height - 0.5, body, ha="center", va="top", fontsize=8.2, color=INK_SECONDARY,
+              linespacing=1.35)
+
+
+def arrow(axis, start, end, label="", color=INK_SECONDARY, label_offset=(0, 0.12)):
+    axis.annotate("", xy=end, xytext=start, arrowprops={"arrowstyle": "-|>", "color": color, "lw": 1.6})
+    if label:
+        axis.text((start[0] + end[0]) / 2 + label_offset[0], (start[1] + end[1]) / 2 + label_offset[1], label,
+                  ha="center", fontsize=8, color=color)
+
+
+def architecture_diagram() -> Path:
+    """The pipeline (plan §3): loader, scope rules, Stage 1, Stage 2, decision, with exits and side stores."""
+    pale_blue, pale_grey, pale_orange = "#e6f0fb", "#f1f0ec", "#fde8de"
+    figure, axis = plt.subplots(figsize=(13, 5.0))
+    axis.set_xlim(0, 13)
+    axis.set_ylim(0, 5.0)
+    axis.axis("off")
+    row = 2.35
+    draw_box(axis, (0.2, row), (2.2, 1.5), "Loader", "Bluesky URL or data.csv row\n→ text, images, alt text,\nlink cards, quoted post", pale_blue)
+    draw_box(axis, (2.9, row), (2.2, 1.5), "Scope rules", "no image → out of scope\nvideo only → out of scope\n(A2: images + text only)", pale_blue)
+    draw_box(axis, (5.6, row), (2.4, 1.5), "Stage 1 signals", "~1 ms, deterministic\npolitician names / cashtags\nlure terms, wallets (5 chains)\ncalls to action, links", pale_blue)
+    draw_box(axis, (8.5, row), (2.4, 1.5), "Stage 2 LLM judge", "Gemini 3.5 Flash-Lite (vision)\n4 yes/no questions + rationale\nstrict JSON; error → no label\n~4 s per call", pale_blue)
+    draw_box(axis, (11.35, row + 0.15), (1.5, 1.2), "Label", "potential-political-\ninvestment-scam", pale_orange,
+             title_color=SERIES[1])
+    mid = row + 0.75
+    for start, end in (((2.4, mid), (2.9, mid)), ((5.1, mid), (5.6, mid)), ((8.0, mid), (8.5, mid))):
+        arrow(axis, start, end)
+    arrow(axis, (10.9, mid), (11.35, mid), color=SERIES[1])
+    axis.text(12.1, row + 1.5, "all 3 criteria hold", ha="center", fontsize=8, color=SERIES[1])
+    draw_box(axis, (2.9, 0.85), (8.0, 0.55), "No label  [ ]", "", pale_grey)
+    arrow(axis, (4.0, row), (4.0, 1.4), "out of scope", label_offset=(0.62, 0))
+    arrow(axis, (6.8, row), (6.8, 1.4), "not flagged", label_offset=(0.55, 0))
+    arrow(axis, (9.7, row), (9.7, 1.4), "a criterion fails", label_offset=(0.75, 0))
+    stores = ("cache/posts/  snapshots of real posts (survive deletion)     ·     "
+              "cache/llm/  verdicts per (model, prompt, content)     ·     "
+              "results/runs/<id>/  manifest, per-post decisions, metrics, errors")
+    axis.text(6.5, 0.3, stores, ha="center", fontsize=8.2, color=INK_SECONDARY)
+    axis.text(0.2, 4.7, "Architecture", fontsize=13, fontweight="bold", color=INK)
+    axis.text(0.2, 4.38, "Only posts that pass the scope rules and Stage 1 reach the (paid at scale) LLM; "
+              "61% did on the test split.", fontsize=9, color=INK_SECONDARY)
+    ARCHITECTURE_FILE.parent.mkdir(parents=True, exist_ok=True)
+    figure.savefig(ARCHITECTURE_FILE, dpi=DPI, bbox_inches="tight", pad_inches=0.15)
+    plt.close(figure)
+    return ARCHITECTURE_FILE
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Build report figures from saved runs.")
     parser.add_argument("--run", help="full run to plot (default: latest full run)")
+    parser.add_argument("--architecture", action="store_true", help="draw results/figures/architecture.png and exit")
     return parser.parse_args()
 
 
 def main() -> None:
     args = parse_args()
+    if args.architecture:
+        apply_style()
+        print(architecture_diagram())
+        return
     run_dir = RUNS_DIR / args.run if args.run else latest_run(mode=MODE_FULL)
     if run_dir is None or not (run_dir / MANIFEST_FILE).is_file():
         sys.exit("No full run found. Run `python evaluate.py --label <label>` first.")
@@ -283,7 +348,7 @@ def main() -> None:
 
     metrics, run_id = read_json(run_dir / METRICS_FILE), run_dir.name
     tuning_runs = [run for run in list_runs(mode=MODE_FULL)
-                   if read_json(run / MANIFEST_FILE).get("split", "dev") == "dev" and run.name <= run_dir.name]
+                   if read_json(run / MANIFEST_FILE).get("split") == "dev" and run.name <= run_dir.name]
     outputs = {
         confusion_matrix(metrics, run_id).name: [run_id],
         errors_by_category(metrics, run_id).name: [run_id],
