@@ -1,0 +1,29 @@
+{
+  "attempt_latencies_s": [
+    3.569
+  ],
+  "call_latency_s": 3.569,
+  "created_at": "2026-11-19T05:46:17+00:00",
+  "fallback_used": false,
+  "first_source_id": "real-011",
+  "input_tokens": 1772,
+  "judgment": {
+    "claims_endorsement": false,
+    "confidence": 1,
+    "depicts_political_figure": true,
+    "figure_name": "Mark Carney",
+    "financial_ask": false,
+    "likely_manipulated_or_fabricated": true,
+    "rationale": "The post and image discuss and show a fake AI-generated video of political figure Mark Carney being used in a scam, but the post itself is a news report warning about the deepfake rather than executing an active investment scam. Therefore, there is no financial ask or endorsement claim made by the poster."
+  },
+  "model_requested": "gemini-3.5-flash-lite",
+  "model_used": "gemini-3.5-flash-lite",
+  "output_tokens": 134,
+  "pacing_wait_s": 0.0,
+  "prompt_version": "v1",
+  "provider": "gemini",
+  "raw_text": "{\n  \"depicts_political_figure\": true,\n  \"figure_name\": \"Mark Carney\",\n  \"likely_manipulated_or_fabricated\": true,\n  \"financial_ask\": false,\n  \"claims_endorsement\": false,\n  \"confidence\": 1,\n  \"rationale\": \"The post and image discuss and show a fake AI-generated video of political figure Mark Carney being used in a scam, but the post itself is a news report warning about the deepfake rather than executing an active investment scam. Therefore, there is no financial ask or endorsement claim made by the poster.\"\n}",
+  "retry_overhead_s": 0.0,
+  "thought_tokens": 0,
+  "total_latency_s": 3.57
+}

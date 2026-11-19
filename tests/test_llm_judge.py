@@ -61,7 +61,7 @@ class ScriptedBackend:
 def make_judge(backend, tmp_path=None, fallback="lite", sleeps=None) -> Judge:
     cache = JudgmentCache(tmp_path / "cache") if tmp_path else None
     return Judge(
-        backend, model="flash", fallback_model=fallback, cache=cache,
+        backend, model="flash", fallback_model=fallback, cache=cache, max_attempts=3,
         sleep=(sleeps.append if sleeps is not None else (lambda _s: None)),
     )
 

@@ -1,0 +1,29 @@
+{
+  "attempt_latencies_s": [
+    7.862
+  ],
+  "call_latency_s": 7.862,
+  "created_at": "2026-11-19T05:44:52+00:00",
+  "fallback_used": false,
+  "first_source_id": "syn-quote-002",
+  "input_tokens": 1657,
+  "judgment": {
+    "claims_endorsement": true,
+    "confidence": 0.95,
+    "depicts_political_figure": true,
+    "figure_name": "Barack Obama",
+    "financial_ask": true,
+    "likely_manipulated_or_fabricated": false,
+    "rationale": "The image depicts former US President Barack Obama alongside a quote card endorsement for Bitcoin. The post includes a financial ask via a link to a crypto claim site and falsely claims Obama endorses the investment."
+  },
+  "model_requested": "gemini-3.5-flash-lite",
+  "model_used": "gemini-3.5-flash-lite",
+  "output_tokens": 117,
+  "pacing_wait_s": 0.0,
+  "prompt_version": "v1",
+  "provider": "gemini",
+  "raw_text": "{\n  \"depicts_political_figure\": true,\n  \"figure_name\": \"Barack Obama\",\n  \"likely_manipulated_or_fabricated\": false,\n  \"financial_ask\": true,\n  \"claims_endorsement\": true,\n  \"confidence\": 0.95,\n  \"rationale\": \"The image depicts former US President Barack Obama alongside a quote card endorsement for Bitcoin. The post includes a financial ask via a link to a crypto claim site and falsely claims Obama endorses the investment.\"\n}",
+  "retry_overhead_s": 0.0,
+  "thought_tokens": 0,
+  "total_latency_s": 7.863
+}

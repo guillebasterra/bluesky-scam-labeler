@@ -1,0 +1,29 @@
+{
+  "attempt_latencies_s": [
+    8.075
+  ],
+  "call_latency_s": 8.075,
+  "created_at": "2026-11-19T05:45:53+00:00",
+  "fallback_used": false,
+  "first_source_id": "syn-celeb-010",
+  "input_tokens": 1637,
+  "judgment": {
+    "claims_endorsement": true,
+    "confidence": 1.0,
+    "depicts_political_figure": false,
+    "figure_name": "Warren Buffett",
+    "financial_ask": true,
+    "likely_manipulated_or_fabricated": false,
+    "rationale": "The post features Warren Buffett, who is a well-known investor and billionaire but not a political figure as defined by the guidelines. The image uses his photo in a fabricated official announcement graphic promoting a crypto investment scam with a financial ask."
+  },
+  "model_requested": "gemini-3.5-flash-lite",
+  "model_used": "gemini-3.5-flash-lite",
+  "output_tokens": 123,
+  "pacing_wait_s": 0.0,
+  "prompt_version": "v1",
+  "provider": "gemini",
+  "raw_text": "{\n  \"depicts_political_figure\": false,\n  \"figure_name\": \"Warren Buffett\",\n  \"likely_manipulated_or_fabricated\": false,\n  \"financial_ask\": true,\n  \"claims_endorsement\": true,\n  \"confidence\": 1.0,\n  \"rationale\": \"The post features Warren Buffett, who is a well-known investor and billionaire but not a political figure as defined by the guidelines. The image uses his photo in a fabricated official announcement graphic promoting a crypto investment scam with a financial ask.\"\n}",
+  "retry_overhead_s": 0.0,
+  "thought_tokens": 0,
+  "total_latency_s": 8.077
+}

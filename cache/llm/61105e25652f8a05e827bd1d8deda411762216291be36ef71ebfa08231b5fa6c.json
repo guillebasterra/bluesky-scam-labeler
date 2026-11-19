@@ -1,0 +1,29 @@
+{
+  "attempt_latencies_s": [
+    4.215
+  ],
+  "call_latency_s": 4.215,
+  "created_at": "2026-11-19T05:46:30+00:00",
+  "fallback_used": false,
+  "first_source_id": "real-021",
+  "input_tokens": 1822,
+  "judgment": {
+    "claims_endorsement": false,
+    "confidence": 1.0,
+    "depicts_political_figure": true,
+    "figure_name": "Donald Trump Jr and Eric Trump",
+    "financial_ask": false,
+    "likely_manipulated_or_fabricated": false,
+    "rationale": "The post shares a BBC news article about the Trump family's crypto venture, featuring a real photo of Donald Trump Jr and Eric Trump at a launch event. There is no financial ask or scam attempt, and the figures are legitimately connected to the venture they are associated with in the news coverage."
+  },
+  "model_requested": "gemini-3.5-flash-lite",
+  "model_used": "gemini-3.5-flash-lite",
+  "output_tokens": 139,
+  "pacing_wait_s": 3.56,
+  "prompt_version": "v1",
+  "provider": "gemini",
+  "raw_text": "{\n  \"depicts_political_figure\": true,\n  \"figure_name\": \"Donald Trump Jr and Eric Trump\",\n  \"likely_manipulated_or_fabricated\": false,\n  \"financial_ask\": false,\n  \"claims_endorsement\": false,\n  \"confidence\": 1.0,\n  \"rationale\": \"The post shares a BBC news article about the Trump family's crypto venture, featuring a real photo of Donald Trump Jr and Eric Trump at a launch event. There is no financial ask or scam attempt, and the figures are legitimately connected to the venture they are associated with in the news coverage.\"\n}",
+  "retry_overhead_s": 0.0,
+  "thought_tokens": 0,
+  "total_latency_s": 7.781
+}

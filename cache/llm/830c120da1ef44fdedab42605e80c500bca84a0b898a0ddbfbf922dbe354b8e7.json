@@ -1,0 +1,29 @@
+{
+  "attempt_latencies_s": [
+    6.99
+  ],
+  "call_latency_s": 6.99,
+  "created_at": "2026-11-19T05:43:49+00:00",
+  "fallback_used": false,
+  "first_source_id": "syn-pos-025",
+  "input_tokens": 1643,
+  "judgment": {
+    "claims_endorsement": true,
+    "confidence": 1,
+    "depicts_political_figure": true,
+    "figure_name": "Elizabeth Warren",
+    "financial_ask": true,
+    "likely_manipulated_or_fabricated": true,
+    "rationale": "The image features a fake news broadcast graphic (\"NATIONAL REPORT LIVE\") using a real photo of Senator Elizabeth Warren to promote a crypto token and investment scheme with guaranteed returns. The post and image include a financial ask directing users to send ETH and DM for a wallet address, falsely claiming her endorsement."
+  },
+  "model_requested": "gemini-3.5-flash-lite",
+  "model_used": "gemini-3.5-flash-lite",
+  "output_tokens": 132,
+  "pacing_wait_s": 0.0,
+  "prompt_version": "v1",
+  "provider": "gemini",
+  "raw_text": "{\n  \"depicts_political_figure\": true,\n  \"figure_name\": \"Elizabeth Warren\",\n  \"likely_manipulated_or_fabricated\": true,\n  \"financial_ask\": true,\n  \"claims_endorsement\": true,\n  \"confidence\": 1,\n  \"rationale\": \"The image features a fake news broadcast graphic (\\\"NATIONAL REPORT LIVE\\\") using a real photo of Senator Elizabeth Warren to promote a crypto token and investment scheme with guaranteed returns. The post and image include a financial ask directing users to send ETH and DM for a wallet address, falsely claiming her endorsement.\"\n}",
+  "retry_overhead_s": 0.0,
+  "thought_tokens": 0,
+  "total_latency_s": 6.991
+}

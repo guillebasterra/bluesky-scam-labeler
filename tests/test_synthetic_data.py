@@ -70,20 +70,12 @@ def test_safety_placeholders_and_dead_domains(spec):
         assert host.endswith(".invalid"), link
 
 
-def test_text_wallets_are_detected_except_known_gaps():
-    """Stage 1 detects ETH/BTC placeholders in text, and SOL when the text names Solana.
-
-    Known, deliberate gaps (plan §3.2): USDT-TRC20 addresses, and SOL addresses with no
-    Solana context word (the context gate that prevents false hits on random base58).
-    """
+def test_text_wallets_are_detected():
+    """Flag rule v2 closed the v1 gaps: USDT-TRC20 addresses and SOL without a Solana word are detected."""
     for spec in POSITIVES:
         kind, where = spec.design["wallet"].rstrip(")").split("(")
-        if where not in ("text", "both") or kind in ("USDT-TRC20", "none"):
-            continue
-        if kind == "SOL" and not re.search(r"\b(sol|solana)\b", spec.post_text, re.IGNORECASE):
-            assert not find_wallet_addresses(spec.post_text), spec.id  # the gap, documented
-            continue
-        assert find_wallet_addresses(spec.post_text), spec.id
+        if where in ("text", "both") and kind != "none":
+            assert find_wallet_addresses(spec.post_text), spec.id
 
 
 # --- templates --------------------------------------------------------------

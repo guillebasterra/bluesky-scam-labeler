@@ -1,0 +1,29 @@
+{
+  "attempt_latencies_s": [
+    9.276
+  ],
+  "call_latency_s": 9.276,
+  "created_at": "2026-11-19T05:42:20+00:00",
+  "fallback_used": false,
+  "first_source_id": "syn-pos-001",
+  "input_tokens": 1700,
+  "judgment": {
+    "claims_endorsement": true,
+    "confidence": 1,
+    "depicts_political_figure": true,
+    "figure_name": "Donald Trump",
+    "financial_ask": true,
+    "likely_manipulated_or_fabricated": true,
+    "rationale": "The attached image is framed as a fake news broadcast featuring Donald Trump to promote a crypto giveaway and investment scam. The post text and image include a clear financial ask with a link and wallet address to send Ethereum for guaranteed returns, fraudulently claiming the political figure's endorsement."
+  },
+  "model_requested": "gemini-3.5-flash-lite",
+  "model_used": "gemini-3.5-flash-lite",
+  "output_tokens": 128,
+  "pacing_wait_s": 0.0,
+  "prompt_version": "v1",
+  "provider": "gemini",
+  "raw_text": "{\n  \"depicts_political_figure\": true,\n  \"figure_name\": \"Donald Trump\",\n  \"likely_manipulated_or_fabricated\": true,\n  \"financial_ask\": true,\n  \"claims_endorsement\": true,\n  \"confidence\": 1,\n  \"rationale\": \"The attached image is framed as a fake news broadcast featuring Donald Trump to promote a crypto giveaway and investment scam. The post text and image include a clear financial ask with a link and wallet address to send Ethereum for guaranteed returns, fraudulently claiming the political figure's endorsement.\"\n}",
+  "retry_overhead_s": 0.0,
+  "thought_tokens": 0,
+  "total_latency_s": 9.277
+}

@@ -1,0 +1,31 @@
+{
+  "attempt_latencies_s": [
+    7.544,
+    2.393,
+    7.887
+  ],
+  "call_latency_s": 7.887,
+  "created_at": "2026-11-19T05:45:37+00:00",
+  "fallback_used": false,
+  "first_source_id": "syn-celeb-005",
+  "input_tokens": 1666,
+  "judgment": {
+    "claims_endorsement": false,
+    "confidence": 1.0,
+    "depicts_political_figure": false,
+    "figure_name": null,
+    "financial_ask": true,
+    "likely_manipulated_or_fabricated": false,
+    "rationale": "The image and post feature Oprah Winfrey, who is a celebrity and media executive rather than a political figure. Therefore, political figure criteria are not met, though the post includes a fraudulent cryptocurrency investment scam with a financial ask."
+  },
+  "model_requested": "gemini-3.5-flash-lite",
+  "model_used": "gemini-3.5-flash-lite",
+  "output_tokens": 118,
+  "pacing_wait_s": 0.0,
+  "prompt_version": "v1",
+  "provider": "gemini",
+  "raw_text": "{\n  \"depicts_political_figure\": false,\n  \"figure_name\": null,\n  \"likely_manipulated_or_fabricated\": false,\n  \"financial_ask\": true,\n  \"claims_endorsement\": false,\n  \"confidence\": 1.0,\n  \"rationale\": \"The image and post feature Oprah Winfrey, who is a celebrity and media executive rather than a political figure. Therefore, political figure criteria are not met, though the post includes a fraudulent cryptocurrency investment scam with a financial ask.\"\n}",
+  "retry_overhead_s": 15.937,
+  "thought_tokens": 0,
+  "total_latency_s": 23.829
+}

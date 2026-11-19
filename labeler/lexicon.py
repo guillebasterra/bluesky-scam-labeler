@@ -17,6 +17,7 @@ from typing import Dict, Iterable, List, Mapping
 FIGURES_FILE = "political_figures.csv"
 FINANCIAL_TERMS_FILE = "financial_terms.csv"
 CTA_PHRASES_FILE = "cta_phrases.csv"
+LURE_KINDS = ("lure", "scheme")  # financial-term kinds that describe an offer (not just an asset name)
 ALIAS_SEPARATOR = ";"
 
 # Characters that NFKD leaves alone but people use interchangeably.
@@ -59,19 +60,22 @@ class Lexicon:
     figures: PhraseMatcher
     financial_terms: PhraseMatcher
     cta_phrases: PhraseMatcher
+    lure_terms: PhraseMatcher  # the lure / scheme subset of financial_terms
 
     @classmethod
     def from_dir(cls, input_dir: Path) -> "Lexicon":
         """Load and compile every term list in `input_dir`."""
         input_dir = Path(input_dir)
+        financial_rows = read_rows(input_dir / FINANCIAL_TERMS_FILE)
         return cls(
             figures=PhraseMatcher(figure_aliases(read_rows(input_dir / FIGURES_FILE))),
-            financial_terms=PhraseMatcher(
-                identity_map(row["term"] for row in read_rows(input_dir / FINANCIAL_TERMS_FILE)),
-                allow_plural=True,
-            ),
+            financial_terms=PhraseMatcher(identity_map(row["term"] for row in financial_rows), allow_plural=True),
             cta_phrases=PhraseMatcher(
                 identity_map(row["phrase"] for row in read_rows(input_dir / CTA_PHRASES_FILE)),
+                allow_plural=True,
+            ),
+            lure_terms=PhraseMatcher(
+                identity_map(row["term"] for row in financial_rows if row.get("kind", "").strip() in LURE_KINDS),
                 allow_plural=True,
             ),
         )

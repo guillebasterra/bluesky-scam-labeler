@@ -40,7 +40,7 @@ REQUEST_TIMEOUT_SECONDS = 60
 TIMEOUT_STATUS_CODE = 504  # client-side timeouts are reported (and retried) like a gateway timeout
 RETRYABLE_STATUS_CODES = {429, 500, 503, 504}
 DAILY_QUOTA_MARKERS = ("perday", "per day", "daily")
-MAX_ATTEMPTS_PER_MODEL = 3
+MAX_ATTEMPTS_PER_MODEL = 5  # 503 'high demand' spells can last ~30s on the free tier (dev-v1 lost syn-pos-034 at 3)
 BACKOFF_SECONDS = 2.0
 RATE_LIMIT_BACKOFF_SECONDS = 15.0  # 429s back off longer: per-minute windows need time to clear
 

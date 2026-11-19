@@ -147,13 +147,16 @@ Small, separately unit-tested functions, each returning what matched (for explai
   phrases only; links and wallets are separate signals that the rule also accepts as "action".
 - Scope check first (`scope_skip_reason`, §2 items 7–8): no image → `no-image`, video only → `video-only`.
 
-**Flag rule (v1, tune later):** `political_figure AND (financial_term OR wallet) AND (cta OR link OR wallet)`
-(reason `named-figure`). Also flag `financial_term AND wallet` even without a named figure (reason
-`wallet-lure`; the post has an image by the scope rule, and the figure may only appear in it). Goal:
-stage-1 recall ≈ 95%+ on positives. Known gaps (each exercised by synthetic positives, revisit in M7 on dev):
-a figure that appears only in the image with no wallet in the text; USDT-TRC20 (`T…`) addresses (no regex);
-SOL addresses with no Solana context word (the context gate that prevents false hits); obfuscated names
-(`Tr.ump`, `P3losi`).
+**Flag rule v2** (`FLAG_RULE_VERSION = "v2"`, ITERATION_LOG entry 7; v1 had only the first two):
+- `named-figure`: political_figure AND (financial_term OR wallet) AND (cta OR link OR wallet)
+- `wallet-lure`: financial_term AND wallet
+- `image-lure` (v2): lure/scheme phrase (`kind` = lure or scheme in `financial_terms.csv`) AND (cta OR link OR wallet).
+  The post has an image by the scope rule, and the figure may appear only in it, which Stage 1 can't read, so
+  Stage 2 decides. Added because dev-v1 missed an image-only-figure positive and an obfuscated-name positive.
+- Wallets (v2): ETH, BTC bech32 + legacy, **TRON / USDT-TRC20** (new), SOL with a looser context gate (any crypto /
+  payment word, not only "Solana"; still random-looking base58, not inside a URL).
+Remaining known gaps: no OCR, so a wallet or lure that appears **only inside the image** with no lure words in the
+text is missed; leetspeak beyond the lexicon; non-English lure vocabulary is thin.
 
 ### 3.3 Stage 2 — LLM judgment (`labeler/llm_judge.py`)
 - Zero-cost LLM, provider set in `.env` (`LLM_PROVIDER`):

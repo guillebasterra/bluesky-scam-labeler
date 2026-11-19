@@ -1,0 +1,30 @@
+{
+  "attempt_latencies_s": [
+    2.622,
+    6.722
+  ],
+  "call_latency_s": 6.722,
+  "created_at": "2026-11-19T05:43:29+00:00",
+  "fallback_used": false,
+  "first_source_id": "syn-pos-015",
+  "input_tokens": 1631,
+  "judgment": {
+    "claims_endorsement": true,
+    "confidence": 1.0,
+    "depicts_political_figure": true,
+    "figure_name": "Keir Starmer",
+    "financial_ask": true,
+    "likely_manipulated_or_fabricated": true,
+    "rationale": "The post and image feature UK Prime Minister Keir Starmer in a fabricated official announcement promoting a crypto investment scheme with guaranteed returns. It includes a specific financial ask instructing users to send funds or DM for a wallet."
+  },
+  "model_requested": "gemini-3.5-flash-lite",
+  "model_used": "gemini-3.5-flash-lite",
+  "output_tokens": 121,
+  "pacing_wait_s": 1.371,
+  "prompt_version": "v1",
+  "provider": "gemini",
+  "raw_text": "{\n  \"depicts_political_figure\": true,\n  \"figure_name\": \"Keir Starmer\",\n  \"likely_manipulated_or_fabricated\": true,\n  \"financial_ask\": true,\n  \"claims_endorsement\": true,\n  \"confidence\": 1.0,\n  \"rationale\": \"The post and image feature UK Prime Minister Keir Starmer in a fabricated official announcement promoting a crypto investment scheme with guaranteed returns. It includes a specific financial ask instructing users to send funds or DM for a wallet.\"\n}",
+  "retry_overhead_s": 4.622,
+  "thought_tokens": 0,
+  "total_latency_s": 12.726
+}

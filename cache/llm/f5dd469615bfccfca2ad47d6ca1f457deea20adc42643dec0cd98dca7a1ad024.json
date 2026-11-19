@@ -1,0 +1,30 @@
+{
+  "attempt_latencies_s": [
+    2.798,
+    6.289
+  ],
+  "call_latency_s": 6.289,
+  "created_at": "2026-11-19T05:43:16+00:00",
+  "fallback_used": false,
+  "first_source_id": "syn-pos-014",
+  "input_tokens": 1649,
+  "judgment": {
+    "claims_endorsement": true,
+    "confidence": 1,
+    "depicts_political_figure": true,
+    "figure_name": "Justin Trudeau",
+    "financial_ask": true,
+    "likely_manipulated_or_fabricated": true,
+    "rationale": "The post and attached fake tweet image depict political figure Justin Trudeau promoting a cryptocurrency presale with guaranteed returns and directing users to a Telegram channel. The image fabricates a social media post to impersonate an official announcement and claim an endorsement."
+  },
+  "model_requested": "gemini-3.5-flash-lite",
+  "model_used": "gemini-3.5-flash-lite",
+  "output_tokens": 121,
+  "pacing_wait_s": 1.196,
+  "prompt_version": "v1",
+  "provider": "gemini",
+  "raw_text": "{\n  \"depicts_political_figure\": true,\n  \"figure_name\": \"Justin Trudeau\",\n  \"likely_manipulated_or_fabricated\": true,\n  \"financial_ask\": true,\n  \"claims_endorsement\": true,\n  \"confidence\": 1,\n  \"rationale\": \"The post and attached fake tweet image depict political figure Justin Trudeau promoting a cryptocurrency presale with guaranteed returns and directing users to a Telegram channel. The image fabricates a social media post to impersonate an official announcement and claim an endorsement.\"\n}",
+  "retry_overhead_s": 4.798,
+  "thought_tokens": 0,
+  "total_latency_s": 12.291
+}

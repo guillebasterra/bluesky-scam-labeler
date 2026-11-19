@@ -1,0 +1,29 @@
+{
+  "attempt_latencies_s": [
+    6.891
+  ],
+  "call_latency_s": 6.891,
+  "created_at": "2026-11-19T05:46:13+00:00",
+  "fallback_used": false,
+  "first_source_id": "real-007",
+  "input_tokens": 1765,
+  "judgment": {
+    "claims_endorsement": false,
+    "confidence": 1.0,
+    "depicts_political_figure": true,
+    "figure_name": "Jair Bolsonaro",
+    "financial_ask": false,
+    "likely_manipulated_or_fabricated": false,
+    "rationale": "The post depicts a real political figure, Jair Bolsonaro, in an unedited news thumbnail reporting on a hack. The post itself contains no financial ask or scam promotion, but rather shares a news article discussing a security breach."
+  },
+  "model_requested": "gemini-3.5-flash-lite",
+  "model_used": "gemini-3.5-flash-lite",
+  "output_tokens": 121,
+  "pacing_wait_s": 0.0,
+  "prompt_version": "v1",
+  "provider": "gemini",
+  "raw_text": "{\n  \"depicts_political_figure\": true,\n  \"figure_name\": \"Jair Bolsonaro\",\n  \"likely_manipulated_or_fabricated\": false,\n  \"financial_ask\": false,\n  \"claims_endorsement\": false,\n  \"confidence\": 1.0,\n  \"rationale\": \"The post depicts a real political figure, Jair Bolsonaro, in an unedited news thumbnail reporting on a hack. The post itself contains no financial ask or scam promotion, but rather shares a news article discussing a security breach.\"\n}",
+  "retry_overhead_s": 0.0,
+  "thought_tokens": 0,
+  "total_latency_s": 6.892
+}

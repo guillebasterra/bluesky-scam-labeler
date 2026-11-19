@@ -12,6 +12,7 @@ import pytest
 from labeler.lexicon import Lexicon, PhraseMatcher, normalize
 from labeler.loader import SOURCE_REAL, SOURCE_SYNTHETIC, Post, extract_links
 from labeler.signals import (
+    REASON_IMAGE_LURE,
     REASON_NAMED_FIGURE,
     REASON_WALLET_LURE,
     SKIP_NO_IMAGE,
@@ -165,7 +166,14 @@ def test_eth_address_needs_exactly_40_hex_chars():
 
 def test_solana_address_needs_context():
     assert find_wallet_addresses(f"send SOL to {SOL}") == [Wallet("SOL", SOL)]
+    assert find_wallet_addresses(f"presale is live. Wallet: {SOL}") == [Wallet("SOL", SOL)]  # v2: crypto vocabulary
     assert find_wallet_addresses(f"reference {SOL}") == []
+
+
+def test_tron_usdt_trc20_address():
+    tron = "TFakeXyhAcA5pfGRWTb2JwS6ZDx4P37XHh"
+    assert find_wallet_addresses(f"Send USDT to {tron}") == [Wallet("TRON", tron)]
+    assert find_wallet_addresses("TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT") == []  # not random-looking
 
 
 def test_solana_ignores_urls_and_long_words():
@@ -234,9 +242,21 @@ def test_no_flag_for_figure_and_link_without_financial_term():
     assert flag_reasons(result) == []
 
 
-def test_no_flag_for_crypto_promo_without_figure_or_wallet():
-    result = signals(financial_terms=["airdrop"], calls_to_action=["dm us"], links=["x"])
+def test_no_flag_for_asset_words_without_lure_figure_or_wallet():
+    result = signals(financial_terms=["bitcoin"], calls_to_action=["dm us"], links=["x"])
     assert flag_reasons(result) == []
+
+
+def test_image_lure_flags_offer_with_action_even_without_named_figure():
+    """v2: the figure may appear only in the image, which Stage 1 can't read."""
+    result = signals(financial_terms=["airdrop"], lure_terms=["airdrop"], calls_to_action=["dm us"])
+    assert flag_reasons(result) == [REASON_IMAGE_LURE]
+    assert flag_reasons(signals(financial_terms=["airdrop"], lure_terms=["airdrop"])) == []  # no way to act
+
+
+def test_lure_terms_are_the_lure_and_scheme_kinds(lexicon):
+    assert lexicon.lure_terms.find(normalize("free bitcoin airdrop, guaranteed returns")) == ["airdrop", "guaranteed return"]
+    assert lexicon.lure_terms.find("bitcoin token coin") == []  # assets alone are not lures
 
 
 def test_signals_read_alt_text_and_embedded_text(lexicon):
@@ -258,7 +278,7 @@ SEED_ROWS = {
     "real-002": (1, None, True),  # A2 positive
     "real-003": (0, SKIP_NO_IMAGE, False),  # A2 text-only fake claim
     "syn-001": (1, None, True),
-    "syn-002": (1, None, False),  # no figure, no wallet in text
+    "syn-002": (1, None, True),  # flag rule v2: lure ("giveaway", "double your") + CTA -> image-lure
 }
 
 

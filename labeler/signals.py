@@ -12,7 +12,7 @@ from labeler.lexicon import Lexicon, normalize
 from labeler.loader import Post
 
 # Bump on any change to the flag rule, scope rules or term lists (log it in results/ITERATION_LOG.md).
-FLAG_RULE_VERSION = "v1"
+FLAG_RULE_VERSION = "v2"  # v2: TRC20 + looser SOL gate + image-lure rule (ITERATION_LOG entry 7)
 
 # Scope rules (plan §2): criterion 1 needs a synthetic likeness in an image,
 # and we only handle images, so a post with no image can never qualify.
@@ -22,13 +22,20 @@ SKIP_VIDEO_ONLY = "video-only"
 # Flag reasons
 REASON_NAMED_FIGURE = "named-figure"  # figure named + financial + action
 REASON_WALLET_LURE = "wallet-lure"  # figure may appear only in the image
+REASON_IMAGE_LURE = "image-lure"  # offer + way to act; the figure may appear only in the image (v2)
 
 ETH_ADDRESS = re.compile(r"(?<![\w])0x[a-fA-F0-9]{40}(?![\w])")
 BTC_LEGACY_ADDRESS = re.compile(r"(?<![\w])[13][a-km-zA-HJ-NP-Z1-9]{25,34}(?![\w])")
 BTC_BECH32_ADDRESS = re.compile(r"(?<![\w])bc1[ac-hj-np-z02-9]{11,71}(?![\w])", re.IGNORECASE)
 # Base58, 32-44 chars, not inside a URL path or query string.
 SOL_ADDRESS = re.compile(r"(?<![\w/.=?&-])[1-9A-HJ-NP-Za-km-z]{32,44}(?![\w/.-])")
-SOL_CONTEXT_WORDS = re.compile(r"(?<!\w)(sol|solana|phantom|spl)(?!\w)")
+# TRON (USDT-TRC20): base58, "T" + 33 chars, not inside a URL.
+TRON_ADDRESS = re.compile(r"(?<![\w/.=?&-])T[1-9A-HJ-NP-Za-km-z]{33}(?![\w/.-])")
+# v2: any crypto / payment vocabulary unlocks SOL candidates (v1 required a Solana word, which missed
+# "Wallet: <address>" scams). Random-looking base58 is still required, and URLs are still excluded.
+SOL_CONTEXT_WORDS = re.compile(
+    r"(?<!\w)(sol|solana|phantom|spl|wallet|token|coin|crypto|airdrop|presale|send|usdt|usdc|claim)(?!\w)"
+)
 
 
 @dataclass(frozen=True)
@@ -49,6 +56,7 @@ class Stage1Result:
     flag_reasons: List[str] = field(default_factory=list)
     political_figures: List[str] = field(default_factory=list)
     financial_terms: List[str] = field(default_factory=list)
+    lure_terms: List[str] = field(default_factory=list)
     wallets: List[Wallet] = field(default_factory=list)
     calls_to_action: List[str] = field(default_factory=list)
     links: List[str] = field(default_factory=list)
@@ -98,7 +106,7 @@ def find_calls_to_action(text: str, lexicon: Lexicon) -> List[str]:
 
 
 def find_wallet_addresses(text: str) -> List[Wallet]:
-    """BTC (legacy + bech32), ETH and SOL addresses, in that order.
+    """ETH, BTC (bech32 + legacy), TRON (USDT-TRC20) and SOL addresses, in that order.
 
     Checksums are not validated: real scams sometimes mistype addresses, and
     our synthetic data uses placeholder addresses that only match the format.
@@ -108,16 +116,18 @@ def find_wallet_addresses(text: str) -> List[Wallet]:
     wallets += [Wallet("BTC", address) for address in BTC_BECH32_ADDRESS.findall(text)]
     btc_legacy = BTC_LEGACY_ADDRESS.findall(text)
     wallets += [Wallet("BTC", address) for address in btc_legacy]
-    wallets += [Wallet("SOL", address) for address in find_solana_addresses(text, exclude=btc_legacy)]
+    tron = [address for address in TRON_ADDRESS.findall(text) if looks_random(address)]
+    wallets += [Wallet("TRON", address) for address in tron]
+    wallets += [Wallet("SOL", address) for address in find_solana_addresses(text, exclude=btc_legacy + tron)]
     return list(dict.fromkeys(wallets))
 
 
 def find_solana_addresses(text: str, exclude: List[str]) -> List[str]:
-    """SOL addresses, only when the post talks about Solana.
+    """SOL addresses, only when the post uses crypto / payment vocabulary.
 
     Bare base58 strings are too common (hashes, IDs) to count on their own, so
-    we also require a Solana context word and a digit plus mixed case, which
-    random base58 almost always has and long words never do.
+    we also require a context word and a digit plus mixed case, which random
+    base58 almost always has and long words never do.
     """
     if not SOL_CONTEXT_WORDS.search(normalize(text)):
         return []
@@ -155,11 +165,13 @@ def scope_skip_reason(post: Post) -> Optional[str]:
 
 
 def flag_reasons(result: Stage1Result) -> List[str]:
-    """Apply the v1 flag rule (plan §3.2) to collected signals.
+    """Apply the v2 flag rule (plan §3.2) to collected signals.
 
     named-figure: figure AND (financial term OR wallet) AND (CTA OR link OR wallet)
-    wallet-lure:  financial term AND wallet (the post has an image by now, and
-                  the figure may appear only in it)
+    wallet-lure:  financial term AND wallet
+    image-lure:   lure/scheme phrase AND (CTA OR link OR wallet)   [v2]
+    The post has an image by now (scope rule), and in the last two the figure may
+    appear only in that image, which Stage 1 can't read; Stage 2 checks it.
     """
     has_financial = bool(result.financial_terms or result.wallets)
     has_action = bool(result.calls_to_action or result.links or result.wallets)
@@ -168,6 +180,8 @@ def flag_reasons(result: Stage1Result) -> List[str]:
         reasons.append(REASON_NAMED_FIGURE)
     if result.financial_terms and result.wallets:
         reasons.append(REASON_WALLET_LURE)
+    if result.lure_terms and has_action:
+        reasons.append(REASON_IMAGE_LURE)
     return reasons
 
 
@@ -183,6 +197,7 @@ def run_stage1(post: Post, lexicon: Lexicon) -> Stage1Result:
         skip_reason=scope_skip_reason(post),
         political_figures=match_political_figures(text, lexicon),
         financial_terms=match_financial_terms(text, lexicon),
+        lure_terms=lexicon.lure_terms.find(normalize(text)),
         wallets=find_wallet_addresses(text),
         calls_to_action=find_calls_to_action(text, lexicon),
         links=list(post.links),

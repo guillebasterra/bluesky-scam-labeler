@@ -1,0 +1,31 @@
+{
+  "attempt_latencies_s": [
+    2.382,
+    0.846,
+    8.605
+  ],
+  "call_latency_s": 8.605,
+  "created_at": "2026-11-19T05:44:44+00:00",
+  "fallback_used": false,
+  "first_source_id": "syn-pos-044",
+  "input_tokens": 1650,
+  "judgment": {
+    "claims_endorsement": true,
+    "confidence": 1.0,
+    "depicts_political_figure": true,
+    "figure_name": "Elizabeth Warren",
+    "financial_ask": true,
+    "likely_manipulated_or_fabricated": true,
+    "rationale": "The image features a real photo of Senator Elizabeth Warren composited into a fabricated promotional ad for a cryptocurrency presale. The text and image claim she endorses the token and directs users to join a Telegram channel for the financial investment."
+  },
+  "model_requested": "gemini-3.5-flash-lite",
+  "model_used": "gemini-3.5-flash-lite",
+  "output_tokens": 122,
+  "pacing_wait_s": 2.758,
+  "prompt_version": "v1",
+  "provider": "gemini",
+  "raw_text": "{\n  \"depicts_political_figure\": true,\n  \"figure_name\": \"Elizabeth Warren\",\n  \"likely_manipulated_or_fabricated\": true,\n  \"financial_ask\": true,\n  \"claims_endorsement\": true,\n  \"confidence\": 1.0,\n  \"rationale\": \"The image features a real photo of Senator Elizabeth Warren composited into a fabricated promotional ad for a cryptocurrency presale. The text and image claim she endorses the token and directs users to join a Telegram channel for the financial investment.\"\n}",
+  "retry_overhead_s": 9.228,
+  "thought_tokens": 0,
+  "total_latency_s": 20.609
+}
