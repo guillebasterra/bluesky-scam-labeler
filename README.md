@@ -55,6 +55,7 @@ without an API key and the report is written from saved runs only.
 - `run_course_harness.py`, `data/real_post_urls.csv` — course harness wrapper and its URL list
 - `labeler/dataset.py` — data.csv schema, dev/test split; `scripts/assign_splits.py`
 - `scripts/collect_real_posts.py` → `data/candidates.csv` — real-post candidates for human review
+- `data/shortlist.csv`, `scripts/add_reviewed_candidates.py` — reviewed shortlist → data.csv rows (snapshotted on add)
 - `scripts/synthetic_specs.py`, `scripts/image_templates.py`, `scripts/portraits.py`, `scripts/add_synthetic_rows.py` — synthetic rows
 - `scripts/export_annotation_sheet.py`, `scripts/merge_annotations.py`, `labeler/agreement.py` — blind annotation, kappa, adjudication
 - `labeler/metrics.py`, `labeler/run_artifacts.py` — metrics from decision records; run folders

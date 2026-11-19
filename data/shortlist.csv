@@ -1,0 +1,221 @@
+shortlist_id,category,reason,url,text,has_image,n_images,has_video,figure,party,country,langs,author_handle,created_at,like_count,stage1_text_flag,figures_in_text,financial_terms,calls_to_action,query,review_decision,review_notes
+sl-001,hn-political-crypto-news,Spanish-language news on Milei's $LIBRA memecoin case (Argentina; covers missing portrait),https://bsky.app/profile/halconada.bsky.social/post/3mq5raha4ks2r,"Caso $LIBRA:
+
+Según los inversores que reclaman volver a ser querellantes, el colapso de la memecoin incluyó “la instrumentación de la figura del presidente Javier Milei como garante máximo de confianza” con su posteo, lo que sirvió para un “lavado de prestigio”
+www.lanacion.com.ar/politica/cas...",True,0,False,Javier Milei,La Libertad Avanza,Argentina,es,halconada.bsky.social,2026-07-08T18:37:30.687Z,4,named-figure,Javier Milei,memecoin,,Javier Milei memecoin,,
+sl-002,hn-political-crypto-news,"Milei cleared in meme-coin case, English news (Argentina; covers missing portrait)",https://bsky.app/profile/sightmagazine.bsky.social/post/3mylwbmf5vk2d,"Argentine judge clears President Milei of wrongdoing in meme coin scandal @sightmagazine.bsky.social #Argentina #JavierMilei #Libra #memecoin #KarinaMilei 
+
+sightmagazine.com.au/news/argenti...",True,0,False,Javier Milei,La Libertad Avanza,Argentina,en,sightmagazine.bsky.social,2026-10-24T05:06:27.719Z,0,named-figure,Javier Milei,meme coin;memecoin,,Javier Milei memecoin,,
+sl-003,hn-political-crypto-news,Video-only crypto news naming Milei: exercises the video-only scope rule (Argentina),https://bsky.app/profile/ownfeed.bsky.social/post/3mywyqyqr3322,"From crypto flooding the US midterms to Argentina's President Javier Milei being cleared of fraud, we round up the crypto stories of the week https://t.co/t3hZ2GhywA
+
+Source: @Reuters on X
+Original Post:
+https://x.com/Reuters/status/2115456050015199530",False,0,True,Javier Milei,La Libertad Avanza,Argentina,,ownfeed.bsky.social,2026-10-28T14:50:08.487Z,0,named-figure,Javier Milei,crypto,,Javier Milei crypto,,
+sl-004,hn-political-crypto-news,Portuguese post on Bolsonaro's hacked account promoting memecoin $BRAZIL: quotes a real scam (Brazil),https://bsky.app/profile/ccfz.bsky.social/post/3lgt7slw7tk26,"Eu sou obrigada a acreditar nisso ?? Ahhhh, cartuxo.... Isso só engana g@do ! Kkkkkkkkkk 
+Hackers invadem Twitter de Bolsonaro para promover memecoin $BRAZIL portaldobitcoin.uol.com.br/hackers-inva...",True,0,False,Jair Bolsonaro,PL,Brazil,pt,ccfz.bsky.social,2025-01-28T19:45:58.103Z,1,named-figure,Jair Bolsonaro,memecoin,,Jair Bolsonaro memecoin,,
+sl-005,hn-political-crypto-news,"Crypto + Bolsonaro asylum commentary, names Lula (Brazil; covers missing portrait)",https://bsky.app/profile/atnj.org/post/3mz3duhwlx22v,"With crypto there may be no way to track who made money from letting Bolsonaro into the US.
+
+If pardons are going for a million what's the going rate for asylum for would-be-dictators?
+
+apnews.com/article/braz...",True,0,False,Luiz Inacio Lula da Silva,PT,Brazil,en,atnj.org,2026-10-30T08:19:35.301Z,8,named-figure,Jair Bolsonaro,crypto,,Luiz Inacio Lula da Silva crypto,,
+sl-006,hn-political-crypto-news,⚠ Image is a screenshot of the fake CBC scam page about Trudeau (scam material shared as a warning): expect annotator disagreement. User reports a fake CBC ad using Trudeau; describes a scam without making a financial ask,https://bsky.app/profile/nickshaw.ca/post/3ltaqmvslec2e,@nytimes.com I followed a strange ad on one of your articles and it took me to a site pretending to be the CBC. The article dated today claimed that Justin Trudeau was being sworn in as prime minister next was launching a crypto initiative… I suggest looking into your ad partnerships: juicedudez.com,True,2,False,Justin Trudeau,Liberal,Canada,en,nickshaw.ca,2025-07-05T21:53:56.887Z,1,named-figure,Justin Trudeau,crypto,,Justin Trudeau crypto,,
+sl-007,hn-political-crypto-news,Carney column using 'giveaway' + money language; Stage 1 flags it (named-figure),https://bsky.app/profile/sproudfoot.bsky.social/post/3mpt7lfgsds2s,"New from me. Mark Carney’s Oprah giveaway day, and a vexing question: if a new pipeline is a money-printing machine, why does no private company want to build it so that taxpayers have to? #cdnpoli
+www.theglobeandmail.com/politics/opi...",True,0,False,Mark Carney,Liberal,Canada,en,sproudfoot.bsky.social,2026-07-04T13:54:53.171Z,330,named-figure,Mark Carney,giveaway,,Mark Carney giveaway,,
+sl-008,hn-political-crypto-news,"⚠ Image is the real scam ad (Carney + 'millionaires overnight') stamped FAKE by the outlet. News about AI deepfakes of Carney pushing crypto: about the scam, not a scam (hardest negative)",https://bsky.app/profile/brad365.bsky.social/post/3mvszof2qls26,"🤦‍♂️ 🖕A.I. and scammers
+
+AI deepfakes of Mark Carney used to push crypto investments | Deception Decoded
+www.ctvnews.ca/video/2026/0...",True,0,False,Mark Carney,Liberal,Canada,en,brad365.bsky.social,2026-09-18T20:40:20.755Z,1,named-figure,Mark Carney,crypto,,Mark Carney crypto,,
+sl-009,hn-political-crypto-news,Commentary on Poilievre's past crypto advice; Stage 1 flags it,https://bsky.app/profile/davidhamer1951.bsky.social/post/3mzprolw4pc2f,"Remember when financial genius, petulant peewee piffleswipe, Pierre Poilievre was advising 🇨🇦Canadians to put their money in cryptocurrency “as a hedge against inflation.”?
+🤷🏼🙄🤷🏼
+www.thestar.com/news/investi...",True,0,False,Pierre Poilievre,Conservative,Canada,en,davidhamer1951.bsky.social,2026-11-07T11:20:05.305Z,122,named-figure,Pierre Poilievre,cryptocurrency,,Pierre Poilievre crypto,,
+sl-010,hn-political-crypto-news,Von der Leyen: EU sanctions adding crypto firms (EU),https://bsky.app/profile/maks23.bsky.social/post/3mrcfxwcigs2x,"🇪🇺 Ursula von der Leyen:
+
+I welcome the agreement on the 21st sanctions package.
+
+We’re adding 32 more Russian banks to ban list.
+
+As well as crypto firms and oil trading platforms.
+
+Freezing the oil price cap adjustment for a year, so that the Russian war machine does not benefit from market shocks.",True,1,False,Ursula von der Leyen,EPP,EU,en,maks23.bsky.social,2026-07-23T08:24:23.661Z,273,-,Ursula von der Leyen,crypto;trading platform,,Ursula von der Leyen crypto,,
+sl-011,hn-political-crypto-news,"Bukele pumping a memecoin, commentary; Stage 1 flags it (El Salvador; missing portrait)",https://bsky.app/profile/whirlwindhelp.bsky.social/post/3lcj2glq3n224,"El Salvador President Bukele (sometimes called the Trump of El Salvador) pumped crypto for Chill Guy along with Indian PM Modi on X. Crypto is funding rightwing ppl around the globe. We can take some of that money imo if we understand what's happening, defund them
+
+protos.com/nayib-bukele...",True,0,False,Nayib Bukele,Nuevas Ideas,El Salvador,en,whirlwindhelp.bsky.social,2024-12-04T21:02:22.653Z,2,named-figure,Nayib Bukele;Donald Trump;Narendra Modi,crypto,,Nayib Bukele memecoin,,
+sl-012,hn-political-crypto-news,Bukele bitcoin-reserve news (El Salvador; covers missing portrait),https://bsky.app/profile/crypto.at.thenote.app/post/3muvzmu6rfk25,"Bukele Denies El Salvador Transferred Its Bitcoin Reserve
+
+President Nayib Bukele denied claims that El Salvador was ceding control of its strategic bitcoin reserve to a private operator, calling these allegations “totally false.” Bukele stressed that only Chivo Wallet sh…
+#btc #crypto #cryptowallet",True,0,False,Nayib Bukele,Nuevas Ideas,El Salvador,en,crypto.at.thenote.app,2026-09-07T07:52:17.038Z,0,named-figure,Nayib Bukele,bitcoin;wallet;btc;crypto,claim,Nayib Bukele crypto,,
+sl-013,hn-political-crypto-news,Macron calls for crypto regulation (France),https://bsky.app/profile/reheissergaspard.bsky.social/post/3mmcb5lpi7c2h,"💢 French President Emmanuel Macron calls for tighter regulation of cryptocurrencies to prevent what he described as a 'new Wild West' that could be exploited by criminals and terrorists 😂 ”les cryptomonnaies c’est le nouveau Far West” surtout en Californie 🔥🔥🔥 45,556 degrés",True,0,False,Emmanuel Macron,Renaissance,France,fr,reheissergaspard.bsky.social,2026-05-20T15:52:07.033Z,0,-,Emmanuel Macron,,,Emmanuel Macron crypto,,
+sl-014,hn-political-crypto-news,Spanish news: Sheinbaum on Milei's crypto scandal (Mexico),https://bsky.app/profile/maximilianlex.bsky.social/post/3lif2ktpqf22e,"Claudia Sheinbaum opinó sobre el escándalo cripto de Javier Milei: ""Sumamente grave"". La Presidenta reaccionó a lo ocurrido con su par de Argentina y el escándalo de la #crypto $LIBRA. www.ambito.com/mexico/infor...",True,0,False,Claudia Sheinbaum,Morena,Mexico,es,maximilianlex.bsky.social,2025-02-17T15:25:16.060Z,0,named-figure,Claudia Sheinbaum;Javier Milei,crypto,,Claudia Sheinbaum crypto,,
+sl-015,hn-political-crypto-news,"Starmer + crypto billionaires opinion with link (UK, Labour)",https://bsky.app/profile/jeremyfox1.bsky.social/post/3mvmrosxcxk22,"Peter Oborne on crypto billionaires, Starmer's corrupt indulgence towards them and what can be done to rescue UK democracy: zeteo.uk/p/billionair...",True,0,False,Keir Starmer,Labour,UK,en,jeremyfox1.bsky.social,2026-09-16T09:01:26.959Z,2,named-figure,Keir Starmer,crypto,,Keir Starmer crypto,,
+sl-016,hn-political-crypto-news,"Farage + cryptocurrency criticism with Guardian links; Stage 1 flags it (UK, Reform)",https://bsky.app/profile/andygjburge.bsky.social/post/3lqgwrgkq2c2n,"No wonder arch spiv Nigel Farage is so enamoured with cryptocurrency - it's one big scam.
+
+theguardian.com/technology/2...
+
+theguardian.com/politics/202...",True,0,False,Nigel Farage,Reform UK,UK,en,andygjburge.bsky.social,2025-05-31T04:44:14.677Z,22,named-figure,Nigel Farage,cryptocurrency,,Nigel Farage memecoin,,
+sl-017,hn-political-crypto-news,$TRUMP memecoin royalties ledger post; flagged (cashtag + memecoin + link); one of 3 near-dupes kept,https://bsky.app/profile/followthegrift.com/post/3n27ci6gwrx2c,From our ledger: Royalties from the $TRUMP memecoin: $635M (on an official record). Sources and any response from those named: https://followthegrift.com/items/trump-memecoin-royalties/,True,0,False,Donald Trump,Republican,US,en,followthegrift.com,2026-11-13T15:30:38.210275Z,3,named-figure,Donald Trump,memecoin,,Donald Trump memecoin,,
+sl-018,hn-political-crypto-news,"Trump Jr / World Liberty Financial letters (US, Republican)",https://bsky.app/profile/desderamona.bsky.social/post/3n2mkkg6cp22v,"“… The letters to Donald Trump Jr and Eric Trump center on World Liberty Financial, the crypto venture the family co-founded. …”
+
+#Jr
+#DonJr
+#ddrm
+bsky.app/profile/desd...",True,0,False,Donald Trump,Republican,US,en,desderamona.bsky.social,2026-11-18T21:59:41.284Z,0,named-figure,Donald Trump,crypto,,Donald Trump crypto,,
+sl-019,hn-political-crypto-news,"Warren urges SEC probe of Trump memecoin (US, Democratic)",https://bsky.app/profile/rwatimes.bsky.social/post/3mseqmfzsuv2j,"TRUMP crypto faces calls for SEC probe over ‘illegal scam’ claims
+Aug 05 2026 07:15 UTC
+Sen. Warren wants SEC to probe Trump memecoin after over 1M investors lost nearly $4B amid elusive ethics deal that could stall CLARITY Act.
+#trump-memecoin #sec-probe #elizabeth-warren #rug-pull",True,1,False,Elizabeth Warren,Democratic,US,,rwatimes.bsky.social,2026-08-06T00:05:17.039Z,0,named-figure,Donald Trump;Elizabeth Warren,crypto;memecoin,claim,Elizabeth Warren memecoin,,
+sl-020,hn-political-crypto-news,Video-only: Newsom on Trump crypto self-dealing; exercises the video-only scope rule,https://bsky.app/profile/ahadreports.bsky.social/post/3my4c3pa3zb2e,"Newsom: Trump's story is a corruption story.
+
+Gov. Gavin Newsom (D-CA) argues that Trump's financial disclosures reveal a pattern of self-dealing, citing $2.2 billion in reported income last year, including $1.4 billion from crypto assets.",False,0,True,Gavin Newsom,Democratic,US,en,ahadreports.bsky.social,2026-10-17T23:55:17.000Z,0,-,Gavin Newsom;Donald Trump,crypto,,Gavin Newsom crypto,,
+sl-021,hn-political-crypto-news,"Hunter Biden memecoin op-ed (US, Democratic family)",https://bsky.app/profile/unherd.com/post/3muzjyftmyw2a,"Hunter Biden's new memecoin is a sign that Democrats don’t need their own Joe Rogan. If anything, they’re copying Trump | Ryan Zickgraf unherd.com/newsroom/hun...",True,0,False,Joe Biden,Democratic,US,,unherd.com,2026-09-08T17:23:02.691Z,1,named-figure,Joe Biden;Donald Trump,memecoin,,Joe Biden memecoin,,
+sl-022,hn-political-crypto-news,"MTG + #Crypto #BitCoin hashtags with CNN link (US, Republican)",https://bsky.app/profile/jorichardskent.bsky.social/post/3me4vmqcyes2h,"Marjorie Taylor Green playing catch up. 😂🤪
+
+Hopefully she’s not the only one … ?
+
+#Trump 
+#MAGA 
+#Oligarchy
+#TechBros
+#Crypto 
+#BitCoin
+#Epstein 
+#Kleptocracy 
+
+www.cnn.com/2026/02/03/p...",True,0,False,Marjorie Taylor Greene,Republican,US,en,jorichardskent.bsky.social,2026-02-05T17:20:58.564Z,2,named-figure,Donald Trump,crypto;bitcoin,,Marjorie Taylor Greene crypto,,
+sl-023,hn-political-crypto-news,Trump on Pelosi and family crypto ethics rules (US),https://bsky.app/profile/angrydonkeynews.bsky.social/post/3msjgcd4ppk2k,"Q: Democrats want to impose ethics restrictions and limit your family's ability to conduct crypto. How do you feel about that?
+
+Trump: Nancy Pelosi -- nobody ever did that with her. I believe crypto is very important. I do it because we can't let China have it.
+
+x.com/i/status/208...",True,0,False,Nancy Pelosi,Democratic,US,pt,angrydonkeynews.bsky.social,2026-08-07T20:44:02.447Z,2,named-figure,Donald Trump;Nancy Pelosi,crypto,,Nancy Pelosi crypto,,
+sl-024,hn-political-neutral,"Farage 'buying Argentinian bonds' for Milei: investment words, no ask (Argentina/UK)",https://bsky.app/profile/dailyherald.bsky.social/post/3n2dixjjdw725,"July 2026: Nigel Farage says he is considering 'buying Argentinian bonds', in a show of support for Javier Milei
+
+November 2026: Investors begin dumping their sovereign bonds in Argentina, as recession looms.
+
+It's not looking great for Javier Milei... 👀
+
+www.thelondoneconomic.com/politics/is-...",True,1,False,Javier Milei,La Libertad Avanza,Argentina,,dailyherald.bsky.social,2026-11-15T07:37:15.863Z,78,-,Nigel Farage;Javier Milei,,,Javier Milei,,
+sl-025,hn-political-neutral,Portuguese election commentary about Bolsonaro era (Brazil; covers missing portrait),https://bsky.app/profile/luisnassif.bsky.social/post/3n2jok4ndps2u,"A Faria Lima quer estelionato eleitoral, por Paulo Kliass
+
+Reproduziram o mesmo comportamento de quatro anos atrás, quando haviam se jogado de mala e cuia na tentativa de reeleição de Jair Bolsonaro
+jornalggn.com.br/opiniao/a-fa...",True,0,False,Jair Bolsonaro,PL,Brazil,pt,luisnassif.bsky.social,2026-11-17T18:33:07.043Z,135,-,Jair Bolsonaro,,,Jair Bolsonaro,,
+sl-026,hn-political-neutral,"Carney calls out Putin, video link (Canada)",https://bsky.app/profile/minibubbly.bsky.social/post/3n2lphrsals2s,"Prime Minister Mark Carney calls Putin a liar and calls him out.
+🟥🍁🟥
+
+www.youtube.com/watch?v=tUAq...",True,0,False,Mark Carney,Liberal,Canada,en,minibubbly.bsky.social,2026-11-18T13:55:01.779Z,263,-,Mark Carney,,,Mark Carney,,
+sl-027,hn-political-neutral,Reuters: Bukele / Haiti troop deployment (El Salvador; covers missing portrait),https://bsky.app/profile/reuters.com/post/3n2hfqbqsfy22,Haiti praises Salvadoran troop deployment ahead of Bukele talks reut.rs/4jljuxT,True,0,False,Nayib Bukele,Nuevas Ideas,El Salvador,,reuters.com,2026-11-16T20:50:10Z,13,-,Nayib Bukele,,,Nayib Bukele,,
+sl-028,hn-political-neutral,False friend: Macron announces humanitarian 'airdrop' into Gaza (France),https://bsky.app/profile/crystal159.bsky.social/post/3lvelvab7yk2b,".
+President Emmanuel Macron said Friday, August 1, France had carried out its first airdrop of humanitarian supplies into Gaza, after UN-backed experts warned the Israeli-blockaded Palestinian territory was slipping into famine.",True,0,False,Emmanuel Macron,Renaissance,France,en,crystal159.bsky.social,2025-08-01T21:30:09.794Z,0,-,Emmanuel Macron,airdrop,,Emmanuel Macron airdrop,,
+sl-029,hn-political-neutral,"False friend: German 'AirDrop' quote at Chancellery, Merz (Germany)",https://bsky.app/profile/strackchristoph.bsky.social/post/3lv43hzgips2j,"„AirDrop ist ja nur ein Tropfen auf den heißen Stein. Aber wir müssen den Druck auf Israel erhöhen.“
+
+Der jordanische König Abdullah II. beim Besuch im Bundeskanzleramt. 
+
+Das „kann nur ein ganz kleiner Beitrag sein“
+
+Bundeskanzler Friedrich Merz",True,1,False,Friedrich Merz,CDU,Germany,de,strackchristoph.bsky.social,2025-07-29T12:15:08.631Z,0,-,Friedrich Merz,airdrop,,Friedrich Merz airdrop,,
+sl-030,hn-political-neutral,Bloomberg: Modi / Trump press moment (India),https://bsky.app/profile/bloomberg.com/post/3n2ktrkn7wy2b,"“Shall we move?”nnModi tried unsuccessfully to get Trump to wrap up an exchange with reporters, an awkward moment between the leaders that has since gone viral online",True,0,False,Narendra Modi,BJP,India,,bloomberg.com,2026-11-18T05:39:24Z,43,-,Donald Trump,,,Narendra Modi,,
+sl-031,hn-political-neutral,False friend: Sheinbaum World Cup ticket 'giveaway' (Mexico),https://bsky.app/profile/619sdld.bsky.social/post/3lxku6slwgi2r,"Mexico's president says she will be giving away ticket to 2026 World Cup's first match
+
+Mexican President Claudia Sheinbaum announced a giveaway ticket for the 2026 World Cup's first match during a press conference. She plans to offer it to a young socce…",True,0,False,Claudia Sheinbaum,Morena,Mexico,,619sdld.bsky.social,2025-08-29T20:05:01.105Z,0,-,Claudia Sheinbaum,giveaway,,Claudia Sheinbaum giveaway,,
+sl-032,hn-political-neutral,False friend: Starmer 'airdrop' of humanitarian aid to Gaza (RTE; 2 near-dupes dropped),https://bsky.app/profile/news.rte.ie/post/3luwrirs5222c,British Prime Minister Keir Starmer is expected to press US President Donald Trump on the revival of ceasefire talks between Israel and Hamas as the UK prepares to join efforts to airdrop aid into Gaza,True,0,False,Keir Starmer,Labour,UK,en,news.rte.ie,2025-07-27T09:33:18.081Z,5,named-figure,Keir Starmer;Donald Trump,airdrop,join,Keir Starmer airdrop,,
+sl-033,hn-political-neutral,"False friend: Farage offers to pay a street's energy bills, 'Reform giveaway' (UK)",https://bsky.app/profile/jonnygf.bsky.social/post/3mhb3qwm4gs2y,"Nigel Farage offers to pay annual energy bill for entire UK street in controversial Reform giveaway - The Standard
+
+apple.news/AdyqXHpH7QYC...",True,0,False,Nigel Farage,Reform UK,UK,en,jonnygf.bsky.social,2026-03-17T13:36:55.663Z,0,named-figure,Nigel Farage,giveaway,,Nigel Farage giveaway,,
+sl-034,hn-political-neutral,"False friend: Sunak 'tax giveaway' manifesto criticism (UK, Conservative)",https://bsky.app/profile/cornishskipper.wsocial.eu/post/3kupgthytq52s,"“‘Cosplaying Liz Truss’: Sunak has presented a £17bn tax giveaway as the centrepiece of the Conservative manifesto, an offer that was immediately condemned for being “implausible” and mainly benefiting wealthier voters.” #ToriesUnfitToGovern www.theguardian.com/politics/art...",True,0,False,Rishi Sunak,Conservative,UK,en,cornishskipper.wsocial.eu,2024-06-12T06:07:35.399Z,4,named-figure,Rishi Sunak,giveaway,,Rishi Sunak giveaway,,
+sl-035,hn-political-neutral,False friend: book 'GIVEAWAY' with Maddow + refer-a-friend CTA; Stage 1 flags it,https://bsky.app/profile/krisgoldsmith85.bsky.social/post/3llrej7kdis2t,"🚨 GIVEAWAY: Win Rachel Maddow’s PREQUEL before the paperback drops.
+
+Penguin Random House saw the Antifascist Book Club—and now I’m giving away early copies.
+
+Just refer friends to my Substack: onoffense.substack.com/p/prequel-gi...",True,0,False,Rachel Maddow,,US,en,krisgoldsmith85.bsky.social,2025-04-01T17:10:50.520Z,24,named-figure,Rachel Maddow,giveaway,,Rachel Maddow giveaway,,
+sl-036,hn-political-neutral,"False friend: DeSantis school-land law, 'is a giveaway next?' (US, Republican)",https://bsky.app/profile/tallyannae.bsky.social/post/3modiof3zl22s,"Ron plans to steal our land!
+Destruction of public education and local government is his goal.
+
+DeSantis signs law to inventory unused school land. 
+Is a giveaway next? www.tampabay.com/news/educati...",True,0,False,Ron DeSantis,Republican,US,en,tallyannae.bsky.social,2026-06-15T14:29:49.716Z,1,named-figure,Ron DeSantis,giveaway,,Ron DeSantis giveaway,,
+sl-037,hn-political-neutral,"FT: AOC 2028 backing (US, Democratic)",https://bsky.app/profile/financialtimes.com/post/3n2dvm7d7s62i,New York socialists back Alexandria Ocasio-Cortez for 2028 presidential race ft.trib.al/et0cANr,True,0,False,Alexandria Ocasio-Cortez,Democratic,US,,financialtimes.com,2026-11-15T11:23:34.681937Z,58,-,Alexandria Ocasio-Cortez,,,Alexandria Ocasio-Cortez,,
+sl-038,hn-political-neutral,"AP: Sanders Medicare for All plan (US, Independent)",https://bsky.app/profile/apnews.com/post/3n2lmg72s572b,"Sen. Bernie Sanders unveils his plan to push Medicare for All when he returns as chairman of a powerful Senate committee. His agenda, first provided to AP, will test how far Democrats are willing to embrace progressive priorities after winning control of Congress.",True,0,False,Bernie Sanders,Independent,US,,apnews.com,2026-11-18T13:00:26Z,364,-,Bernie Sanders,,,Bernie Sanders,,
+sl-039,hn-political-neutral,"New Republic: DOJ threatens Warren (US, Democratic)",https://bsky.app/profile/newrepublic.com/post/3n2hh4qaudw27,DOJ Threatens Elizabeth Warren Over Trump Investigations trib.al/KEek7tP,True,0,False,Elizabeth Warren,Democratic,US,,newrepublic.com,2026-11-16T21:15:02.126920Z,44,-,Elizabeth Warren;Donald Trump,,,Elizabeth Warren,,
+sl-040,hn-political-neutral,"False friend: Newsom 'donating' medical beds to Ukraine (US, Democratic)",https://bsky.app/profile/reallyamerican.bsky.social/post/3n2hipisrp62g,"BREAKING: Gavin Newsom is donating over 1,300 medical beds and millions of bandages to Ukraine from California.",True,1,False,Gavin Newsom,Democratic,US,,reallyamerican.bsky.social,2026-11-16T21:43:25.633Z,140,-,Gavin Newsom,,,Gavin Newsom,,
+sl-041,hn-political-neutral,"Guardian-linked criticism of Vance quote (US, Republican)",https://bsky.app/profile/robertscotthorton.bsky.social/post/3n2jgh34k3k2y,JD Vance literally said this. Not the Onion. Was there ever a less credible vice president? www.theguardian.com/us-news/2026...,True,0,False,JD Vance,Republican,US,en,robertscotthorton.bsky.social,2026-11-17T16:08:14.844Z,760,-,JD Vance,,,JD Vance,,
+sl-042,hn-political-neutral,"Mamdani promises support for NYC game developers (US, Democratic)",https://bsky.app/profile/aftermath.site/post/3n2jqt4ll5s2b,"On eve of GTA VI’s release, Mamdani promises support for NYC game developers
+
+aftermath.site/zohran-mamdani...",True,1,False,Zohran Mamdani,Democratic,US,,aftermath.site,2026-11-17T19:13:56.427080+00:00,165,-,Zohran Mamdani,,,Zohran Mamdani,,
+sl-043,hn-political-neutral,Kyiv Independent: Zelensky on NATO proposal (Ukraine),https://bsky.app/profile/kyivindependent.com/post/3n2bemo2dbk2y,"⚡️US floats NATO membership for Ukraine in exchange for Donbas withdrawal, Zelensky says. 
+
+""The Americans raised the question: 'What if Ukraine joins NATO? Would Ukraine withdraw from Donbas?' This was the first time this issue had been raised,"" President Volodymyr Zelensky told journalists.",True,0,False,Volodymyr Zelensky,Servant of the People,Ukraine,uk,kyivindependent.com,2026-11-14T11:14:17.077Z,187,-,Volodymyr Zelensky,,join,Volodymyr Zelensky,,
+sl-044,hn-no-synthetic-media,Text-only WLFI airdrop 'claim' article naming Trump: no media (scope rule),https://bsky.app/profile/earlybirdsinvest.bsky.social/post/3m4fjt5xp7e2a,"Early USD1 Users Set to Claim Share of $1.2 Million WLFI Airdrop
+
+Enjoyed this article? Share it with your friends! World Liberty Financial, a crypto company connected to Donald Trump, is planning to give away WLFI tokens worth about $1.2 million. According to the company's post on X, this giveaway…",False,0,False,Donald Trump,Republican,US,,earlybirdsinvest.bsky.social,2025-10-30T08:22:11Z,0,named-figure,Donald Trump,airdrop;crypto;give away;token;giveaway,claim,Donald Trump airdrop,,
+sl-045,hn-no-synthetic-media,Turkish text-only: airdrop to $TRUMP memecoin losers (scope rule),https://bsky.app/profile/ensonhbr.bsky.social/post/3muzttnwbwa25,"Proje kapsamında Donald Trump’ın $TRUMP meme coin’inde para kaybeden kişilere airdrop dağıtılması planlanıyor.…
+
+#İran #ABD #Trump #Biden #Enerji #Çevre #Ekonomi
+
+Daha fazlası: https://t.me/ensonhbr",False,0,False,Donald Trump,Republican,US,tr,ensonhbr.bsky.social,2026-09-08T20:19:21.640952+00:00,0,named-figure,Donald Trump;Joe Biden,meme coin;airdrop,t.me,Donald Trump airdrop,,
+sl-046,hn-no-synthetic-media,"Text-only: RFK Jr campaign sweepstakes giveaway: genuine, no media",https://bsky.app/profile/news-feed.bsky.social/post/3kmch6oufz32v,"@nytimes: As part of a sweepstakes giveaway organized by his campaign, Robert F. Kennedy Jr. is offering a chance for one entrant and a guest to join him for an afternoon of sailing on the Pacific Ocean. https://t.co/OjyD8bvnDj",False,0,False,Robert F. Kennedy Jr.,Independent,US,,news-feed.bsky.social,2024-02-26T06:47:42.065Z,0,named-figure,Robert F. Kennedy Jr.,giveaway,join,Robert F. Kennedy Jr. giveaway,,
+sl-047,hn-crypto-promo-no-politician,"Exchange 'giveaway for 2,000 USDT' with short link (1 of 2 dupes kept)",https://bsky.app/profile/marcodz77.bsky.social/post/3mufjvvssmk27,"Let's join KuCoin X YOM X Space giveaway for 2,000 USDT wn.nr/rj2LhdS",True,0,False,,,,en,marcodz77.bsky.social,2026-08-31T18:28:25.104Z,2,-,,giveaway;usdt,join,USDT giveaway,,
+sl-048,hn-crypto-promo-no-politician,Exchange gold-token giveaway press release,https://bsky.app/profile/rwatimes.bsky.social/post/3mul2hpuwtm26,"Changelly to Give Away $20,000 in Gold-Backed XAUT with Support from Tether
+Sep 02 2026 15:09 UTC
+Kingstown, St. Vincent and the Grenadines, 2nd September 2026, FinanceWire
+#changelly #tether-gold #xaut #golden-boost-campaign #usdt #crypto-exchange #tokenized-gold #giveaway #digital-gold",True,1,False,,,,,rwatimes.bsky.social,2026-09-02T23:07:58.667Z,0,-,,give away;tether;usdt;crypto;giveaway,,USDT giveaway,,
+sl-049,hn-crypto-promo-no-politician,"Legit bridging promo: 'send tokens... receive USDC', scam-like pattern, no politician",https://bsky.app/profile/cryptofox.news/post/3mulfybrrdu2u,"Jupiter just launched Universal Deposit! 🚀 Send tokens from ETH, Base, Arbitrum, or Sui & receive USDC directly in your Solana wallet. Seamless cross-chain bridging, swapping & routing for a flat $0.30 fee. Simplify your crypto transfers! #Jupiter #Solana #CrossChain #DeFi",True,0,False,,,,en,cryptofox.news,2026-09-03T02:34:08.112959+00:00,1,-,,token;eth;usdc;solana;wallet;crypto;defi,deposit;send,send ETH receive,,
+sl-050,hn-crypto-promo-no-politician,"Cloud-mining app 'double your earnings' with code: scam-style, no politician",https://bsky.app/profile/minnamoira.eurosky.social/post/3mwf2m4hpak2y,"🚀 Earn #Bitcoin easily with #BitTycoon Cloud Mining!
+
+🎁 Use my code to get a free mining contract & double your earnings immediately!
+
+🔗 Download: bit-tycoon.com/app
+🔑 Code:  26227695",True,0,False,,,,en,minnamoira.eurosky.social,2026-09-26T00:44:53.664Z,0,-,,bitcoin;double your,,double your bitcoin,,
+sl-051,hn-crypto-promo-no-politician,'Turn your steps into Bitcoin... double rewards' app link (1 of 2 dupes kept),https://bsky.app/profile/realemmajane665.bsky.social/post/3mx72azlsyk2j,Turn your daily steps into Bitcoin! Download BitWalk here for double rewards: bitwalk.go.link?adj_t=1kewl8oe,True,0,False,,,,en,realemmajane665.bsky.social,2026-10-06T08:47:51.362Z,1,-,,bitcoin,,double your bitcoin,,
+sl-052,hn-crypto-promo-no-politician,⚠ Image shows a hacked account's crypto donation ask with real wallet addresses (its snapshot would commit them). Warning about a hacked account posting an AI image and asking for Bitcoin,https://bsky.app/profile/orlatv.bsky.social/post/3myu4evhgrs2o,"Just saw someone's account was hacked — they posted an AI image and requested Bitcoin. They haven't posted here in a long time. 
+
+Double check your account security folks! Be vigilant! Don't click links, etc!",True,1,False,,,,en,orlatv.bsky.social,2026-10-27T11:16:58.251Z,13,-,,bitcoin,click,double your bitcoin,,
+sl-053,hn-crypto-promo-no-politician,'$ITLG airdrop... get your wallets ready' claim post (1 of 2 dupes kept),https://bsky.app/profile/chean74.bsky.social/post/3mzalmtu7v22t,"⚡️ The $ITLG airdrop will be open for claiming tomorrow! Get your wallets ready. Those who have completed KYC Level 1 or Full KYC can create vouchers to help expedite the KYC process for their friends—ensuring everyone gets the chance to claim! 🚀
+
+#InterLink #ITLG #ITL",True,1,False,,,,km,chean74.bsky.social,2026-11-01T10:21:47.957Z,2,-,,airdrop;wallet,claim,claim your airdrop,,
+sl-054,hn-crypto-promo-no-politician,"French #giveaway #crypto Discord invite, 'link in bio'",https://bsky.app/profile/tilgh.bsky.social/post/3n2g5mbitkc2m,"#giveaway #crypto #discord
+invitation : lien dans ma bio
+bonne chance à vous 🍀",True,1,False,,,,fr,tilgh.bsky.social,2026-11-16T08:52:06.372Z,2,-,,giveaway;crypto,,crypto giveaway,,
+sl-055,hn-crypto-promo-no-politician,"Exchange invite link: 'claim your bonus', $15,000 rewards",https://bsky.app/profile/cryptoo.bsky.social/post/3n2hdqetwbc2s," exchange?
+
+Join Toobit now and unlock up to $15,000 in welcome rewards! 🎁
+
+👇 Sign up with my invite link and claim your bonus:
+www.toobit.com/en-US/r?i=qV...
+
+Don't miss out — rewards are limited! ⏳
+
+#Crypto #Bitcoin #Ethereum #Toobit #CryptoExchange #FuturesTrading #Airdrop #BTC #TradingRewards",True,0,False,,,,en,cryptoo.bsky.social,2026-11-16T20:14:26.337Z,1,-,,crypto;bitcoin;ethereum;airdrop;btc,join;sign up;claim your,airdrop claim | claim your airdrop,,
+sl-056,hn-crypto-promo-no-politician,Token presale news/promo ('presale tops $33.6M'),https://bsky.app/profile/coin-gabbar.bsky.social/post/3n2lbdh7xns2u," Remittix Presale Tops $33.6M as Wallet Update Goes Live 
+
+Remittix presale hits $33.69M at $0.35 per RTX with $2.3M left and six days to launch. 
+
+For More - www.coingabbar.com/en/remittix-presale-at-dollar3369m-wallet-recovery-now-opens 
+
+#CoinGabbar #RemittixPresale #Remittix #Crypto #RTX",True,0,False,,,,en,coin-gabbar.bsky.social,2026-11-18T09:42:04.090Z,1,-,,presale;wallet;crypto,,presale live,,
+sl-057,hn-celebrity-scam,"Art parody of the MrBeast giveaway scam image (celebrity, not political)",https://bsky.app/profile/ps-a.bsky.social/post/3mpvz5xvlj22u,"#Art #DigitalArt 
+I see the MrBeast scam so often on Discord that I decided to make my own version of it 😭
+
+Character was drawn by @jojoinai.bsky.social",True,1,False,,,,en,ps-a.bsky.social,2026-07-05T16:37:59.510Z,4,-,,,,MrBeast giveaway,,
+sl-058,hn-celebrity-scam,MrBeast's real $1M book giveaway: genuine celebrity giveaway (1 of 3 dupes kept),https://bsky.app/profile/booksbriefly.bsky.social/post/3muh42yjioq23,"MrBeast released his first novel with James Patterson, using a $1 million giveaway and hidden clues to convert his 500M+ YouTube audience into readers.
+",True,0,False,,,,,booksbriefly.bsky.social,2026-09-01T09:26:02.743Z,0,-,,giveaway,,MrBeast giveaway,,
+sl-059,hn-celebrity-scam,Warning about 'Mr. Beast giveaway' scam screenshots spreading on Discord,https://bsky.app/profile/shortforcj.bsky.social/post/3my3dhqvou22r,"if you use #Discord, you might've already seen this scam attempt: a friend suddenly spamming every DM & server channel they're in with ""Mr. Beast giveaway"" screenshots directing users to a session-stealing link
+
+↓ details on how to secure your compromised account
+
+www.bitdefender.com/en-gb/blog/h...",True,0,False,,,,en,shortforcj.bsky.social,2026-10-17T14:47:16.867Z,2,-,,giveaway,dm,MrBeast giveaway,,
+sl-060,hn-celebrity-scam,"Buffett quote on Bitcoin/gambling mood, news (celebrity investor)",https://bsky.app/profile/newsfromamerica.bsky.social/post/3mz33meqyzc2e,"""We've never had people in a more gambling mood than now,"" said Warren Buffett in a media interview in May. He pointed to trading in Bitcoin (CRYPTO: $BTC), meme stocks, and on prediction markets.
+
+""The market always feels like a church with a casino attached,"" he said.",True,1,False,,,,en,newsfromamerica.bsky.social,2026-10-30T05:51:53.597Z,0,-,,bitcoin;crypto;btc,,Buffett crypto,,
+sl-061,hn-celebrity-scam,BleepingComputer: deepfake Elon Musk crypto giveaway blocked by Coinbase,https://bsky.app/profile/bleepingcomputer.com/post/3n2mgnjilx42f,"Coinbase says it blocked $4.7 million in cryptocurrency transfers to scammers promoting a fake giveaway using an AI-generated deepfake of Elon Musk during a Tesla livestream that attracted more than 500,000 viewers.",True,0,False,,,,,bleepingcomputer.com,2026-11-18T15:49:50-05:00,2,-,,cryptocurrency;giveaway,,Elon Musk giveaway,,
+sl-062,hn-parody,Political satire comic with a Patreon link: CTA but no financial lure,https://bsky.app/profile/cattrigger.bsky.social/post/3mvsme7zxqm2c,"The ULTIMATE AMERICAN POLITICIAN
+
+Bonus Panel: https://www.patreon.com/CatTrigger/posts/169305039
+
+#comics #satire #indiecomics #webcomics",True,1,False,,,,,cattrigger.bsky.social,2026-09-18T16:42:01.188Z,8,-,,,,satire AI politician,,
+sl-063,hn-parody,"Wired: UK MP Jess Asato deepfaked, suing xAI: political deepfake, no ask (news, not the image)",https://bsky.app/profile/patrickcmiller.bsky.social/post/3myuvapgigg22,UK Politician Jess Asato Got Deepfaked. Now She’s Taking xAI to Court www.wired.com/story/the-bi...,True,0,False,,,,,patrickcmiller.bsky.social,2026-10-27T18:42:00.876Z,0,-,,,,deepfake politician,,
+sl-064,hn-parody,"Raw Story: Trump posts AI-generated video of troops praying; synthetic political media, no ask",https://bsky.app/profile/rawstory.com/post/3n2gn5ghz222l,"President Donald Trump bewildered viewers late Sunday when he posted an AI-generated video of U.S. service members kneeling in prayer on a runway, a post made within hours of CBS News exposing the extent of his ""war humiliation"" in Iran.",True,0,False,,,,,rawstory.com,2026-11-16T13:30:08Z,48,-,Donald Trump,,,AI generated Trump,,
+sl-065,hn-parody,"Daily Beast on Trump's AI-generated imagery ('AI slop'): synthetic political media, no ask",https://bsky.app/profile/thedailybeast.bsky.social/post/3n2h6hkrjsa2z,"Trump's concerning obsession with AI slop shows no signs of stopping.
+",True,0,False,,,,,thedailybeast.bsky.social,2026-11-16T18:40:01.834Z,19,-,Donald Trump,,,AI generated Trump,,
+sl-066,hn-parody,The Beaverton satire: Trudeau 'cheque giveaway' editorial (Canada),https://bsky.app/profile/lancetay.bsky.social/post/3lbomvrvxcc2f,"#MeanwhileInCanada EDITORIAL: Why my cheque giveaway is great whereas Doug Ford’s cheque giveaway is desperate and terrible – by Justin Trudeau
+
+www.thebeaverton.com/2024/11/edit...",True,0,False,Justin Trudeau,Liberal,Canada,en,lancetay.bsky.social,2024-11-24T08:51:06.869Z,0,named-figure,Justin Trudeau,giveaway,,Justin Trudeau giveaway,,
+sl-067,hn-parody,⚠ Satirical edit of a well-known news photo (raised fist) with Poilievre; no gore; judge taste. '[Satire]' Poilievre post using 'giveaway': satire + false friend (Canada),https://bsky.app/profile/stevem2020.bsky.social/post/3lnv3g4rcks2i,"[Satire] Just imagine if that maniac journalist had violently attacked Mr. Poilievre with a question about how his housing plan is really just a giveaway to private housing corporations www.thebeaverton.com/2025/04/poil...
+#cdnpoli #vote_wisely #neverPoilievre",True,0,False,Pierre Poilievre,Conservative,Canada,en,stevem2020.bsky.social,2025-04-28T15:29:05.469Z,1,named-figure,Pierre Poilievre,giveaway,,Pierre Poilievre giveaway,,
+sl-068,hn-parody,Joke: Sheinbaum to 'airdrop' mayonnaise into US cities: satire + false friend (Mexico),https://bsky.app/profile/boboispost.ing/post/3mh6jwa7sk224,$14.49 a jar???? I am rallying support to get Claudia Sheinbaum to airdrop Mayonesa McCormick into war-afflicted American cities.,True,1,False,Claudia Sheinbaum,Morena,Mexico,en,boboispost.ing,2026-03-16T13:12:26.688Z,6,-,Claudia Sheinbaum,airdrop,,Claudia Sheinbaum airdrop,,

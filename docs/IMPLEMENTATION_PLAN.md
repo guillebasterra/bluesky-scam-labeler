@@ -270,6 +270,14 @@ Rows seen during development (the 5 seed rows) are `dev`.
   category, blank review columns). **Nothing is added to `data.csv` automatically**: reviewers pick rows, set the
   category, add them, then run `python -m scripts.assign_splits`. First pull: 1157 candidates (771 with an image)
   across 13 countries; as A2 found, real in-scope positives are essentially absent.
+- **Shortlist → data.csv:** `data/shortlist.csv` holds 68 hand-picked candidates stratified to the real-post gaps
+  (23 political crypto news incl. 2 video-only, 20 political neutral with 10 "false friends" like aid *airdrops* and
+  tax *giveaways*, 10 crypto promos, 5 celebrity, 7 parody, 3 text-only), with a one-line reason each; 30 are flagged
+  by text-only Stage 1, 10 cover AR/SV/BR. Screened for harmful content, private individuals' personal info (one
+  dropped: image of a hospitalized minor) and near-duplicates (incl. a handle-vs-DID duplicate of `real-003`); images
+  checked on contact sheets. One candidate was already deleted before review. Reviewers mark `review_decision`
+  (accept/reject, may edit `category`), then `python -m scripts.add_reviewed_candidates` adds accepted rows as
+  `real-NNN`, snapshots each post immediately, assigns splits and re-exports the harness URL list.
 - **Synthetic posts:** `scripts/synthetic_specs.py` (deterministic) → `python -m scripts.make_sample_images` (renders
   with `scripts/image_templates.py` around public-domain portraits from `scripts/portraits.py`; sources in
   `data/images/SOURCES.md`) → `python -m scripts.add_synthetic_rows` (idempotent; keeps split and labels). 45 positives
