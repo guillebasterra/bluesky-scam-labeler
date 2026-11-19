@@ -1,0 +1,69 @@
+{
+  "format": 1,
+  "source_id": "real-076",
+  "url": "https://bsky.app/profile/lalegault.bsky.social/post/3lnlmav5crs2i",
+  "author_handle": "lalegault.bsky.social",
+  "fetched_at": "2026-11-19T05:27:20+00:00",
+  "text": "Conservative resources are being poured into Fanjoy’s riding because he may beat Poilievre.  Please help by donating or volunteering: #cdnpoli\n\nsecure.liberal.ca/eda?utm_sour...",
+  "facets": [
+    {
+      "features": [
+        {
+          "tag": "cdnpoli",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 144,
+        "byteStart": 136,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "uri": "https://secure.liberal.ca/eda?utm_source=secure.liberal.ca--victoryfund&utm_medium=donation-switch&utm_content=make-this-one-time-gift&eda=35020&utmvoid_source=liberal.ca&utmvoid_medium=riding-page-header",
+          "$type": "app.bsky.richtext.facet#link"
+        }
+      ],
+      "index": {
+        "byteEnd": 179,
+        "byteStart": 146,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    }
+  ],
+  "links": [
+    "https://secure.liberal.ca/eda?utm_source=secure.liberal.ca--victoryfund&utm_medium=donation-switch&utm_content=make-this-one-time-gift&eda=35020&utmvoid_source=liberal.ca&utmvoid_medium=riding-page-header"
+  ],
+  "embedded_texts": [
+    "Riding",
+    "The Liberal Party of Canada is 100% funded by grassroots donors like you. Donate now to ensure we can elect a Liberal Member of Parliament from your community.",
+    "Bruce can win this, but we need your help: Sign up to volunteer at the link in our bio. Together we can stop Pierre Poilievre and turn Carleton red.\n\n#FanjoyVsPoilievre"
+  ],
+  "has_video": false,
+  "images": [
+    {
+      "file": "image_1.jpg",
+      "alt": "",
+      "sha256": "8c8e346f188804504cf8f8565086d1e537f3ffa8c0ffd7bc7f72ec4dfc6fa30c"
+    },
+    {
+      "file": "image_2.jpg",
+      "alt": "",
+      "sha256": "c1dc80f5523ecdbb4273e526c26f4b74ab011a22332d8d68479258d43997954f"
+    },
+    {
+      "file": "image_3.jpg",
+      "alt": "",
+      "sha256": "278f4acd3c159b0ccec2162e29a31fdc2549d6876690094358bd1069e1d577c9"
+    },
+    {
+      "file": "image_4.jpg",
+      "alt": "",
+      "sha256": "203b822cd54a643d555a22ded4bf3b1763a74cadce885a978a74805135c4625f"
+    }
+  ]
+}

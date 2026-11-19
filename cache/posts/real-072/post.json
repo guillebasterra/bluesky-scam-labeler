@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "source_id": "real-072",
+  "url": "https://bsky.app/profile/dao1donna.bsky.social/post/3mzc7myjxzk2g",
+  "author_handle": "dao1donna.bsky.social",
+  "fetched_at": "2026-11-19T05:27:13+00:00",
+  "text": "Please help give Josh a boost as he fights for all of us joining the U.S. Senate in Iowa…👏 All donations add up helping candidates get over the finish line 🙏. \nJoin me in supporting Josh Turek via @actblue secure.actblue.com/donate/bs_we...",
+  "facets": [
+    {
+      "features": [
+        {
+          "uri": "https://secure.actblue.com/donate/bs_web_tur_0825?abt=twitter&refcode2=ab_thanks_social_",
+          "$type": "app.bsky.richtext.facet#link"
+        }
+      ],
+      "index": {
+        "byteEnd": 248,
+        "byteStart": 214,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    }
+  ],
+  "links": [
+    "https://secure.actblue.com/donate/bs_web_tur_0825?abt=twitter&refcode2=ab_thanks_social_",
+    "https://secure.actblue.com/donate/bs_web_tur_0825?abt=twitter&refcode2=ab_thanks_social_twitter"
+  ],
+  "embedded_texts": [
+    "Join the Winning Team",
+    "Josh has the grit and determination it’ll take to beat Ashley Hinson. Will you chip in today to help him win Iowa’s U.S. Senate seat?"
+  ],
+  "has_video": false,
+  "images": [
+    {
+      "file": "image_1.jpg",
+      "alt": "",
+      "sha256": "aacad5a260630c12c2f541a606d4aac17186376be2993e546fac0123886b24f9"
+    }
+  ]
+}

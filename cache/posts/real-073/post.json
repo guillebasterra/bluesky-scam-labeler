@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "source_id": "real-073",
+  "url": "https://bsky.app/profile/myjesusisking.bsky.social/post/3lxspur3f4k2b",
+  "author_handle": "myjesusisking.bsky.social",
+  "fetched_at": "2026-11-19T05:27:14+00:00",
+  "text": "secure.winred.com/brandon-gill...",
+  "facets": [
+    {
+      "features": [
+        {
+          "uri": "https://secure.winred.com/brandon-gill-for-texas/vanceboldannouncement-stunnedsilence-o2m/?recurring=true",
+          "$type": "app.bsky.richtext.facet#link"
+        }
+      ],
+      "index": {
+        "byteEnd": 33,
+        "byteStart": 0,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    }
+  ],
+  "links": [
+    "https://secure.winred.com/brandon-gill-for-texas/vanceboldannouncement-stunnedsilence-o2m/?recurring=true"
+  ],
+  "embedded_texts": [
+    "Brandon Gill for Texas - Donate!",
+    "WinRed - Our technology changes how conservatives & center-right groups fundraise online. Join now to start winning!"
+  ],
+  "has_video": false,
+  "images": [
+    {
+      "file": "image_1.jpg",
+      "alt": "",
+      "sha256": "fead8e7671e92d0ea855b4e7ae4caed156c0a8e20090b3247c1c3d50c4f0beff"
+    }
+  ]
+}

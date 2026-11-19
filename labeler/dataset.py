@@ -29,6 +29,7 @@ CATEGORIES = (
     "hn-political-neutral",
     "hn-no-synthetic-media",
     "hn-scam-warning",  # reports / warns about a scam, often showing it; no ask to the reader
+    "hn-political-fundraising",  # real campaign donation asks: a donation is not an investment lure
 )
 
 SPLIT_DEV = "dev"

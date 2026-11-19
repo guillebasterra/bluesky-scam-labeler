@@ -1,0 +1,81 @@
+{
+  "format": 1,
+  "source_id": "real-080",
+  "url": "https://bsky.app/profile/anneb20.bsky.social/post/3lhibwsxpkk2s",
+  "author_handle": "anneb20.bsky.social",
+  "fetched_at": "2026-11-19T05:27:24+00:00",
+  "text": "Here’s to feeling a little less helpless: let’s help unseat the unlikable thug Dutton, aka the Australian Trump, to prevent him from becoming our next Prime Minister \n#auspols #federalelection2025\n#thisisnotamerica\n\nalp.org.au/donate_elect...",
+  "facets": [
+    {
+      "features": [
+        {
+          "tag": "auspols",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 179,
+        "byteStart": 171,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "federalelection2025",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 200,
+        "byteStart": 180,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "thisisnotamerica",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 218,
+        "byteStart": 201,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "uri": "https://alp.org.au/donate_election_fund_dickson?fbclid=IwZXh0bgNhZW0CMTEAAR3NNnoBlq622EMLY-ECRD2OTUYpsgO7P5WWiSKePq988pfzLodW8J9SD5M_aem_O--Vrcf2Fb0DDZ2v4AgHjA",
+          "$type": "app.bsky.richtext.facet#link"
+        }
+      ],
+      "index": {
+        "byteEnd": 246,
+        "byteStart": 220,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    }
+  ],
+  "links": [
+    "https://alp.org.au/donate_election_fund_dickson?fbclid=IwZXh0bgNhZW0CMTEAAR3NNnoBlq622EMLY-ECRD2OTUYpsgO7P5WWiSKePq988pfzLodW8J9SD5M_aem_O--Vrcf2Fb0DDZ2v4AgHjA"
+  ],
+  "embedded_texts": [
+    "Will you donate to the Labor Target Seats Fund?",
+    "Your donation can make a real difference to Australia."
+  ],
+  "has_video": false,
+  "images": [
+    {
+      "file": "image_1.jpg",
+      "alt": "",
+      "sha256": "d9184dc912b1b4ae34cf4ccb2723f8734429405213721f97cf2d4e1e662f01fa"
+    }
+  ]
+}

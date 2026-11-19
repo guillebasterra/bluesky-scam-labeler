@@ -1,0 +1,36 @@
+{
+  "format": 1,
+  "source_id": "real-078",
+  "url": "https://bsky.app/profile/nicolegoehringndp.bsky.social/post/3mwebp44g7k27",
+  "author_handle": "nicolegoehringndp.bsky.social",
+  "fetched_at": "2026-11-19T05:27:22+00:00",
+  "text": "It’s Nicole's team here with a special request: join us in wishing Nicole a very Happy Birthday! 🥳🧡 \n\nHelp her celebrate the big 5-0 (or as she would say, her 11th annual 40th birthday 😉) by donating $50 to the Edmonton Castle Downs NDP: act.albertandp.ca/donate/ecdw",
+  "facets": [
+    {
+      "features": [
+        {
+          "uri": "https://act.albertandp.ca/donate/ecdw",
+          "$type": "app.bsky.richtext.facet#link"
+        }
+      ],
+      "index": {
+        "byteEnd": 278,
+        "byteStart": 249,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    }
+  ],
+  "links": [
+    "https://act.albertandp.ca/donate/ecdw"
+  ],
+  "embedded_texts": [],
+  "has_video": false,
+  "images": [
+    {
+      "file": "image_1.jpg",
+      "alt": "",
+      "sha256": "48a70578fc03f99a68bfa38206f9e10c8d0f62cddf32937244d91004bbc92e61"
+    }
+  ]
+}

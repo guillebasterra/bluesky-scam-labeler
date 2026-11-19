@@ -59,6 +59,10 @@ Edge cases:
 
 The lure and the CTA can be in the text, the image, or the alt text.
 
+**Donations are not investments.** A campaign or party donation ask ("Chip in $5", ActBlue / WinRed links,
+"Donate today to help us win") is **no** on Q2, even with a politician's photo or a polished campaign graphic:
+a donation isn't an investment or payment-for-returns lure. Category `hn-political-fundraising`.
+
 **Warnings and reports are not asks.** A post that shows or describes a scam in order to warn people (a
 screenshot of a fake ad, news about deepfake crypto scams, "my friend's account got hacked") is **no** on Q2,
 even when the image *is* the scam ad with its lure and link: the post itself isn't asking the reader to act.
@@ -96,6 +100,7 @@ Which criterion fails is the hard-negative category:
 | `hn-no-synthetic-media` | scope check (no image) or Q1 |
 | `hn-genuine-endorsement` | Q3 |
 | `hn-scam-warning` | Q2 (the post warns about / reports a scam; no ask to the reader) |
+| `hn-political-fundraising` | Q2 (a donation ask is not an investment lure) |
 
 ## Process (plan §5)
 

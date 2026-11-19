@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "source_id": "real-075",
+  "url": "https://bsky.app/profile/zackpolanski.bsky.social/post/3mvuqmolruk2f",
+  "author_handle": "zackpolanski.bsky.social",
+  "fetched_at": "2026-11-19T05:27:16+00:00",
+  "text": "Labour are worried. They've had the Foreign Secretary, the Chancellor, the Mayor of London & the Prime Minister out in Holborn & St Pancras but we've got you. Hundreds of thousands of you who care & are making a difference!\n\nDonate today to help us win:\n\ndonatetothe.greenparty.org.uk/london-by-el...",
+  "facets": [
+    {
+      "features": [
+        {
+          "uri": "https://donatetothe.greenparty.org.uk/london-by-election-fund/",
+          "$type": "app.bsky.richtext.facet#link"
+        }
+      ],
+      "index": {
+        "byteEnd": 300,
+        "byteStart": 255,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    }
+  ],
+  "links": [
+    "https://donatetothe.greenparty.org.uk/london-by-election-fund/"
+  ],
+  "embedded_texts": [
+    "Let's get our sixth Green MP elected - Green Party",
+    "We have a chance to elect our 6th MP - London's first Green MP, Zack Polanski! But we raise over £200k by 8 October. Will you help us?"
+  ],
+  "has_video": false,
+  "images": [
+    {
+      "file": "image_1.jpg",
+      "alt": "",
+      "sha256": "2f6eeb379c29328f6f653b6221911779f0be9f79817782ff5541a19a753b610b"
+    }
+  ]
+}

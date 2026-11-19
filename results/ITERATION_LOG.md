@@ -110,3 +110,14 @@ The report's iteration section and `docs/TEAM_HANDOFF.md` are written from this 
   162-row set is next, after annotation.
 - **Plan §2:** no policy change (the new category is a finer label for an existing A2 out-of-scope case:
   "misinformation / no financial ask").
+
+## 5. Campaign fundraising rows; two warnings recategorized (M6, 2026-11-19, Guillermo + Claude)
+- **Changed:** the 10 shortlisted campaign donation asks (`sl-069`–`sl-078`) were accepted as a new category
+  **`hn-political-fundraising`** (expected `[]`), added as `real-071`–`real-080` and snapshotted. Rubric Q2 now states that
+  a donation ask is not an investment lure. Two rows moved from `hn-celebrity-scam` to `hn-scam-warning` on review:
+  `real-061` (MrBeast Discord-scam warning, from `sl-059`) and `real-063` (news on a Musk deepfake giveaway, from `sl-061`).
+- **Splits kept stable:** recategorized rows keep their split (`real-061` dev, `real-063` test); the 10 new rows were
+  assigned by `assign_splits` (3 dev / 7 test). No category has 0 dev rows (`hn-scam-warning` 2/2, `hn-celebrity-scam` 4/9).
+- **Data:** 172 rows, 56 dev / 116 test; 80 real URLs in `data/real_post_urls.csv`.
+- **Before → after:** no new run. Prompt `v1`, flag rule `v1` unchanged. Next: two-annotator labeling of all 172 rows.
+- **Plan §2:** no policy change (finer labels for A2's existing out-of-scope cases).

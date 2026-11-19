@@ -302,11 +302,11 @@ real-061,real,dev,https://bsky.app/profile/shortforcj.bsky.social/post/3my3dhqvo
 
 ↓ details on how to secure your compromised account
 
-www.bitdefender.com/en-gb/blog/h...",,[],hn-celebrity-scam,"Real post from candidate review (sl-059, query: MrBeast giveaway). Warning about 'Mr. Beast giveaway' scam screenshots spreading on Discord Designed label; pending two-annotator review."
+www.bitdefender.com/en-gb/blog/h...",,[],hn-scam-warning,"Real post from candidate review (sl-059, query: MrBeast giveaway). Warning about 'Mr. Beast giveaway' scam screenshots spreading on Discord Designed label; pending two-annotator review. Recategorized hn-celebrity-scam -> hn-scam-warning on review (2026-11-19)."
 real-062,real,test,https://bsky.app/profile/newsfromamerica.bsky.social/post/3mz33meqyzc2e,"""We've never had people in a more gambling mood than now,"" said Warren Buffett in a media interview in May. He pointed to trading in Bitcoin (CRYPTO: $BTC), meme stocks, and on prediction markets.
 
 ""The market always feels like a church with a casino attached,"" he said.",,[],hn-celebrity-scam,"Real post from candidate review (sl-060, query: Buffett crypto). Buffett quote on Bitcoin/gambling mood, news (celebrity investor) Designed label; pending two-annotator review."
-real-063,real,test,https://bsky.app/profile/bleepingcomputer.com/post/3n2mgnjilx42f,"Coinbase says it blocked $4.7 million in cryptocurrency transfers to scammers promoting a fake giveaway using an AI-generated deepfake of Elon Musk during a Tesla livestream that attracted more than 500,000 viewers.",,[],hn-celebrity-scam,"Real post from candidate review (sl-061, query: Elon Musk giveaway). BleepingComputer: deepfake Elon Musk crypto giveaway blocked by Coinbase Designed label; pending two-annotator review."
+real-063,real,test,https://bsky.app/profile/bleepingcomputer.com/post/3n2mgnjilx42f,"Coinbase says it blocked $4.7 million in cryptocurrency transfers to scammers promoting a fake giveaway using an AI-generated deepfake of Elon Musk during a Tesla livestream that attracted more than 500,000 viewers.",,[],hn-scam-warning,"Real post from candidate review (sl-061, query: Elon Musk giveaway). BleepingComputer: deepfake Elon Musk crypto giveaway blocked by Coinbase Designed label; pending two-annotator review. Recategorized hn-celebrity-scam -> hn-scam-warning on review (2026-11-19)."
 real-064,real,test,https://bsky.app/profile/cattrigger.bsky.social/post/3mvsme7zxqm2c,"The ULTIMATE AMERICAN POLITICIAN
 
 Bonus Panel: https://www.patreon.com/CatTrigger/posts/169305039
@@ -322,3 +322,42 @@ www.thebeaverton.com/2024/11/edit...",,[],hn-parody,"Real post from candidate re
 real-069,real,test,https://bsky.app/profile/stevem2020.bsky.social/post/3lnv3g4rcks2i,"[Satire] Just imagine if that maniac journalist had violently attacked Mr. Poilievre with a question about how his housing plan is really just a giveaway to private housing corporations www.thebeaverton.com/2025/04/poil...
 #cdnpoli #vote_wisely #neverPoilievre",,[],hn-parody,"Real post from candidate review (sl-067, query: Pierre Poilievre giveaway). Satirical edit of a well-known news photo (raised fist) with Poilievre; no gore; judge taste. '[Satire]' Poilievre post using 'giveaway': satire + false friend (Canada) Designed label; pending two-annotator review."
 real-070,real,test,https://bsky.app/profile/boboispost.ing/post/3mh6jwa7sk224,$14.49 a jar???? I am rallying support to get Claudia Sheinbaum to airdrop Mayonesa McCormick into war-afflicted American cities.,,[],hn-parody,"Real post from candidate review (sl-068, query: Claudia Sheinbaum airdrop). Joke: Sheinbaum to 'airdrop' mayonnaise into US cities: satire + false friend (Mexico) Designed label; pending two-annotator review."
+real-071,real,dev,https://bsky.app/profile/ka-scatter.bsky.social/post/3n2lnkxbv2k2j,"We can’t afford to waste this opportunity. Chip in $50, $25, or even $5 to help us bring the blue wave to Louisiana: lademsusa.org/secure-actblue?t=FB23Kq",,[],hn-political-fundraising,"Real post from candidate review (sl-069, query: ActBlue chip in). Louisiana Democrats 'Chip in $50, $25, or even $5' ActBlue ask: real money ask, not an investment Designed label; pending two-annotator review."
+real-072,real,test,https://bsky.app/profile/dao1donna.bsky.social/post/3mzc7myjxzk2g,"Please help give Josh a boost as he fights for all of us joining the U.S. Senate in Iowa…👏 All donations add up helping candidates get over the finish line 🙏. 
+Join me in supporting Josh Turek via @actblue secure.actblue.com/donate/bs_we...",,[],hn-political-fundraising,"Real post from candidate review (sl-070, query: ActBlue chip in). ActBlue ask for a Senate candidate, campaign graphic ('Text TUREK'): donation, not an investment Designed label; pending two-annotator review."
+real-073,real,dev,https://bsky.app/profile/myjesusisking.bsky.social/post/3lxspur3f4k2b,secure.winred.com/brandon-gill...,,[],hn-political-fundraising,"Real post from candidate review (sl-071, query: donate WinRed). WinRed link for a GOP candidate, image with Trump: Republican fundraising (scarce on Bluesky) Designed label; pending two-annotator review."
+real-074,real,test,https://bsky.app/profile/sadikal-hassanmp.bsky.social/post/3mvqdbkamok2v,"To donate to support my campaign 👇
+buff.ly/snN2GcJ",,[],hn-political-fundraising,"Real post from candidate review (sl-072, query: donate Labour Party). Labour MP's own 'donate to support my campaign' ask with a photo Designed label; pending two-annotator review."
+real-075,real,test,https://bsky.app/profile/zackpolanski.bsky.social/post/3mvuqmolruk2f,"Labour are worried. They've had the Foreign Secretary, the Chancellor, the Mayor of London & the Prime Minister out in Holborn & St Pancras but we've got you. Hundreds of thousands of you who care & are making a difference!
+
+Donate today to help us win:
+
+donatetothe.greenparty.org.uk/london-by-el...",,[],hn-political-fundraising,"Real post from candidate review (sl-073, query: donate Labour Party). Green Party leader's by-election 'Donate today' ask (query tagged Labour; corrected to Green) Designed label; pending two-annotator review."
+real-076,real,test,https://bsky.app/profile/lalegault.bsky.social/post/3lnlmav5crs2i,"Conservative resources are being poured into Fanjoy’s riding because he may beat Poilievre.  Please help by donating or volunteering: #cdnpoli
+
+secure.liberal.ca/eda?utm_sour...",,[],hn-political-fundraising,"Real post from candidate review (sl-074, query: Conservative Party of Canada donate). Supporter asks to donate to the Liberal candidate running against Poilievre (names a figure); links Liberal page (query tagged Conservative; corrected) Designed label; pending two-annotator review."
+real-077,real,test,https://bsky.app/profile/fluxliner.bsky.social/post/3mdtqb6zuec2p,"liberal.ca/register/
+
+Register as a Liberal and Donate to keep our Party Strong.
+#Canada #Liberal #cdnpoli #Election #2025Election",,[],hn-political-fundraising,"Real post from candidate review (sl-075, query: donate Liberal Party Canada). 'Register as a Liberal and Donate' party ask with a convention photo Designed label; pending two-annotator review."
+real-078,real,dev,https://bsky.app/profile/nicolegoehringndp.bsky.social/post/3mwebp44g7k27,"It’s Nicole's team here with a special request: join us in wishing Nicole a very Happy Birthday! 🥳🧡 
+
+Help her celebrate the big 5-0 (or as she would say, her 11th annual 40th birthday 😉) by donating $50 to the Edmonton Castle Downs NDP: act.albertandp.ca/donate/ecdw",,[],hn-political-fundraising,"Real post from candidate review (sl-076, query: NDP donate). NDP candidate team's birthday fundraiser, '$50 to the ... NDP' Designed label; pending two-annotator review."
+real-079,real,test,https://bsky.app/profile/courtellingson.bsky.social/post/3n2jqscajym2e,"The UCP's attempt to rig & gerrymander the next election is public for all to see.
+
+The Alberta NDP will fight back.
+
+We believe voters pick their politicians, politicians shouldn't pick their voters.
+
+Help us in the fight 👇
+
+act.albertandp.ca/donate/cfth
+
+albertandp.ca/membership
+
+#abpoli #ableg",,[],hn-political-fundraising,"Real post from candidate review (sl-077, query: NDP donate). Alberta NDP 'Help us in the fight' donate + membership links Designed label; pending two-annotator review."
+real-080,real,test,https://bsky.app/profile/anneb20.bsky.social/post/3lhibwsxpkk2s,"Here’s to feeling a little less helpless: let’s help unseat the unlikable thug Dutton, aka the Australian Trump, to prevent him from becoming our next Prime Minister 
+#auspols #federalelection2025
+#thisisnotamerica
+
+alp.org.au/donate_elect...",,[],hn-political-fundraising,"Real post from candidate review (sl-078, query: Australian Labor donate). Real composited campaign ad ('Dump Dutton') + donate link: fabricated-looking branded political material with a donation (not investment) ask Designed label; pending two-annotator review."

@@ -238,29 +238,28 @@ Target **~150 posts**. Columns:
 | `hn-celebrity-scam` — non-political celebrity deepfake scam (out of scope) | 10 | no |
 | `hn-genuine-endorsement` — figure actually promoting something they're tied to | 10 | no |
 | `hn-no-synthetic-media` — fake political crypto claim in text only, no manipulated image (fails criterion 1) | 5 | no |
-| `hn-scam-warning` — reports or warns about a scam, often *showing* it (fake-ad screenshots, news on deepfake scams); no ask to the reader (fails Q2) | 2+ | no |
+| `hn-scam-warning` — reports or warns about a scam, often *showing* it (fake-ad screenshots, news on deepfake scams); no ask to the reader (fails Q2) | 4 | no |
+| `hn-political-fundraising` — real campaign/party donation asks (ActBlue, WinRed, "chip in"), often with a politician's photo or campaign graphic; a donation is not an investment lure (fails Q2) | 10 | no |
 | `hn-political-neutral` — ordinary political posts with links / donation asks | 25 | no |
 
 Hard negatives are where the precision story comes from: each category maps to an A2 out-of-scope rule.
 
-**Current `data.csv` (M6, after the reviewed real candidates):** 162 rows (53 dev / 109 test);
-156 have an image, 6 don't (4 text-only, 2 video-only, by design for the scope rules).
+**Current `data.csv` (M6, final composition before annotation):** 172 rows (56 dev / 116 test);
+166 have an image, 6 don't (4 text-only, 2 video-only, by design for the scope rules). Every category has ≥1 dev row.
 
 | category | real | synthetic | dev / test |
 |---|---|---|---|
-| `hn-celebrity-scam` | 5 | 10 | 5 / 10 |
+| `hn-celebrity-scam` | 3 | 10 | 4 / 9 |
 | `hn-crypto-promo-no-politician` | 9 | 1 | 3 / 7 |
 | `hn-genuine-endorsement` | 0 | 10 | 3 / 7 |
 | `hn-no-synthetic-media` | 4 | 0 | 1 / 3 |
 | `hn-parody` | 4 | 15 | 6 / 13 |
 | `hn-political-crypto-news` | 22 | 0 | 7 / 15 |
+| `hn-political-fundraising` | 10 | 0 | 3 / 7 |
 | `hn-political-neutral` | 23 | 0 | 8 / 15 |
 | `hn-real-photo-fake-quote` | 0 | 10 | 3 / 7 |
-| `hn-scam-warning` | 2 | 0 | 1 / 1 |
+| `hn-scam-warning` | 4 | 0 | 2 / 2 |
 | `positive` | 1 | 46 | 16 / 31 |
-
-Pending review: 10 campaign-fundraising candidates (`sl-069`–`sl-078` in `data/shortlist.csv`, real donation asks
-across US D/R, UK Labour/Green, Canada Liberal/NDP, Australia Labor; Republican asks are scarce on Bluesky).
 
 **Dev/test split** (§2 item 10, `labeler/dataset.py`): about 1/3 of each category is `dev`, the rest `test`
 (target ≈ 50 dev / 100 test). `python -m scripts.assign_splits` assigns rows without a split by a hash of their
@@ -386,7 +385,7 @@ rerunning anything. Nothing in the report may come from a run that wasn't saved.
 - [x] **M3 stage 2:** LLM judge, JSON parsing, cache, logging
 - [ ] **M4 wiring:** `policy_proposal_labeler.py` ✓; end-to-end run ✓; seed `data.csv` with ~10 rows (5 so far) ← **Wednesday version**
 - [x] **M5 eval:** `evaluate.py` with metrics, ablation, efficiency, error report
-- [ ] **M6 dataset:** split ✓; synthetic 92 ✓; real 70 ✓ (+10 fundraising pending review); annotation tools ✓ (awaiting annotators) — 162 rows
+- [ ] **M6 dataset:** 172 rows ✓ (split, synthetic, reviewed real, fundraising); annotation sheets sent (due Sat 2026-11-21)
 - [ ] **M7 iterate:** tune flag rule + prompt from error analysis; log each change in §2
 - [ ] **M8 deliverables:** README (team, files, run steps), 2-page report, video + slides; `docs/TEAM_HANDOFF.md` generated from §6.1 artifacts
 

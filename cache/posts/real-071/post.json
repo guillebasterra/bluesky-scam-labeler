@@ -1,0 +1,36 @@
+{
+  "format": 1,
+  "source_id": "real-071",
+  "url": "https://bsky.app/profile/ka-scatter.bsky.social/post/3n2lnkxbv2k2j",
+  "author_handle": "ka-scatter.bsky.social",
+  "fetched_at": "2026-11-19T05:27:12+00:00",
+  "text": "We can’t afford to waste this opportunity. Chip in $50, $25, or even $5 to help us bring the blue wave to Louisiana: lademsusa.org/secure-actblue?t=FB23Kq",
+  "facets": [
+    {
+      "features": [
+        {
+          "uri": "https://lademsusa.org/secure-actblue?t=FB23Kq",
+          "$type": "app.bsky.richtext.facet#link"
+        }
+      ],
+      "index": {
+        "byteEnd": 156,
+        "byteStart": 119,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    }
+  ],
+  "links": [
+    "https://lademsusa.org/secure-actblue?t=FB23Kq"
+  ],
+  "embedded_texts": [],
+  "has_video": false,
+  "images": [
+    {
+      "file": "image_1.jpg",
+      "alt": "",
+      "sha256": "744e6907a5f7b7e0134478769900703a847da6dd789e259bd8771080533e62e0"
+    }
+  ]
+}

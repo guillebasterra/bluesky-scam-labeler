@@ -1,0 +1,79 @@
+{
+  "format": 1,
+  "source_id": "real-079",
+  "url": "https://bsky.app/profile/courtellingson.bsky.social/post/3n2jqscajym2e",
+  "author_handle": "courtellingson.bsky.social",
+  "fetched_at": "2026-11-19T05:27:23+00:00",
+  "text": "The UCP's attempt to rig & gerrymander the next election is public for all to see.\n\nThe Alberta NDP will fight back.\n\nWe believe voters pick their politicians, politicians shouldn't pick their voters.\n\nHelp us in the fight 👇\n\nact.albertandp.ca/donate/cfth\n\nalbertandp.ca/membership\n\n#abpoli #ableg",
+  "facets": [
+    {
+      "features": [
+        {
+          "uri": "https://act.albertandp.ca/donate/cfth",
+          "$type": "app.bsky.richtext.facet#link"
+        }
+      ],
+      "index": {
+        "byteEnd": 258,
+        "byteStart": 229,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "uri": "https://albertandp.ca/membership",
+          "$type": "app.bsky.richtext.facet#link"
+        }
+      ],
+      "index": {
+        "byteEnd": 284,
+        "byteStart": 260,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "abpoli",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 293,
+        "byteStart": 286,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "ableg",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 300,
+        "byteStart": 294,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    }
+  ],
+  "links": [
+    "https://act.albertandp.ca/donate/cfth",
+    "https://albertandp.ca/membership"
+  ],
+  "embedded_texts": [],
+  "has_video": false,
+  "images": [
+    {
+      "file": "image_1.jpg",
+      "alt": "",
+      "sha256": "6f756cca18a6a6232cbe36e9eed8ce3ce9fd35eb889ebd1291c9c4d481476dd7"
+    }
+  ]
+}

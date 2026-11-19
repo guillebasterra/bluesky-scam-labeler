@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "source_id": "real-074",
+  "url": "https://bsky.app/profile/sadikal-hassanmp.bsky.social/post/3mvqdbkamok2v",
+  "author_handle": "sadikal-hassanmp.bsky.social",
+  "fetched_at": "2026-11-19T05:27:15+00:00",
+  "text": "To donate to support my campaign 👇\nbuff.ly/snN2GcJ",
+  "facets": [
+    {
+      "features": [
+        {
+          "uri": "https://buff.ly/snN2GcJ",
+          "$type": "app.bsky.richtext.facet#link"
+        }
+      ],
+      "index": {
+        "byteEnd": 53,
+        "byteStart": 38,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    }
+  ],
+  "links": [
+    "https://buff.ly/snN2GcJ"
+  ],
+  "embedded_texts": [
+    "Donate to your local Labour Party",
+    "Let's bring back hope. Donate to your local party's campaign fund today."
+  ],
+  "has_video": false,
+  "images": [
+    {
+      "file": "image_1.jpg",
+      "alt": "",
+      "sha256": "4f173b7717d0c12b5e639751733a8fa2874fd20dd2e05bcb0d4f643ddd4d50dc"
+    }
+  ]
+}

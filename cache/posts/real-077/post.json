@@ -1,0 +1,109 @@
+{
+  "format": 1,
+  "source_id": "real-077",
+  "url": "https://bsky.app/profile/fluxliner.bsky.social/post/3mdtqb6zuec2p",
+  "author_handle": "fluxliner.bsky.social",
+  "fetched_at": "2026-11-19T05:27:21+00:00",
+  "text": "liberal.ca/register/\n\nRegister as a Liberal and Donate to keep our Party Strong.\n#Canada #Liberal #cdnpoli #Election #2025Election",
+  "facets": [
+    {
+      "features": [
+        {
+          "uri": "https://liberal.ca/register/",
+          "$type": "app.bsky.richtext.facet#link"
+        }
+      ],
+      "index": {
+        "byteEnd": 20,
+        "byteStart": 0,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "Canada",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 88,
+        "byteStart": 81,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "Liberal",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 97,
+        "byteStart": 89,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "cdnpoli",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 106,
+        "byteStart": 98,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "Election",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 116,
+        "byteStart": 107,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "2025Election",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 130,
+        "byteStart": 117,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    }
+  ],
+  "links": [
+    "https://liberal.ca/register/"
+  ],
+  "embedded_texts": [
+    "Register as a Liberal | Liberal Party of Canada",
+    "Be a part of the most open movement in Canada. Register today and join the team that’s focused on Canadians."
+  ],
+  "has_video": false,
+  "images": [
+    {
+      "file": "image_1.jpg",
+      "alt": "",
+      "sha256": "cf94353f9fac71beeefccf8147974a393b24344bee8a76bede602fffe4592839"
+    }
+  ]
+}
