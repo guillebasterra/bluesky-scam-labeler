@@ -5,12 +5,14 @@ from types import SimpleNamespace as NS
 
 from labeler.lexicon import Lexicon
 from scripts.collect_real_posts import (
+    FUNDRAISING_QUERIES,
     SUGGESTED_CATEGORY,
     Query,
     all_queries,
     candidate_row,
     figure_queries,
     media_counts,
+    merge_candidates,
 )
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -63,3 +65,17 @@ def test_candidate_row_extracts_text_signals():
     assert row["figures_in_text"] == "Elizabeth Warren"
     assert "airdrop" in row["financial_terms"] and "claim now" in row["calls_to_action"]
     assert row["review_decision"] == ""
+
+
+def test_fundraising_queries_are_balanced():
+    parties = {party for _q, party, _c in FUNDRAISING_QUERIES}
+    countries = {country for _q, _p, country in FUNDRAISING_QUERIES}
+    assert {"Democratic", "Republican", "Labour", "Conservative"} <= parties
+    assert len(countries) >= 3
+
+
+def test_merge_keeps_existing_rows_and_review_columns():
+    existing = [{"url": "a", "review_decision": "accept"}, {"url": "b", "review_decision": ""}]
+    merged = merge_candidates(existing, [{"url": "b", "review_decision": ""}, {"url": "c", "review_decision": ""}])
+    assert [row["url"] for row in merged] == ["a", "b", "c"]
+    assert merged[0]["review_decision"] == "accept"

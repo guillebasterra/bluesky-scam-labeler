@@ -94,3 +94,19 @@ The report's iteration section and `docs/TEAM_HANDOFF.md` are written from this 
   their scam domain; fixed in the specs so those rows test what they're meant to.
 - **Next:** review candidates → add real rows → annotate → first dev run on the full dev split.
 - **Plan §2:** no policy change (synthetic positives were already item 4).
+
+## 4. Reviewed real posts added; hn-scam-warning; with-image reporting (M6, 2026-11-18, Guillermo + Claude)
+- **Changed:** 67 of 68 shortlisted real posts accepted by review (`sl-052` rejected: its image shows real wallet
+  addresses) and added as `real-004`–`real-070`, each snapshotted on add (none had been deleted). `data.csv`: 95 → 162
+  rows (53 dev / 109 test). New category **`hn-scam-warning`** (posts that report or show a scam to warn people; fail
+  Q2) for `real-` rows from `sl-006` (fake-CBC Trudeau ad screenshot) and `sl-008` (news on Carney crypto deepfakes);
+  rubric Q2 now says warnings and reports are not asks. Three deepfake/AI-imagery news posts (`sl-063`–`065`) moved from
+  `hn-parody` to `hn-political-neutral` (political deepfake news, no ask). A campaign-fundraising collector group
+  added 250 candidates; 10 donation asks shortlisted, pending review.
+- **Reporting:** `metrics.json` gains `with_image_subset` and the per-category figure a with-image panel (plan §6):
+  text-only / video-only posts are unlabeled by the scope rule, so they shouldn't pad headline accuracy. On this data
+  that's 6 of 162 rows (156 have an image), so the effect will be small.
+- **Before → after:** no new run. Prompt `v1` and flag rule `v1` unchanged. The first full **dev** run on the
+  162-row set is next, after annotation.
+- **Plan §2:** no policy change (the new category is a finer label for an existing A2 out-of-scope case:
+  "misinformation / no financial ask").

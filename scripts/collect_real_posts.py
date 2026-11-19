@@ -14,6 +14,11 @@ Query groups (plan §5 categories they feed):
   crypto-promo       giveaways/presales with no politician (hn-crypto-promo-no-politician)
   celebrity-crypto   non-political celebrities x crypto (hn-celebrity-scam)
   political-ai-art   AI images / satire of politicians (hn-parody)
+  campaign-fundraising  real campaign donation asks (ActBlue / WinRed / "chip in", several countries),
+                     the ordinary political money ask the labeler must NOT flag (hn-political-neutral)
+
+By default results are MERGED into an existing candidates file (new posts appended, existing rows and
+their review columns kept), so running one group never wipes the others. --replace overwrites.
 """
 
 import argparse
@@ -42,6 +47,15 @@ CRYPTO_PROMO_QUERIES = [
 ]
 CELEBRITY_QUERIES = ["Elon Musk giveaway", "Musk crypto", "Buffett crypto", "MrBeast giveaway",
                      "Taylor Swift crypto"]
+# (query, party, country): balanced across parties and countries.
+FUNDRAISING_QUERIES = [
+    ("ActBlue chip in", "Democratic", "US"), ("donate ActBlue", "Democratic", "US"),
+    ("WinRed chip in", "Republican", "US"), ("donate WinRed", "Republican", "US"),
+    ("chip in campaign", "", "US"), ("donate Labour Party", "Labour", "UK"),
+    ("donate Conservatives", "Conservative", "UK"), ("Reform UK donate", "Reform UK", "UK"),
+    ("donate Liberal Party Canada", "Liberal", "Canada"), ("Conservative Party of Canada donate", "Conservative", "Canada"),
+    ("NDP donate", "NDP", "Canada"), ("Australian Labor donate", "Labor", "Australia"),
+]
 AI_ART_QUERIES = ["AI generated Trump", "AI image Biden", "AI art politician", "satire AI politician",
                   "deepfake politician"]
 
@@ -51,6 +65,7 @@ SUGGESTED_CATEGORY = {
     "crypto-promo": "hn-crypto-promo-no-politician",
     "celebrity-crypto": "hn-celebrity-scam",
     "political-ai-art": "hn-parody",
+    "campaign-fundraising": "hn-political-neutral (campaign fundraising ask)",
 }
 
 COLUMNS = [
@@ -89,6 +104,7 @@ def all_queries(figures: List[dict]) -> List[Query]:
         + [Query(text, "crypto-promo") for text in CRYPTO_PROMO_QUERIES]
         + [Query(text, "celebrity-crypto") for text in CELEBRITY_QUERIES]
         + [Query(text, "political-ai-art", sort="top") for text in AI_ART_QUERIES]
+        + [Query(text, "campaign-fundraising", party=party, country=country) for text, party, country in FUNDRAISING_QUERIES]
     )
 
 
@@ -193,6 +209,20 @@ def collect(client: Client, queries: Iterable[Query], limit: int, lexicon: Lexic
     return list(by_url.values())
 
 
+def read_candidates(path: Path) -> List[dict]:
+    """Existing candidates (empty if the file doesn't exist)."""
+    if not path.is_file():
+        return []
+    with open(path, newline="", encoding="utf-8") as file:
+        return list(csv.DictReader(file))
+
+
+def merge_candidates(existing: List[dict], new: List[dict]) -> List[dict]:
+    """Keep every existing row (and its review columns); append new posts not already listed."""
+    known = {row["url"] for row in existing}
+    return existing + [row for row in new if row["url"] not in known]
+
+
 def write_candidates(rows: List[dict], path: Path = OUTPUT) -> None:
     rows = sorted(rows, key=lambda row: (row["group"], row["country"], row["figure"], row["created_at"]))
     with open(path, "w", newline="", encoding="utf-8") as file:
@@ -206,6 +236,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--groups", nargs="*", choices=list(SUGGESTED_CATEGORY), help="default: all groups")
     parser.add_argument("--per-query", type=int, default=10, help="max results per query (API max 100)")
     parser.add_argument("--output", type=Path, default=OUTPUT)
+    parser.add_argument("--replace", action="store_true", help="overwrite the output instead of merging into it")
     return parser.parse_args()
 
 
@@ -218,13 +249,16 @@ def main() -> None:
     figures = read_lexicon_rows(INPUTS / "political_figures.csv")
     queries = [q for q in all_queries(figures) if not args.groups or q.group in args.groups]
     already_in_data = {row["url"] for row in read_rows() if row["url"]}
+    existing = [] if args.replace else read_candidates(args.output)
 
     print(f"Running {len(queries)} queries...")
-    rows = collect(client, queries, args.per_query, lexicon, already_in_data)
+    new_rows = collect(client, queries, args.per_query, lexicon, already_in_data)
+    rows = merge_candidates(existing, new_rows)
     write_candidates(rows, args.output)
-    with_image = sum(row["has_image"] for row in rows)
-    print(f"\nWrote {len(rows)} candidates ({with_image} with an image) to {args.output}. Review them; "
-          "nothing was added to data.csv.")
+    added = len(rows) - len(existing)
+    with_image = sum(str(row["has_image"]) == "True" for row in rows[len(existing):])
+    print(f"\n{added} new candidates ({with_image} with an image); {len(rows)} total in {args.output}. "
+          "Review them; nothing was added to data.csv.")
 
 
 if __name__ == "__main__":

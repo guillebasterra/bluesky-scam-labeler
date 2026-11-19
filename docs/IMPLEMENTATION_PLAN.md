@@ -238,25 +238,29 @@ Target **~150 posts**. Columns:
 | `hn-celebrity-scam` — non-political celebrity deepfake scam (out of scope) | 10 | no |
 | `hn-genuine-endorsement` — figure actually promoting something they're tied to | 10 | no |
 | `hn-no-synthetic-media` — fake political crypto claim in text only, no manipulated image (fails criterion 1) | 5 | no |
+| `hn-scam-warning` — reports or warns about a scam, often *showing* it (fake-ad screenshots, news on deepfake scams); no ask to the reader (fails Q2) | 2+ | no |
 | `hn-political-neutral` — ordinary political posts with links / donation asks | 25 | no |
 
 Hard negatives are where the precision story comes from: each category maps to an A2 out-of-scope rule.
 
-**Current `data.csv` (M6, before adding reviewed real candidates):** 95 rows.
+**Current `data.csv` (M6, after the reviewed real candidates):** 162 rows (53 dev / 109 test);
+156 have an image, 6 don't (4 text-only, 2 video-only, by design for the scope rules).
 
 | category | real | synthetic | dev / test |
 |---|---|---|---|
-| `hn-celebrity-scam` | 0 | 10 | 3 / 7 |
-| `hn-crypto-promo-no-politician` | 0 | 1 | 1 / 0 |
+| `hn-celebrity-scam` | 5 | 10 | 5 / 10 |
+| `hn-crypto-promo-no-politician` | 9 | 1 | 3 / 7 |
 | `hn-genuine-endorsement` | 0 | 10 | 3 / 7 |
-| `hn-no-synthetic-media` | 1 | 0 | 1 / 0 |
-| `hn-parody` | 0 | 15 | 5 / 10 |
-| `hn-political-crypto-news` | 1 | 0 | 1 / 0 |
+| `hn-no-synthetic-media` | 4 | 0 | 1 / 3 |
+| `hn-parody` | 4 | 15 | 6 / 13 |
+| `hn-political-crypto-news` | 22 | 0 | 7 / 15 |
+| `hn-political-neutral` | 23 | 0 | 8 / 15 |
 | `hn-real-photo-fake-quote` | 0 | 10 | 3 / 7 |
+| `hn-scam-warning` | 2 | 0 | 1 / 1 |
 | `positive` | 1 | 46 | 16 / 31 |
 
-Still to fill from reviewed real candidates: `hn-political-crypto-news`, `hn-crypto-promo-no-politician`,
-`hn-political-neutral`, `hn-no-synthetic-media` (and real `hn-parody` / `hn-celebrity-scam` where good ones exist).
+Pending review: 10 campaign-fundraising candidates (`sl-069`–`sl-078` in `data/shortlist.csv`, real donation asks
+across US D/R, UK Labour/Green, Canada Liberal/NDP, Australia Labor; Republican asks are scarce on Bluesky).
 
 **Dev/test split** (§2 item 10, `labeler/dataset.py`): about 1/3 of each category is `dev`, the rest `test`
 (target ≈ 50 dev / 100 test). `python -m scripts.assign_splits` assigns rows without a split by a hash of their
@@ -305,6 +309,12 @@ pre-adjudication agreement (Cohen's κ).
 - **Classification:** confusion matrix, accuracy, precision, recall, F1; per-category breakdown
   (which hard-negative types cause false positives).
 - **Ablation:** stage 1 only (`--no-llm`) vs full pipeline. This shows what the LLM adds.
+- **With-image subset.** Posts with no image (text-only, video-only) are always unlabeled by the scope rule
+  (§2 items 7–8), so they are trivially correct hard negatives that inflate overall accuracy and specificity.
+  `metrics.json` therefore also reports `with_image_subset` (overall, per category, Stage-1-only ablation,
+  and the count/outcomes of posts *without* an image), and the per-category figure has a second panel for it.
+  The report should quote precision/recall/FP rates **on the with-image subset** as the headline for "where
+  Stage 2 actually runs", alongside the overall numbers.
 - **Efficiency:** per-post latency (stage 1 vs stage 2), share of posts reaching stage 2, peak memory
   (`tracemalloc`), API calls + tokens per post, estimated $ per 1M posts at paid-tier rates (for the scale discussion).
 - **Error report:** `results/errors.csv` with signals fired + LLM rationale for every FP/FN.
@@ -376,7 +386,7 @@ rerunning anything. Nothing in the report may come from a run that wasn't saved.
 - [x] **M3 stage 2:** LLM judge, JSON parsing, cache, logging
 - [ ] **M4 wiring:** `policy_proposal_labeler.py` ✓; end-to-end run ✓; seed `data.csv` with ~10 rows (5 so far) ← **Wednesday version**
 - [x] **M5 eval:** `evaluate.py` with metrics, ablation, efficiency, error report
-- [ ] **M6 dataset:** split ✓; synthetic 92 rows ✓; real candidates collected ✓ (awaiting review); annotation tools ✓ (awaiting annotators)
+- [ ] **M6 dataset:** split ✓; synthetic 92 ✓; real 70 ✓ (+10 fundraising pending review); annotation tools ✓ (awaiting annotators) — 162 rows
 - [ ] **M7 iterate:** tune flag rule + prompt from error analysis; log each change in §2
 - [ ] **M8 deliverables:** README (team, files, run steps), 2-page report, video + slides; `docs/TEAM_HANDOFF.md` generated from §6.1 artifacts
 

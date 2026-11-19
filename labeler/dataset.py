@@ -28,6 +28,7 @@ CATEGORIES = (
     "hn-genuine-endorsement",
     "hn-political-neutral",
     "hn-no-synthetic-media",
+    "hn-scam-warning",  # reports / warns about a scam, often showing it; no ask to the reader
 )
 
 SPLIT_DEV = "dev"

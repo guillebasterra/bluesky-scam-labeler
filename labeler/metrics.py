@@ -183,6 +183,30 @@ def cost_estimate(records: List[dict], rates: dict) -> dict:
     }
 
 
+def has_image(record: dict) -> bool:
+    """True if the loaded post showed at least one image (so Stage 2 could run on it)."""
+    return bool(record.get("n_images"))
+
+
+def with_image_subset(records: List[dict]) -> dict:
+    """Metrics restricted to posts with an image: where Stage 2 actually runs.
+
+    Posts without an image are out of scope by the no-image rule (plan §2 item 7) and are
+    always correctly unlabeled hard negatives, so they inflate overall accuracy; this block
+    shows performance where the decision is non-trivial. `without_image` reports their count.
+    """
+    subset = [record for record in records if has_image(record)]
+    without = [record for record in records if not has_image(record)]
+    with_s1 = [{**record, "s1": stage1_only_outcome(record)} for record in subset]
+    return {
+        "n": len(subset),
+        "overall": summarize(subset),
+        "per_category": grouped(subset, "category"),
+        "ablation_stage1_only": summarize(with_s1, "s1"),
+        "without_image": {"n": len(without), "outcomes": dict(Counter(r["outcome"] for r in without))},
+    }
+
+
 def compute_metrics(records: List[dict], rates: dict, peak_memory_bytes: int) -> dict:
     """Everything metrics.json holds (except run identity, added by the caller)."""
     usable = scored(records)
@@ -198,6 +222,7 @@ def compute_metrics(records: List[dict], rates: dict, peak_memory_bytes: int) ->
             "overall": summarize([{**r, "s1": stage1_only_outcome(r)} for r in usable], "s1"),
             "per_category": grouped([{**r, "s1": stage1_only_outcome(r)} for r in usable], "category", "s1"),
         },
+        "with_image_subset": with_image_subset(usable),
         "funnel": funnel(usable),
         "latency_s": stage_latencies(usable),
         "llm_retry_overhead_s": overhead_summary(usable, "retry_overhead_s"),

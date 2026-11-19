@@ -59,6 +59,11 @@ Edge cases:
 
 The lure and the CTA can be in the text, the image, or the alt text.
 
+**Warnings and reports are not asks.** A post that shows or describes a scam in order to warn people (a
+screenshot of a fake ad, news about deepfake crypto scams, "my friend's account got hacked") is **no** on Q2,
+even when the image *is* the scam ad with its lure and link: the post itself isn't asking the reader to act.
+Category `hn-scam-warning`. If you can't tell whether the poster is warning or promoting, say so in `notes`.
+
 ## Q3. False endorsement
 
 > Is the figure presented as endorsing or backing the offer, when they have **no real connection**
@@ -90,6 +95,7 @@ Which criterion fails is the hard-negative category:
 | `hn-real-photo-fake-quote` | Q1 (no synthetic or composited media) |
 | `hn-no-synthetic-media` | scope check (no image) or Q1 |
 | `hn-genuine-endorsement` | Q3 |
+| `hn-scam-warning` | Q2 (the post warns about / reports a scam; no ask to the reader) |
 
 ## Process (plan §5)
 

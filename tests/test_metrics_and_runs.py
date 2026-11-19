@@ -121,6 +121,24 @@ def test_compute_metrics_end_to_end():
     assert metrics["peak_memory_mb"] == 5.0
 
 
+def test_with_image_subset_excludes_no_image_posts():
+    records = [
+        make_record("p1", "positive", True, True, stage2=make_stage2()),
+        make_record("n1", "hn-parody", False, True, stage2=make_stage2()),
+        make_record("t1", "hn-no-synthetic-media", False, False, skip="no-image"),
+        make_record("t2", "hn-political-neutral", False, False, skip="no-image"),
+    ]
+    for record in records[2:]:
+        record["n_images"] = 0
+    subset = compute_metrics(records, RATES, 0)["with_image_subset"]
+    assert subset["n"] == 2
+    assert subset["overall"]["tn"] == 0 and subset["overall"]["fp"] == 1
+    assert subset["overall"]["accuracy"] == 0.5  # vs 0.75 overall: the trivial TNs are gone
+    assert set(subset["per_category"]) == {"positive", "hn-parody"}
+    assert subset["without_image"] == {"n": 2, "outcomes": {"TN": 2}}
+    assert subset["ablation_stage1_only"]["tp"] == 1
+
+
 def test_cost_counts_tokens_of_cached_judgments_too():
     records = [
         make_record("a", "positive", True, True, stage2=make_stage2(cache_hit=True)),

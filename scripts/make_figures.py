@@ -59,9 +59,11 @@ def subtitle(axis, text: str) -> None:
     axis.text(0, 1.02, text, transform=axis.transAxes, fontsize=8, color=INK_SECONDARY, va="bottom")
 
 
-def save(figure, name: str) -> Path:
+def save(figure, name: str, tight: bool = True) -> Path:
+    """Write a PNG; `tight=False` keeps margins the caller set explicitly."""
     path = FIGURES_DIR / name
-    figure.tight_layout()
+    if tight:
+        figure.tight_layout()
     figure.savefig(path, dpi=DPI)
     plt.close(figure)
     return path
@@ -98,14 +100,13 @@ def confusion_matrix(metrics: dict, run_id: str) -> Path:
     return save(figure, "confusion_matrix.png")
 
 
-def errors_by_category(metrics: dict, run_id: str) -> Path:
-    """FP and FN counts per category: which hard negatives fool the labeler."""
-    categories = list(metrics["per_category"])
-    fps = [metrics["per_category"][c]["fp"] for c in categories]
-    fns = [metrics["per_category"][c]["fn"] for c in categories]
+def draw_error_panel(axis, per_category: dict, categories: List[str], title: str, name_rows: bool) -> None:
+    """Horizontal FP / FN bars per category; tick labels give the category (if name_rows) and its n."""
+    fps = [per_category.get(c, {}).get("fp", 0) for c in categories]
+    fns = [per_category.get(c, {}).get("fn", 0) for c in categories]
+    counts = [per_category.get(c, {}).get("n", 0) for c in categories]
     positions = range(len(categories))
     height = 0.38
-    figure, axis = plt.subplots(figsize=(7, 0.55 * len(categories) + 1.6))
     axis.grid(axis="y", visible=False)
     fp_bars = axis.barh([p - height / 2 for p in positions], fps, height, color=SERIES[1],
                         edgecolor=SURFACE, linewidth=BAR_GAP, label="false positives")
@@ -115,15 +116,40 @@ def errors_by_category(metrics: dict, run_id: str) -> Path:
         for bar, value in zip(bars, values):
             axis.text(bar.get_width() + 0.05, bar.get_y() + bar.get_height() / 2, str(value),
                       va="center", fontsize=8, color=INK_SECONDARY)
-    axis.set_yticks(list(positions), categories)
+    labels = [f"{c}  (n={n})" if name_rows else f"n={n}" for c, n in zip(categories, counts)]
+    axis.set_yticks(list(positions), labels)
     axis.invert_yaxis()
     axis.set_xlim(0, max(fps + fns + [1]) * 1.15 + 0.5)
     axis.xaxis.get_major_locator().set_params(integer=True)
     axis.set_xlabel("posts")
-    axis.legend(loc="lower right")
-    axis.set_title("Errors by category", pad=18)
-    subtitle(axis, f"run {run_id} · counts per data.csv category")
-    return save(figure, "errors_by_category.png")
+    axis.set_title(title, fontsize=10, loc="left")
+
+
+def errors_by_category(metrics: dict, run_id: str) -> Path:
+    """FP and FN counts per category: all posts, and the with-image subset where Stage 2 runs.
+
+    Posts without an image are always unlabeled by the scope rule, so the second panel shows
+    the categories where the decision is non-trivial. Older runs (no subset) get one panel.
+    """
+    categories = list(metrics["per_category"])
+    subset = metrics.get("with_image_subset")
+    panels = [(metrics["per_category"], "all posts")]
+    if subset:
+        panels.append((subset["per_category"], f"posts with an image\n(Stage 2 can run), n={subset['n']}"))
+    widths = [7, 4.5][: len(panels)]
+    figure, axes = plt.subplots(1, len(panels), figsize=(sum(widths), 0.55 * len(categories) + 2.6),
+                                squeeze=False, gridspec_kw={"width_ratios": widths})
+    for index, (axis, (per_category, title)) in enumerate(zip(axes[0], panels)):
+        draw_error_panel(axis, per_category, categories, title, name_rows=index == 0)
+    handles, labels = axes[0][0].get_legend_handles_labels()
+    figure.legend(handles, labels, loc="lower center", ncol=2, bbox_to_anchor=(0.5, 0.0))
+    figure.text(0.01, 0.975, "Errors by category", fontweight="bold", color=INK, fontsize=12, va="top")
+    without = subset["without_image"]["n"] if subset else None
+    note = f"run {run_id}" + (f" · {without} post(s) without an image are unlabeled by the scope rule" if subset else "")
+    figure.text(0.01, 0.925, note, fontsize=8, color=INK_SECONDARY, va="top")
+    left = 0.27 if subset else 0.36  # room for the category names
+    figure.subplots_adjust(left=left, right=0.98, top=0.83, bottom=0.15, wspace=0.18)
+    return save(figure, "errors_by_category.png", tight=False)
 
 
 def ablation(metrics: dict, run_id: str) -> Path:
