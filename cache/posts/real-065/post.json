@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "source_id": "real-065",
+  "url": "https://bsky.app/profile/patrickcmiller.bsky.social/post/3myuvapgigg22",
+  "author_handle": "patrickcmiller.bsky.social",
+  "fetched_at": "2026-11-19T04:50:19+00:00",
+  "text": "UK Politician Jess Asato Got Deepfaked. Now She’s Taking xAI to Court www.wired.com/story/the-bi...",
+  "facets": [
+    {
+      "features": [
+        {
+          "uri": "https://www.wired.com/story/the-big-interview-podcast-jess-asato/",
+          "$type": "app.bsky.richtext.facet#link"
+        }
+      ],
+      "index": {
+        "byteEnd": 101,
+        "byteStart": 72,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    }
+  ],
+  "links": [
+    "https://www.wired.com/story/the-big-interview-podcast-jess-asato/"
+  ],
+  "embedded_texts": [
+    "UK Politician Jess Asato Got Deepfaked. Now She’s Taking xAI to Court",
+    "Jess Asato’s public campaigning for victims of online abuse put her in the crosshairs of Grok’s deepfake scandal. Then the UK member of parliament became a victim of the abuse herself."
+  ],
+  "has_video": false,
+  "images": [
+    {
+      "file": "image_1.jpg",
+      "alt": "",
+      "sha256": "23a7a55764b1f942c2d2878b298de7037f57c33d6963e1b70b31b91a54a1e94b"
+    }
+  ]
+}

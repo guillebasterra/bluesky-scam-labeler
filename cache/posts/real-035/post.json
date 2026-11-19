@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "source_id": "real-035",
+  "url": "https://bsky.app/profile/news.rte.ie/post/3luwrirs5222c",
+  "author_handle": "news.rte.ie",
+  "fetched_at": "2026-11-19T04:49:45+00:00",
+  "text": "British Prime Minister Keir Starmer is expected to press US President Donald Trump on the revival of ceasefire talks between Israel and Hamas as the UK prepares to join efforts to airdrop aid into Gaza",
+  "facets": [],
+  "links": [
+    "https://www.rte.ie/news/2025/0727/1525549-palestinian-state-scotland/"
+  ],
+  "embedded_texts": [
+    "Starmer to press Trump over stalled Gaza truce talks",
+    "British Prime Minister Keir Starmer is expected to press US President Donald Trump on the revival of ceasefire talks between Israel and Hamas as the UK prepares to join efforts to airdrop aid into Gaz..."
+  ],
+  "has_video": false,
+  "images": [
+    {
+      "file": "image_1.jpg",
+      "alt": "",
+      "sha256": "b8a2ff103c50724cb486dd4ea3e47dc73d209e165cf4dc23def6be0a44316683"
+    }
+  ]
+}

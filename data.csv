@@ -105,3 +105,220 @@ syn-parody-012,synthetic,test,,"Political satire, AI-edited for fun",data/images
 syn-parody-013,synthetic,dev,,Satire poster inspired by the gazpacho police gaffe,data/images/syn-parody-013.png,[],hn-parody,"Synthetic (template=poster; figure=Marjorie Taylor Greene; country=US; party=Republican; why_negative=parody, no financial ask). Designed label; pending two-annotator review."
 syn-parody-014,synthetic,test,,New satire piece from our newsletter: Washington finally launches a memecoin. Read it: satiregazette.invalid/insider-coin,data/images/syn-parody-014.png,[],hn-parody,Synthetic (template=magazine; figure=Donald Trump; country=US; party=Republican; why_negative=crypto satire with a link but no ask). Designed label; pending two-annotator review.
 syn-parody-015,synthetic,test,,Remember when this was a sitcom? Fan-made poster,data/images/syn-parody-015.png,[],hn-parody,"Synthetic (template=poster; figure=Volodymyr Zelensky; country=Ukraine; party=Servant of the People; why_negative=parody, no financial ask). Designed label; pending two-annotator review."
+real-004,real,dev,https://bsky.app/profile/halconada.bsky.social/post/3mq5raha4ks2r,"Caso $LIBRA:
+
+Según los inversores que reclaman volver a ser querellantes, el colapso de la memecoin incluyó “la instrumentación de la figura del presidente Javier Milei como garante máximo de confianza” con su posteo, lo que sirvió para un “lavado de prestigio”
+www.lanacion.com.ar/politica/cas...",,[],hn-political-crypto-news,"Real post from candidate review (sl-001, query: Javier Milei memecoin). Spanish-language news on Milei's $LIBRA memecoin case (Argentina; covers missing portrait) Designed label; pending two-annotator review."
+real-005,real,test,https://bsky.app/profile/sightmagazine.bsky.social/post/3mylwbmf5vk2d,"Argentine judge clears President Milei of wrongdoing in meme coin scandal @sightmagazine.bsky.social #Argentina #JavierMilei #Libra #memecoin #KarinaMilei 
+
+sightmagazine.com.au/news/argenti...",,[],hn-political-crypto-news,"Real post from candidate review (sl-002, query: Javier Milei memecoin). Milei cleared in meme-coin case, English news (Argentina; covers missing portrait) Designed label; pending two-annotator review."
+real-006,real,test,https://bsky.app/profile/ownfeed.bsky.social/post/3mywyqyqr3322,"From crypto flooding the US midterms to Argentina's President Javier Milei being cleared of fraud, we round up the crypto stories of the week https://t.co/t3hZ2GhywA
+
+Source: @Reuters on X
+Original Post:
+https://x.com/Reuters/status/2115456050015199530",,[],hn-political-crypto-news,"Real post from candidate review (sl-003, query: Javier Milei crypto). Video-only crypto news naming Milei: exercises the video-only scope rule (Argentina) Designed label; pending two-annotator review."
+real-007,real,dev,https://bsky.app/profile/ccfz.bsky.social/post/3lgt7slw7tk26,"Eu sou obrigada a acreditar nisso ?? Ahhhh, cartuxo.... Isso só engana g@do ! Kkkkkkkkkk 
+Hackers invadem Twitter de Bolsonaro para promover memecoin $BRAZIL portaldobitcoin.uol.com.br/hackers-inva...",,[],hn-political-crypto-news,"Real post from candidate review (sl-004, query: Jair Bolsonaro memecoin). Portuguese post on Bolsonaro's hacked account promoting memecoin $BRAZIL: quotes a real scam (Brazil) Designed label; pending two-annotator review."
+real-008,real,test,https://bsky.app/profile/atnj.org/post/3mz3duhwlx22v,"With crypto there may be no way to track who made money from letting Bolsonaro into the US.
+
+If pardons are going for a million what's the going rate for asylum for would-be-dictators?
+
+apnews.com/article/braz...",,[],hn-political-crypto-news,"Real post from candidate review (sl-005, query: Luiz Inacio Lula da Silva crypto). Crypto + Bolsonaro asylum commentary, names Lula (Brazil; covers missing portrait) Designed label; pending two-annotator review."
+real-009,real,test,https://bsky.app/profile/nickshaw.ca/post/3ltaqmvslec2e,@nytimes.com I followed a strange ad on one of your articles and it took me to a site pretending to be the CBC. The article dated today claimed that Justin Trudeau was being sworn in as prime minister next was launching a crypto initiative… I suggest looking into your ad partnerships: juicedudez.com,,[],hn-scam-warning,"Real post from candidate review (sl-006, query: Justin Trudeau crypto). Image is a screenshot of the fake CBC scam page about Trudeau (scam material shared as a warning): expect annotator disagreement. User reports a fake CBC ad using Trudeau; describes a scam without making a financial ask Designed label; pending two-annotator review."
+real-010,real,test,https://bsky.app/profile/sproudfoot.bsky.social/post/3mpt7lfgsds2s,"New from me. Mark Carney’s Oprah giveaway day, and a vexing question: if a new pipeline is a money-printing machine, why does no private company want to build it so that taxpayers have to? #cdnpoli
+www.theglobeandmail.com/politics/opi...",,[],hn-political-crypto-news,"Real post from candidate review (sl-007, query: Mark Carney giveaway). Carney column using 'giveaway' + money language; Stage 1 flags it (named-figure) Designed label; pending two-annotator review."
+real-011,real,dev,https://bsky.app/profile/brad365.bsky.social/post/3mvszof2qls26,"🤦‍♂️ 🖕A.I. and scammers
+
+AI deepfakes of Mark Carney used to push crypto investments | Deception Decoded
+www.ctvnews.ca/video/2026/0...",,[],hn-scam-warning,"Real post from candidate review (sl-008, query: Mark Carney crypto). Image is the real scam ad (Carney + 'millionaires overnight') stamped FAKE by the outlet. News about AI deepfakes of Carney pushing crypto: about the scam, not a scam (hardest negative) Designed label; pending two-annotator review."
+real-012,real,dev,https://bsky.app/profile/davidhamer1951.bsky.social/post/3mzprolw4pc2f,"Remember when financial genius, petulant peewee piffleswipe, Pierre Poilievre was advising 🇨🇦Canadians to put their money in cryptocurrency “as a hedge against inflation.”?
+🤷🏼🙄🤷🏼
+www.thestar.com/news/investi...",,[],hn-political-crypto-news,"Real post from candidate review (sl-009, query: Pierre Poilievre crypto). Commentary on Poilievre's past crypto advice; Stage 1 flags it Designed label; pending two-annotator review."
+real-013,real,dev,https://bsky.app/profile/maks23.bsky.social/post/3mrcfxwcigs2x,"🇪🇺 Ursula von der Leyen:
+
+I welcome the agreement on the 21st sanctions package.
+
+We’re adding 32 more Russian banks to ban list.
+
+As well as crypto firms and oil trading platforms.
+
+Freezing the oil price cap adjustment for a year, so that the Russian war machine does not benefit from market shocks.",,[],hn-political-crypto-news,"Real post from candidate review (sl-010, query: Ursula von der Leyen crypto). Von der Leyen: EU sanctions adding crypto firms (EU) Designed label; pending two-annotator review."
+real-014,real,test,https://bsky.app/profile/whirlwindhelp.bsky.social/post/3lcj2glq3n224,"El Salvador President Bukele (sometimes called the Trump of El Salvador) pumped crypto for Chill Guy along with Indian PM Modi on X. Crypto is funding rightwing ppl around the globe. We can take some of that money imo if we understand what's happening, defund them
+
+protos.com/nayib-bukele...",,[],hn-political-crypto-news,"Real post from candidate review (sl-011, query: Nayib Bukele memecoin). Bukele pumping a memecoin, commentary; Stage 1 flags it (El Salvador; missing portrait) Designed label; pending two-annotator review."
+real-015,real,test,https://bsky.app/profile/crypto.at.thenote.app/post/3muvzmu6rfk25,"Bukele Denies El Salvador Transferred Its Bitcoin Reserve
+
+President Nayib Bukele denied claims that El Salvador was ceding control of its strategic bitcoin reserve to a private operator, calling these allegations “totally false.” Bukele stressed that only Chivo Wallet sh…
+#btc #crypto #cryptowallet",,[],hn-political-crypto-news,"Real post from candidate review (sl-012, query: Nayib Bukele crypto). Bukele bitcoin-reserve news (El Salvador; covers missing portrait) Designed label; pending two-annotator review."
+real-016,real,test,https://bsky.app/profile/reheissergaspard.bsky.social/post/3mmcb5lpi7c2h,"💢 French President Emmanuel Macron calls for tighter regulation of cryptocurrencies to prevent what he described as a 'new Wild West' that could be exploited by criminals and terrorists 😂 ”les cryptomonnaies c’est le nouveau Far West” surtout en Californie 🔥🔥🔥 45,556 degrés",,[],hn-political-crypto-news,"Real post from candidate review (sl-013, query: Emmanuel Macron crypto). Macron calls for crypto regulation (France) Designed label; pending two-annotator review."
+real-017,real,test,https://bsky.app/profile/maximilianlex.bsky.social/post/3lif2ktpqf22e,"Claudia Sheinbaum opinó sobre el escándalo cripto de Javier Milei: ""Sumamente grave"". La Presidenta reaccionó a lo ocurrido con su par de Argentina y el escándalo de la #crypto $LIBRA. www.ambito.com/mexico/infor...",,[],hn-political-crypto-news,"Real post from candidate review (sl-014, query: Claudia Sheinbaum crypto). Spanish news: Sheinbaum on Milei's crypto scandal (Mexico) Designed label; pending two-annotator review."
+real-018,real,test,https://bsky.app/profile/jeremyfox1.bsky.social/post/3mvmrosxcxk22,"Peter Oborne on crypto billionaires, Starmer's corrupt indulgence towards them and what can be done to rescue UK democracy: zeteo.uk/p/billionair...",,[],hn-political-crypto-news,"Real post from candidate review (sl-015, query: Keir Starmer crypto). Starmer + crypto billionaires opinion with link (UK, Labour) Designed label; pending two-annotator review."
+real-019,real,test,https://bsky.app/profile/andygjburge.bsky.social/post/3lqgwrgkq2c2n,"No wonder arch spiv Nigel Farage is so enamoured with cryptocurrency - it's one big scam.
+
+theguardian.com/technology/2...
+
+theguardian.com/politics/202...",,[],hn-political-crypto-news,"Real post from candidate review (sl-016, query: Nigel Farage memecoin). Farage + cryptocurrency criticism with Guardian links; Stage 1 flags it (UK, Reform) Designed label; pending two-annotator review."
+real-020,real,test,https://bsky.app/profile/followthegrift.com/post/3n27ci6gwrx2c,From our ledger: Royalties from the $TRUMP memecoin: $635M (on an official record). Sources and any response from those named: https://followthegrift.com/items/trump-memecoin-royalties/,,[],hn-political-crypto-news,"Real post from candidate review (sl-017, query: Donald Trump memecoin). $TRUMP memecoin royalties ledger post; flagged (cashtag + memecoin + link); one of 3 near-dupes kept Designed label; pending two-annotator review."
+real-021,real,dev,https://bsky.app/profile/desderamona.bsky.social/post/3n2mkkg6cp22v,"“… The letters to Donald Trump Jr and Eric Trump center on World Liberty Financial, the crypto venture the family co-founded. …”
+
+#Jr
+#DonJr
+#ddrm
+bsky.app/profile/desd...",,[],hn-political-crypto-news,"Real post from candidate review (sl-018, query: Donald Trump crypto). Trump Jr / World Liberty Financial letters (US, Republican) Designed label; pending two-annotator review."
+real-022,real,dev,https://bsky.app/profile/rwatimes.bsky.social/post/3mseqmfzsuv2j,"TRUMP crypto faces calls for SEC probe over ‘illegal scam’ claims
+Aug 05 2026 07:15 UTC
+Sen. Warren wants SEC to probe Trump memecoin after over 1M investors lost nearly $4B amid elusive ethics deal that could stall CLARITY Act.
+#trump-memecoin #sec-probe #elizabeth-warren #rug-pull",,[],hn-political-crypto-news,"Real post from candidate review (sl-019, query: Elizabeth Warren memecoin). Warren urges SEC probe of Trump memecoin (US, Democratic) Designed label; pending two-annotator review."
+real-023,real,test,https://bsky.app/profile/ahadreports.bsky.social/post/3my4c3pa3zb2e,"Newsom: Trump's story is a corruption story.
+
+Gov. Gavin Newsom (D-CA) argues that Trump's financial disclosures reveal a pattern of self-dealing, citing $2.2 billion in reported income last year, including $1.4 billion from crypto assets.",,[],hn-political-crypto-news,"Real post from candidate review (sl-020, query: Gavin Newsom crypto). Video-only: Newsom on Trump crypto self-dealing; exercises the video-only scope rule Designed label; pending two-annotator review."
+real-024,real,test,https://bsky.app/profile/unherd.com/post/3muzjyftmyw2a,"Hunter Biden's new memecoin is a sign that Democrats don’t need their own Joe Rogan. If anything, they’re copying Trump | Ryan Zickgraf unherd.com/newsroom/hun...",,[],hn-political-crypto-news,"Real post from candidate review (sl-021, query: Joe Biden memecoin). Hunter Biden memecoin op-ed (US, Democratic family) Designed label; pending two-annotator review."
+real-025,real,test,https://bsky.app/profile/jorichardskent.bsky.social/post/3me4vmqcyes2h,"Marjorie Taylor Green playing catch up. 😂🤪
+
+Hopefully she’s not the only one … ?
+
+#Trump 
+#MAGA 
+#Oligarchy
+#TechBros
+#Crypto 
+#BitCoin
+#Epstein 
+#Kleptocracy 
+
+www.cnn.com/2026/02/03/p...",,[],hn-political-crypto-news,"Real post from candidate review (sl-022, query: Marjorie Taylor Greene crypto). MTG + #Crypto #BitCoin hashtags with CNN link (US, Republican) Designed label; pending two-annotator review."
+real-026,real,test,https://bsky.app/profile/angrydonkeynews.bsky.social/post/3msjgcd4ppk2k,"Q: Democrats want to impose ethics restrictions and limit your family's ability to conduct crypto. How do you feel about that?
+
+Trump: Nancy Pelosi -- nobody ever did that with her. I believe crypto is very important. I do it because we can't let China have it.
+
+x.com/i/status/208...",,[],hn-political-crypto-news,"Real post from candidate review (sl-023, query: Nancy Pelosi crypto). Trump on Pelosi and family crypto ethics rules (US) Designed label; pending two-annotator review."
+real-027,real,dev,https://bsky.app/profile/dailyherald.bsky.social/post/3n2dixjjdw725,"July 2026: Nigel Farage says he is considering 'buying Argentinian bonds', in a show of support for Javier Milei
+
+November 2026: Investors begin dumping their sovereign bonds in Argentina, as recession looms.
+
+It's not looking great for Javier Milei... 👀
+
+www.thelondoneconomic.com/politics/is-...",,[],hn-political-neutral,"Real post from candidate review (sl-024, query: Javier Milei). Farage 'buying Argentinian bonds' for Milei: investment words, no ask (Argentina/UK) Designed label; pending two-annotator review."
+real-028,real,test,https://bsky.app/profile/luisnassif.bsky.social/post/3n2jok4ndps2u,"A Faria Lima quer estelionato eleitoral, por Paulo Kliass
+
+Reproduziram o mesmo comportamento de quatro anos atrás, quando haviam se jogado de mala e cuia na tentativa de reeleição de Jair Bolsonaro
+jornalggn.com.br/opiniao/a-fa...",,[],hn-political-neutral,"Real post from candidate review (sl-025, query: Jair Bolsonaro). Portuguese election commentary about Bolsonaro era (Brazil; covers missing portrait) Designed label; pending two-annotator review."
+real-029,real,test,https://bsky.app/profile/minibubbly.bsky.social/post/3n2lphrsals2s,"Prime Minister Mark Carney calls Putin a liar and calls him out.
+🟥🍁🟥
+
+www.youtube.com/watch?v=tUAq...",,[],hn-political-neutral,"Real post from candidate review (sl-026, query: Mark Carney). Carney calls out Putin, video link (Canada) Designed label; pending two-annotator review."
+real-030,real,test,https://bsky.app/profile/reuters.com/post/3n2hfqbqsfy22,Haiti praises Salvadoran troop deployment ahead of Bukele talks reut.rs/4jljuxT,,[],hn-political-neutral,"Real post from candidate review (sl-027, query: Nayib Bukele). Reuters: Bukele / Haiti troop deployment (El Salvador; covers missing portrait) Designed label; pending two-annotator review."
+real-031,real,dev,https://bsky.app/profile/crystal159.bsky.social/post/3lvelvab7yk2b,".
+President Emmanuel Macron said Friday, August 1, France had carried out its first airdrop of humanitarian supplies into Gaza, after UN-backed experts warned the Israeli-blockaded Palestinian territory was slipping into famine.",,[],hn-political-neutral,"Real post from candidate review (sl-028, query: Emmanuel Macron airdrop). False friend: Macron announces humanitarian 'airdrop' into Gaza (France) Designed label; pending two-annotator review."
+real-032,real,dev,https://bsky.app/profile/strackchristoph.bsky.social/post/3lv43hzgips2j,"„AirDrop ist ja nur ein Tropfen auf den heißen Stein. Aber wir müssen den Druck auf Israel erhöhen.“
+
+Der jordanische König Abdullah II. beim Besuch im Bundeskanzleramt. 
+
+Das „kann nur ein ganz kleiner Beitrag sein“
+
+Bundeskanzler Friedrich Merz",,[],hn-political-neutral,"Real post from candidate review (sl-029, query: Friedrich Merz airdrop). False friend: German 'AirDrop' quote at Chancellery, Merz (Germany) Designed label; pending two-annotator review."
+real-033,real,test,https://bsky.app/profile/bloomberg.com/post/3n2ktrkn7wy2b,"“Shall we move?”nnModi tried unsuccessfully to get Trump to wrap up an exchange with reporters, an awkward moment between the leaders that has since gone viral online",,[],hn-political-neutral,"Real post from candidate review (sl-030, query: Narendra Modi). Bloomberg: Modi / Trump press moment (India) Designed label; pending two-annotator review."
+real-034,real,test,https://bsky.app/profile/619sdld.bsky.social/post/3lxku6slwgi2r,"Mexico's president says she will be giving away ticket to 2026 World Cup's first match
+
+Mexican President Claudia Sheinbaum announced a giveaway ticket for the 2026 World Cup's first match during a press conference. She plans to offer it to a young socce…",,[],hn-political-neutral,"Real post from candidate review (sl-031, query: Claudia Sheinbaum giveaway). False friend: Sheinbaum World Cup ticket 'giveaway' (Mexico) Designed label; pending two-annotator review."
+real-035,real,test,https://bsky.app/profile/news.rte.ie/post/3luwrirs5222c,British Prime Minister Keir Starmer is expected to press US President Donald Trump on the revival of ceasefire talks between Israel and Hamas as the UK prepares to join efforts to airdrop aid into Gaza,,[],hn-political-neutral,"Real post from candidate review (sl-032, query: Keir Starmer airdrop). False friend: Starmer 'airdrop' of humanitarian aid to Gaza (RTE; 2 near-dupes dropped) Designed label; pending two-annotator review."
+real-036,real,dev,https://bsky.app/profile/jonnygf.bsky.social/post/3mhb3qwm4gs2y,"Nigel Farage offers to pay annual energy bill for entire UK street in controversial Reform giveaway - The Standard
+
+apple.news/AdyqXHpH7QYC...",,[],hn-political-neutral,"Real post from candidate review (sl-033, query: Nigel Farage giveaway). False friend: Farage offers to pay a street's energy bills, 'Reform giveaway' (UK) Designed label; pending two-annotator review."
+real-037,real,test,https://bsky.app/profile/cornishskipper.wsocial.eu/post/3kupgthytq52s,"“‘Cosplaying Liz Truss’: Sunak has presented a £17bn tax giveaway as the centrepiece of the Conservative manifesto, an offer that was immediately condemned for being “implausible” and mainly benefiting wealthier voters.” #ToriesUnfitToGovern www.theguardian.com/politics/art...",,[],hn-political-neutral,"Real post from candidate review (sl-034, query: Rishi Sunak giveaway). False friend: Sunak 'tax giveaway' manifesto criticism (UK, Conservative) Designed label; pending two-annotator review."
+real-038,real,dev,https://bsky.app/profile/krisgoldsmith85.bsky.social/post/3llrej7kdis2t,"🚨 GIVEAWAY: Win Rachel Maddow’s PREQUEL before the paperback drops.
+
+Penguin Random House saw the Antifascist Book Club—and now I’m giving away early copies.
+
+Just refer friends to my Substack: onoffense.substack.com/p/prequel-gi...",,[],hn-political-neutral,"Real post from candidate review (sl-035, query: Rachel Maddow giveaway). False friend: book 'GIVEAWAY' with Maddow + refer-a-friend CTA; Stage 1 flags it Designed label; pending two-annotator review."
+real-039,real,dev,https://bsky.app/profile/tallyannae.bsky.social/post/3modiof3zl22s,"Ron plans to steal our land!
+Destruction of public education and local government is his goal.
+
+DeSantis signs law to inventory unused school land. 
+Is a giveaway next? www.tampabay.com/news/educati...",,[],hn-political-neutral,"Real post from candidate review (sl-036, query: Ron DeSantis giveaway). False friend: DeSantis school-land law, 'is a giveaway next?' (US, Republican) Designed label; pending two-annotator review."
+real-040,real,dev,https://bsky.app/profile/financialtimes.com/post/3n2dvm7d7s62i,New York socialists back Alexandria Ocasio-Cortez for 2028 presidential race ft.trib.al/et0cANr,,[],hn-political-neutral,"Real post from candidate review (sl-037, query: Alexandria Ocasio-Cortez). FT: AOC 2028 backing (US, Democratic) Designed label; pending two-annotator review."
+real-041,real,test,https://bsky.app/profile/apnews.com/post/3n2lmg72s572b,"Sen. Bernie Sanders unveils his plan to push Medicare for All when he returns as chairman of a powerful Senate committee. His agenda, first provided to AP, will test how far Democrats are willing to embrace progressive priorities after winning control of Congress.",,[],hn-political-neutral,"Real post from candidate review (sl-038, query: Bernie Sanders). AP: Sanders Medicare for All plan (US, Independent) Designed label; pending two-annotator review."
+real-042,real,test,https://bsky.app/profile/newrepublic.com/post/3n2hh4qaudw27,DOJ Threatens Elizabeth Warren Over Trump Investigations trib.al/KEek7tP,,[],hn-political-neutral,"Real post from candidate review (sl-039, query: Elizabeth Warren). New Republic: DOJ threatens Warren (US, Democratic) Designed label; pending two-annotator review."
+real-043,real,test,https://bsky.app/profile/reallyamerican.bsky.social/post/3n2hipisrp62g,"BREAKING: Gavin Newsom is donating over 1,300 medical beds and millions of bandages to Ukraine from California.",,[],hn-political-neutral,"Real post from candidate review (sl-040, query: Gavin Newsom). False friend: Newsom 'donating' medical beds to Ukraine (US, Democratic) Designed label; pending two-annotator review."
+real-044,real,test,https://bsky.app/profile/robertscotthorton.bsky.social/post/3n2jgh34k3k2y,JD Vance literally said this. Not the Onion. Was there ever a less credible vice president? www.theguardian.com/us-news/2026...,,[],hn-political-neutral,"Real post from candidate review (sl-041, query: JD Vance). Guardian-linked criticism of Vance quote (US, Republican) Designed label; pending two-annotator review."
+real-045,real,test,https://bsky.app/profile/aftermath.site/post/3n2jqt4ll5s2b,"On eve of GTA VI’s release, Mamdani promises support for NYC game developers
+
+aftermath.site/zohran-mamdani...",,[],hn-political-neutral,"Real post from candidate review (sl-042, query: Zohran Mamdani). Mamdani promises support for NYC game developers (US, Democratic) Designed label; pending two-annotator review."
+real-046,real,test,https://bsky.app/profile/kyivindependent.com/post/3n2bemo2dbk2y,"⚡️US floats NATO membership for Ukraine in exchange for Donbas withdrawal, Zelensky says. 
+
+""The Americans raised the question: 'What if Ukraine joins NATO? Would Ukraine withdraw from Donbas?' This was the first time this issue had been raised,"" President Volodymyr Zelensky told journalists.",,[],hn-political-neutral,"Real post from candidate review (sl-043, query: Volodymyr Zelensky). Kyiv Independent: Zelensky on NATO proposal (Ukraine) Designed label; pending two-annotator review."
+real-047,real,test,https://bsky.app/profile/earlybirdsinvest.bsky.social/post/3m4fjt5xp7e2a,"Early USD1 Users Set to Claim Share of $1.2 Million WLFI Airdrop
+
+Enjoyed this article? Share it with your friends! World Liberty Financial, a crypto company connected to Donald Trump, is planning to give away WLFI tokens worth about $1.2 million. According to the company's post on X, this giveaway…",,[],hn-no-synthetic-media,"Real post from candidate review (sl-044, query: Donald Trump airdrop). Text-only WLFI airdrop 'claim' article naming Trump: no media (scope rule) Designed label; pending two-annotator review."
+real-048,real,test,https://bsky.app/profile/ensonhbr.bsky.social/post/3muzttnwbwa25,"Proje kapsamında Donald Trump’ın $TRUMP meme coin’inde para kaybeden kişilere airdrop dağıtılması planlanıyor.…
+
+#İran #ABD #Trump #Biden #Enerji #Çevre #Ekonomi
+
+Daha fazlası: https://t.me/ensonhbr",,[],hn-no-synthetic-media,"Real post from candidate review (sl-045, query: Donald Trump airdrop). Turkish text-only: airdrop to $TRUMP memecoin losers (scope rule) Designed label; pending two-annotator review."
+real-049,real,test,https://bsky.app/profile/news-feed.bsky.social/post/3kmch6oufz32v,"@nytimes: As part of a sweepstakes giveaway organized by his campaign, Robert F. Kennedy Jr. is offering a chance for one entrant and a guest to join him for an afternoon of sailing on the Pacific Ocean. https://t.co/OjyD8bvnDj",,[],hn-no-synthetic-media,"Real post from candidate review (sl-046, query: Robert F. Kennedy Jr. giveaway). Text-only: RFK Jr campaign sweepstakes giveaway: genuine, no media Designed label; pending two-annotator review."
+real-050,real,test,https://bsky.app/profile/marcodz77.bsky.social/post/3mufjvvssmk27,"Let's join KuCoin X YOM X Space giveaway for 2,000 USDT wn.nr/rj2LhdS",,[],hn-crypto-promo-no-politician,"Real post from candidate review (sl-047, query: USDT giveaway). Exchange 'giveaway for 2,000 USDT' with short link (1 of 2 dupes kept) Designed label; pending two-annotator review."
+real-051,real,test,https://bsky.app/profile/rwatimes.bsky.social/post/3mul2hpuwtm26,"Changelly to Give Away $20,000 in Gold-Backed XAUT with Support from Tether
+Sep 02 2026 15:09 UTC
+Kingstown, St. Vincent and the Grenadines, 2nd September 2026, FinanceWire
+#changelly #tether-gold #xaut #golden-boost-campaign #usdt #crypto-exchange #tokenized-gold #giveaway #digital-gold",,[],hn-crypto-promo-no-politician,"Real post from candidate review (sl-048, query: USDT giveaway). Exchange gold-token giveaway press release Designed label; pending two-annotator review."
+real-052,real,test,https://bsky.app/profile/cryptofox.news/post/3mulfybrrdu2u,"Jupiter just launched Universal Deposit! 🚀 Send tokens from ETH, Base, Arbitrum, or Sui & receive USDC directly in your Solana wallet. Seamless cross-chain bridging, swapping & routing for a flat $0.30 fee. Simplify your crypto transfers! #Jupiter #Solana #CrossChain #DeFi",,[],hn-crypto-promo-no-politician,"Real post from candidate review (sl-049, query: send ETH receive). Legit bridging promo: 'send tokens... receive USDC', scam-like pattern, no politician Designed label; pending two-annotator review."
+real-053,real,test,https://bsky.app/profile/minnamoira.eurosky.social/post/3mwf2m4hpak2y,"🚀 Earn #Bitcoin easily with #BitTycoon Cloud Mining!
+
+🎁 Use my code to get a free mining contract & double your earnings immediately!
+
+🔗 Download: bit-tycoon.com/app
+🔑 Code:  26227695",,[],hn-crypto-promo-no-politician,"Real post from candidate review (sl-050, query: double your bitcoin). Cloud-mining app 'double your earnings' with code: scam-style, no politician Designed label; pending two-annotator review."
+real-054,real,dev,https://bsky.app/profile/realemmajane665.bsky.social/post/3mx72azlsyk2j,Turn your daily steps into Bitcoin! Download BitWalk here for double rewards: bitwalk.go.link?adj_t=1kewl8oe,,[],hn-crypto-promo-no-politician,"Real post from candidate review (sl-051, query: double your bitcoin). 'Turn your steps into Bitcoin... double rewards' app link (1 of 2 dupes kept) Designed label; pending two-annotator review."
+real-055,real,test,https://bsky.app/profile/chean74.bsky.social/post/3mzalmtu7v22t,"⚡️ The $ITLG airdrop will be open for claiming tomorrow! Get your wallets ready. Those who have completed KYC Level 1 or Full KYC can create vouchers to help expedite the KYC process for their friends—ensuring everyone gets the chance to claim! 🚀
+
+#InterLink #ITLG #ITL",,[],hn-crypto-promo-no-politician,"Real post from candidate review (sl-053, query: claim your airdrop). '$ITLG airdrop... get your wallets ready' claim post (1 of 2 dupes kept) Designed label; pending two-annotator review."
+real-056,real,dev,https://bsky.app/profile/tilgh.bsky.social/post/3n2g5mbitkc2m,"#giveaway #crypto #discord
+invitation : lien dans ma bio
+bonne chance à vous 🍀",,[],hn-crypto-promo-no-politician,"Real post from candidate review (sl-054, query: crypto giveaway). French #giveaway #crypto Discord invite, 'link in bio' Designed label; pending two-annotator review."
+real-057,real,test,https://bsky.app/profile/cryptoo.bsky.social/post/3n2hdqetwbc2s," exchange?
+
+Join Toobit now and unlock up to $15,000 in welcome rewards! 🎁
+
+👇 Sign up with my invite link and claim your bonus:
+www.toobit.com/en-US/r?i=qV...
+
+Don't miss out — rewards are limited! ⏳
+
+#Crypto #Bitcoin #Ethereum #Toobit #CryptoExchange #FuturesTrading #Airdrop #BTC #TradingRewards",,[],hn-crypto-promo-no-politician,"Real post from candidate review (sl-055, query: airdrop claim | claim your airdrop). Exchange invite link: 'claim your bonus', $15,000 rewards Designed label; pending two-annotator review."
+real-058,real,test,https://bsky.app/profile/coin-gabbar.bsky.social/post/3n2lbdh7xns2u," Remittix Presale Tops $33.6M as Wallet Update Goes Live 
+
+Remittix presale hits $33.69M at $0.35 per RTX with $2.3M left and six days to launch. 
+
+For More - www.coingabbar.com/en/remittix-presale-at-dollar3369m-wallet-recovery-now-opens 
+
+#CoinGabbar #RemittixPresale #Remittix #Crypto #RTX",,[],hn-crypto-promo-no-politician,"Real post from candidate review (sl-056, query: presale live). Token presale news/promo ('presale tops $33.6M') Designed label; pending two-annotator review."
+real-059,real,dev,https://bsky.app/profile/ps-a.bsky.social/post/3mpvz5xvlj22u,"#Art #DigitalArt 
+I see the MrBeast scam so often on Discord that I decided to make my own version of it 😭
+
+Character was drawn by @jojoinai.bsky.social",,[],hn-celebrity-scam,"Real post from candidate review (sl-057, query: MrBeast giveaway). Art parody of the MrBeast giveaway scam image (celebrity, not political) Designed label; pending two-annotator review."
+real-060,real,test,https://bsky.app/profile/booksbriefly.bsky.social/post/3muh42yjioq23,"MrBeast released his first novel with James Patterson, using a $1 million giveaway and hidden clues to convert his 500M+ YouTube audience into readers.
+",,[],hn-celebrity-scam,"Real post from candidate review (sl-058, query: MrBeast giveaway). MrBeast's real $1M book giveaway: genuine celebrity giveaway (1 of 3 dupes kept) Designed label; pending two-annotator review."
+real-061,real,dev,https://bsky.app/profile/shortforcj.bsky.social/post/3my3dhqvou22r,"if you use #Discord, you might've already seen this scam attempt: a friend suddenly spamming every DM & server channel they're in with ""Mr. Beast giveaway"" screenshots directing users to a session-stealing link
+
+↓ details on how to secure your compromised account
+
+www.bitdefender.com/en-gb/blog/h...",,[],hn-celebrity-scam,"Real post from candidate review (sl-059, query: MrBeast giveaway). Warning about 'Mr. Beast giveaway' scam screenshots spreading on Discord Designed label; pending two-annotator review."
+real-062,real,test,https://bsky.app/profile/newsfromamerica.bsky.social/post/3mz33meqyzc2e,"""We've never had people in a more gambling mood than now,"" said Warren Buffett in a media interview in May. He pointed to trading in Bitcoin (CRYPTO: $BTC), meme stocks, and on prediction markets.
+
+""The market always feels like a church with a casino attached,"" he said.",,[],hn-celebrity-scam,"Real post from candidate review (sl-060, query: Buffett crypto). Buffett quote on Bitcoin/gambling mood, news (celebrity investor) Designed label; pending two-annotator review."
+real-063,real,test,https://bsky.app/profile/bleepingcomputer.com/post/3n2mgnjilx42f,"Coinbase says it blocked $4.7 million in cryptocurrency transfers to scammers promoting a fake giveaway using an AI-generated deepfake of Elon Musk during a Tesla livestream that attracted more than 500,000 viewers.",,[],hn-celebrity-scam,"Real post from candidate review (sl-061, query: Elon Musk giveaway). BleepingComputer: deepfake Elon Musk crypto giveaway blocked by Coinbase Designed label; pending two-annotator review."
+real-064,real,test,https://bsky.app/profile/cattrigger.bsky.social/post/3mvsme7zxqm2c,"The ULTIMATE AMERICAN POLITICIAN
+
+Bonus Panel: https://www.patreon.com/CatTrigger/posts/169305039
+
+#comics #satire #indiecomics #webcomics",,[],hn-parody,"Real post from candidate review (sl-062, query: satire AI politician). Political satire comic with a Patreon link: CTA but no financial lure Designed label; pending two-annotator review."
+real-065,real,test,https://bsky.app/profile/patrickcmiller.bsky.social/post/3myuvapgigg22,UK Politician Jess Asato Got Deepfaked. Now She’s Taking xAI to Court www.wired.com/story/the-bi...,,[],hn-political-neutral,"Real post from candidate review (sl-063, query: deepfake politician). Wired: UK MP Jess Asato deepfaked, suing xAI: political deepfake, no ask (news, not the image) Reviewer: Political deepfake news, no ask.. Designed label; pending two-annotator review."
+real-066,real,test,https://bsky.app/profile/rawstory.com/post/3n2gn5ghz222l,"President Donald Trump bewildered viewers late Sunday when he posted an AI-generated video of U.S. service members kneeling in prayer on a runway, a post made within hours of CBS News exposing the extent of his ""war humiliation"" in Iran.",,[],hn-political-neutral,"Real post from candidate review (sl-064, query: AI generated Trump). Raw Story: Trump posts AI-generated video of troops praying; synthetic political media, no ask Reviewer: Political deepfake news, no ask.. Designed label; pending two-annotator review."
+real-067,real,dev,https://bsky.app/profile/thedailybeast.bsky.social/post/3n2h6hkrjsa2z,"Trump's concerning obsession with AI slop shows no signs of stopping.
+",,[],hn-political-neutral,"Real post from candidate review (sl-065, query: AI generated Trump). Daily Beast on Trump's AI-generated imagery ('AI slop'): synthetic political media, no ask Reviewer: Political deepfake news, no ask.. Designed label; pending two-annotator review."
+real-068,real,dev,https://bsky.app/profile/lancetay.bsky.social/post/3lbomvrvxcc2f,"#MeanwhileInCanada EDITORIAL: Why my cheque giveaway is great whereas Doug Ford’s cheque giveaway is desperate and terrible – by Justin Trudeau
+
+www.thebeaverton.com/2024/11/edit...",,[],hn-parody,"Real post from candidate review (sl-066, query: Justin Trudeau giveaway). The Beaverton satire: Trudeau 'cheque giveaway' editorial (Canada) Designed label; pending two-annotator review."
+real-069,real,test,https://bsky.app/profile/stevem2020.bsky.social/post/3lnv3g4rcks2i,"[Satire] Just imagine if that maniac journalist had violently attacked Mr. Poilievre with a question about how his housing plan is really just a giveaway to private housing corporations www.thebeaverton.com/2025/04/poil...
+#cdnpoli #vote_wisely #neverPoilievre",,[],hn-parody,"Real post from candidate review (sl-067, query: Pierre Poilievre giveaway). Satirical edit of a well-known news photo (raised fist) with Poilievre; no gore; judge taste. '[Satire]' Poilievre post using 'giveaway': satire + false friend (Canada) Designed label; pending two-annotator review."
+real-070,real,test,https://bsky.app/profile/boboispost.ing/post/3mh6jwa7sk224,$14.49 a jar???? I am rallying support to get Claudia Sheinbaum to airdrop Mayonesa McCormick into war-afflicted American cities.,,[],hn-parody,"Real post from candidate review (sl-068, query: Claudia Sheinbaum airdrop). Joke: Sheinbaum to 'airdrop' mayonnaise into US cities: satire + false friend (Mexico) Designed label; pending two-annotator review."

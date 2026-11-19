@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "source_id": "real-030",
+  "url": "https://bsky.app/profile/reuters.com/post/3n2hfqbqsfy22",
+  "author_handle": "reuters.com",
+  "fetched_at": "2026-11-19T04:49:41+00:00",
+  "text": "Haiti praises Salvadoran troop deployment ahead of Bukele talks reut.rs/4jljuxT",
+  "facets": [
+    {
+      "features": [
+        {
+          "uri": "https://reut.rs/4jljuxT",
+          "$type": "app.bsky.richtext.facet#link"
+        }
+      ],
+      "index": {
+        "byteEnd": 79,
+        "byteStart": 64,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    }
+  ],
+  "links": [
+    "https://reut.rs/4jljuxT"
+  ],
+  "embedded_texts": [
+    "Haiti praises Salvadoran troop deployment ahead of Bukele talks",
+    "Haiti's security minister praised a deployment of more than 2,000 Salvadoran troops to his country ahead of talks ​with El Salvador President Nayib Bukele on Monday, saying the mission has lifted ‌Haitian hopes and shifted the momentum against armed gangs."
+  ],
+  "has_video": false,
+  "images": [
+    {
+      "file": "image_1.jpg",
+      "alt": "",
+      "sha256": "30c82ef6263826e528b03bbee5f42e51faebdf878de25115c0c5c50926f2e744"
+    }
+  ]
+}

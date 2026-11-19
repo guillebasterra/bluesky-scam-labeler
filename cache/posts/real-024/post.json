@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "source_id": "real-024",
+  "url": "https://bsky.app/profile/unherd.com/post/3muzjyftmyw2a",
+  "author_handle": "unherd.com",
+  "fetched_at": "2026-11-19T04:49:37+00:00",
+  "text": "Hunter Biden's new memecoin is a sign that Democrats don’t need their own Joe Rogan. If anything, they’re copying Trump | Ryan Zickgraf unherd.com/newsroom/hun...",
+  "facets": [
+    {
+      "features": [
+        {
+          "uri": "https://unherd.com/newsroom/hunter-bidens-memecoin-the-democrats-latest-trumpian-turn/",
+          "$type": "app.bsky.richtext.facet#link"
+        }
+      ],
+      "index": {
+        "byteEnd": 166,
+        "byteStart": 140,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    }
+  ],
+  "links": [
+    "https://unherd.com/newsroom/hunter-bidens-memecoin-the-democrats-latest-trumpian-turn/"
+  ],
+  "embedded_texts": [
+    "Hunter Biden’s memecoin: the Democrats’ latest Trumpian turn",
+    "On Wednesday, Hunter Biden plans to do what even Donald Trump hasn’t: turn his personal computer into a cryptocurrency. His new $LAPTOP memecoin will have a supply of one billion tokens, 30% of which…"
+  ],
+  "has_video": false,
+  "images": [
+    {
+      "file": "image_1.jpg",
+      "alt": "",
+      "sha256": "adb5c925b8a9d8da7d225d6bb74b23fdbdc1df8062b50c1982392bdb6dcf86d1"
+    }
+  ]
+}

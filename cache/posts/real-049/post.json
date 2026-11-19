@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "source_id": "real-049",
+  "url": "https://bsky.app/profile/news-feed.bsky.social/post/3kmch6oufz32v",
+  "author_handle": "news-feed.bsky.social",
+  "fetched_at": "2026-11-19T04:49:56+00:00",
+  "text": "@nytimes: As part of a sweepstakes giveaway organized by his campaign, Robert F. Kennedy Jr. is offering a chance for one entrant and a guest to join him for an afternoon of sailing on the Pacific Ocean. https://t.co/OjyD8bvnDj",
+  "facets": [
+    {
+      "features": [
+        {
+          "uri": "https://t.co/OjyD8bvnDj",
+          "$type": "app.bsky.richtext.facet#link"
+        }
+      ],
+      "index": {
+        "byteEnd": 227,
+        "byteStart": 204,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    }
+  ],
+  "links": [
+    "https://t.co/OjyD8bvnDj"
+  ],
+  "embedded_texts": [],
+  "has_video": false,
+  "images": []
+}

@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "source_id": "real-026",
+  "url": "https://bsky.app/profile/angrydonkeynews.bsky.social/post/3msjgcd4ppk2k",
+  "author_handle": "angrydonkeynews.bsky.social",
+  "fetched_at": "2026-11-19T04:49:38+00:00",
+  "text": "Q: Democrats want to impose ethics restrictions and limit your family's ability to conduct crypto. How do you feel about that?\n\nTrump: Nancy Pelosi -- nobody ever did that with her. I believe crypto is very important. I do it because we can't let China have it.\n\nx.com/i/status/208...",
+  "facets": [
+    {
+      "features": [
+        {
+          "uri": "https://x.com/i/status/2085696068696649953",
+          "$type": "app.bsky.richtext.facet#link"
+        }
+      ],
+      "index": {
+        "byteEnd": 284,
+        "byteStart": 263,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    }
+  ],
+  "links": [
+    "https://x.com/i/status/2085696068696649953"
+  ],
+  "embedded_texts": [
+    "Reggie B. (@reggiebblue) on X",
+    "Q: Democrats want to impose ethics restrictions and limit your family's ability to conduct crypto. How do you feel about that?  Trump: Nancy Pelosi -- nobody ever did that with her. I believe crypto is very important. I do it because we can't let China have it."
+  ],
+  "has_video": false,
+  "images": [
+    {
+      "file": "image_1.jpg",
+      "alt": "",
+      "sha256": "d3ff070341e9bc796a3b142f48165ba84b7da38bd0dff470716fe24e0551c4b5"
+    }
+  ]
+}

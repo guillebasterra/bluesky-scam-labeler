@@ -1,0 +1,53 @@
+{
+  "format": 1,
+  "source_id": "real-037",
+  "url": "https://bsky.app/profile/cornishskipper.wsocial.eu/post/3kupgthytq52s",
+  "author_handle": "cornishskipper.wsocial.eu",
+  "fetched_at": "2026-11-19T04:49:47+00:00",
+  "text": "“‘Cosplaying Liz Truss’: Sunak has presented a £17bn tax giveaway as the centrepiece of the Conservative manifesto, an offer that was immediately condemned for being “implausible” and mainly benefiting wealthier voters.” #ToriesUnfitToGovern www.theguardian.com/politics/art...",
+  "facets": [
+    {
+      "features": [
+        {
+          "tag": "ToriesUnfitToGovern",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 254,
+        "byteStart": 234,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "uri": "https://www.theguardian.com/politics/article/2024/jun/11/rishi-sunak-condemned-17bn-tax-giveaway-tory-manifesto?CMP=Share_iOSApp_Other",
+          "$type": "app.bsky.richtext.facet#link"
+        }
+      ],
+      "index": {
+        "byteEnd": 290,
+        "byteStart": 255,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    }
+  ],
+  "links": [
+    "https://www.theguardian.com/politics/article/2024/jun/11/rishi-sunak-condemned-17bn-tax-giveaway-tory-manifesto?CMP=Share_iOSApp_Other"
+  ],
+  "embedded_texts": [
+    "‘Cosplaying Liz Truss’: Rishi Sunak condemned for £17bn tax giveaway",
+    "Critics say funding of Tory manifesto’s policies is ‘implausible’ and they would mainly benefit wealthier voters"
+  ],
+  "has_video": false,
+  "images": [
+    {
+      "file": "image_1.jpg",
+      "alt": "",
+      "sha256": "ed4a8964a8c7ea6265a2fb168f74d51f4385fe59a1134a51d965804159e48b37"
+    }
+  ]
+}

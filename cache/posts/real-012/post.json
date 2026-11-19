@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "source_id": "real-012",
+  "url": "https://bsky.app/profile/davidhamer1951.bsky.social/post/3mzprolw4pc2f",
+  "author_handle": "davidhamer1951.bsky.social",
+  "fetched_at": "2026-11-19T04:49:28+00:00",
+  "text": "Remember when financial genius, petulant peewee piffleswipe, Pierre Poilievre was advising 🇨🇦Canadians to put their money in cryptocurrency “as a hedge against inflation.”?\n🤷🏼🙄🤷🏼\nwww.thestar.com/news/investi...",
+  "facets": [
+    {
+      "features": [
+        {
+          "uri": "https://www.thestar.com/news/investigations/u-s-slaps-sanctions-on-yonge-street-crypto-businesses-alleging-they-aided-iran-s-regime/article_f3438a18-c799-4c91-b55d-515a91bf58ed.html",
+          "$type": "app.bsky.richtext.facet#link"
+        }
+      ],
+      "index": {
+        "byteEnd": 235,
+        "byteStart": 204,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    }
+  ],
+  "links": [
+    "https://www.thestar.com/news/investigations/u-s-slaps-sanctions-on-yonge-street-crypto-businesses-alleging-they-aided-iran-s-regime/article_f3438a18-c799-4c91-b55d-515a91bf58ed.html"
+  ],
+  "embedded_texts": [
+    "U.S. slaps sanctions on Yonge Street crypto businesses, alleging they aided Iran’s regime",
+    "Some of the businesses sanctioned Friday are also accused of laundering drug money for alleged cocaine kingpin Ryan Wedding."
+  ],
+  "has_video": false,
+  "images": [
+    {
+      "file": "image_1.jpg",
+      "alt": "",
+      "sha256": "3d620c1ba9d11f7d2c729a7fbd2b1515529785fd28b10e6d62500ea6ac872079"
+    }
+  ]
+}

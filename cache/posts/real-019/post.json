@@ -1,0 +1,54 @@
+{
+  "format": 1,
+  "source_id": "real-019",
+  "url": "https://bsky.app/profile/andygjburge.bsky.social/post/3lqgwrgkq2c2n",
+  "author_handle": "andygjburge.bsky.social",
+  "fetched_at": "2026-11-19T04:49:33+00:00",
+  "text": "No wonder arch spiv Nigel Farage is so enamoured with cryptocurrency - it's one big scam.\n\ntheguardian.com/technology/2...\n\ntheguardian.com/politics/202...",
+  "facets": [
+    {
+      "features": [
+        {
+          "uri": "https://theguardian.com/technology/2025/may/30/is-memecoin-scam-crypto-trump",
+          "$type": "app.bsky.richtext.facet#link"
+        }
+      ],
+      "index": {
+        "byteEnd": 122,
+        "byteStart": 91,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "uri": "https://theguardian.com/politics/2025/may/30/how-nigel-farage-became-a-cryptocurrency-convert",
+          "$type": "app.bsky.richtext.facet#link"
+        }
+      ],
+      "index": {
+        "byteEnd": 155,
+        "byteStart": 124,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    }
+  ],
+  "links": [
+    "https://theguardian.com/technology/2025/may/30/is-memecoin-scam-crypto-trump",
+    "https://theguardian.com/politics/2025/may/30/how-nigel-farage-became-a-cryptocurrency-convert"
+  ],
+  "embedded_texts": [
+    "Is every memecoin just a scam? Experts on whether Andrew Tate and Trump are fleecing their followers",
+    "After I was turned into a memecoin, I looked into the hype behind the crypto that only a tiny percentage of people profit from"
+  ],
+  "has_video": false,
+  "images": [
+    {
+      "file": "image_1.jpg",
+      "alt": "",
+      "sha256": "a9f7442bcf6eb6debfdb8ca5f8e4b4eba2f51afb012d8cd9cddee4b6dca03e9f"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "format": 1,
+  "source_id": "real-017",
+  "url": "https://bsky.app/profile/maximilianlex.bsky.social/post/3lif2ktpqf22e",
+  "author_handle": "maximilianlex.bsky.social",
+  "fetched_at": "2026-11-19T04:49:32+00:00",
+  "text": "Claudia Sheinbaum opinó sobre el escándalo cripto de Javier Milei: \"Sumamente grave\". La Presidenta reaccionó a lo ocurrido con su par de Argentina y el escándalo de la #crypto $LIBRA. www.ambito.com/mexico/infor...",
+  "facets": [
+    {
+      "features": [
+        {
+          "tag": "crypto",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 180,
+        "byteStart": 173,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "uri": "https://www.ambito.com/mexico/informacion-general/claudia-sheinbaum-opino-el-escandalo-cripto-javier-milei-sumamente-grave-n6114320",
+          "$type": "app.bsky.richtext.facet#link"
+        }
+      ],
+      "index": {
+        "byteEnd": 219,
+        "byteStart": 189,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    }
+  ],
+  "links": [
+    "https://www.ambito.com/mexico/informacion-general/claudia-sheinbaum-opino-el-escandalo-cripto-javier-milei-sumamente-grave-n6114320"
+  ],
+  "embedded_texts": [
+    "Claudia Sheinbaum opinó sobre el escándalo cripto de Javier Milei: “Sumamente grave”",
+    "La Presidenta reaccionó a lo ocurrido con su par de Argentina y el escándalo de la cripto $LIBRA."
+  ],
+  "has_video": false,
+  "images": [
+    {
+      "file": "image_1.jpg",
+      "alt": "",
+      "sha256": "6a701ca71d5b5631d4bda258225a98f5fb1174ad0c87f863e624f43f75ff4cd6"
+    }
+  ]
+}

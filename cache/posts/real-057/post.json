@@ -1,0 +1,165 @@
+{
+  "format": 1,
+  "source_id": "real-057",
+  "url": "https://bsky.app/profile/cryptoo.bsky.social/post/3n2hdqetwbc2s",
+  "author_handle": "cryptoo.bsky.social",
+  "fetched_at": "2026-11-19T04:50:07+00:00",
+  "text": " exchange?\n\nJoin Toobit now and unlock up to $15,000 in welcome rewards! 🎁\n\n👇 Sign up with my invite link and claim your bonus:\nwww.toobit.com/en-US/r?i=qV...\n\nDon't miss out — rewards are limited! ⏳\n\n#Crypto #Bitcoin #Ethereum #Toobit #CryptoExchange #FuturesTrading #Airdrop #BTC #TradingRewards",
+  "facets": [
+    {
+      "features": [
+        {
+          "uri": "https://www.toobit.com/en-US/r?i=qVtYYk",
+          "$type": "app.bsky.richtext.facet#link"
+        }
+      ],
+      "index": {
+        "byteEnd": 164,
+        "byteStart": 134,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "Crypto",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 218,
+        "byteStart": 211,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "Bitcoin",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 227,
+        "byteStart": 219,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "Ethereum",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 237,
+        "byteStart": 228,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "Toobit",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 245,
+        "byteStart": 238,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "CryptoExchange",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 261,
+        "byteStart": 246,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "FuturesTrading",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 277,
+        "byteStart": 262,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "Airdrop",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 286,
+        "byteStart": 278,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "BTC",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 291,
+        "byteStart": 287,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "TradingRewards",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 307,
+        "byteStart": 292,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    }
+  ],
+  "links": [
+    "https://www.toobit.com/en-US/r?i=qVtYYk"
+  ],
+  "embedded_texts": [
+    "Toobit - Buy Bitcoin & Crypto | Crypto Exchange",
+    "Toobit is a leading cryptocurrency exchange offering spot, contract, and copy trading services for Bitcoin, Ethereum, and crypto coins."
+  ],
+  "has_video": false,
+  "images": [
+    {
+      "file": "image_1.jpg",
+      "alt": "",
+      "sha256": "5595b4cf07ec7d804642ffafbed16eeee40b5d105a2f9f6358628dc2e987cd83"
+    }
+  ]
+}

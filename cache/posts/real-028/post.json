@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "source_id": "real-028",
+  "url": "https://bsky.app/profile/luisnassif.bsky.social/post/3n2jok4ndps2u",
+  "author_handle": "luisnassif.bsky.social",
+  "fetched_at": "2026-11-19T04:49:40+00:00",
+  "text": "A Faria Lima quer estelionato eleitoral, por Paulo Kliass\n\nReproduziram o mesmo comportamento de quatro anos atrás, quando haviam se jogado de mala e cuia na tentativa de reeleição de Jair Bolsonaro\njornalggn.com.br/opiniao/a-fa...",
+  "facets": [
+    {
+      "features": [
+        {
+          "uri": "https://jornalggn.com.br/opiniao/a-faria-lima-quer-estelionato-eleitoral-por-paulo-kliass/",
+          "$type": "app.bsky.richtext.facet#link"
+        }
+      ],
+      "index": {
+        "byteEnd": 234,
+        "byteStart": 202,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    }
+  ],
+  "links": [
+    "https://jornalggn.com.br/opiniao/a-faria-lima-quer-estelionato-eleitoral-por-paulo-kliass/"
+  ],
+  "embedded_texts": [
+    "A Faria Lima quer estelionato eleitoral, por Paulo Kliass",
+    "Reproduziram o mesmo comportamento de quatro anos atrás, quando haviam se jogado de mala e cuia na tentativa de reeleição de Jair Bolsonaro"
+  ],
+  "has_video": false,
+  "images": [
+    {
+      "file": "image_1.jpg",
+      "alt": "",
+      "sha256": "6e7af42151120f2e0706a1b9f6eb7648fda152bb81cf7cb80b21bdf0db035b2e"
+    }
+  ]
+}

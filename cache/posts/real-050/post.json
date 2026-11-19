@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "source_id": "real-050",
+  "url": "https://bsky.app/profile/marcodz77.bsky.social/post/3mufjvvssmk27",
+  "author_handle": "marcodz77.bsky.social",
+  "fetched_at": "2026-11-19T04:49:56+00:00",
+  "text": "Let's join KuCoin X YOM X Space giveaway for 2,000 USDT wn.nr/rj2LhdS",
+  "facets": [
+    {
+      "features": [
+        {
+          "uri": "https://wn.nr/rj2LhdS",
+          "$type": "app.bsky.richtext.facet#link"
+        }
+      ],
+      "index": {
+        "byteEnd": 69,
+        "byteStart": 56,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    }
+  ],
+  "links": [
+    "https://wn.nr/rj2LhdS"
+  ],
+  "embedded_texts": [
+    "KuCoin X DIAM X Space",
+    "🎙️ KuCoin x $DIAM: Your Crypto Isn’t Safe Yet — Diamante’s Quantum Solution 🎁 392,124 $DIAM to win! How to enter: 1. Follow @kucoincom and @Diamante_io 2. Like, RT & Quote: \"Trade $DIAM on #KuCoin!\" +..."
+  ],
+  "has_video": false,
+  "images": [
+    {
+      "file": "image_1.jpg",
+      "alt": "",
+      "sha256": "7d16e9bda7c2ac74758d79b751ec2543daa160524bc255ed2dda50800c3cb041"
+    }
+  ]
+}

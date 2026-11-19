@@ -1,0 +1,128 @@
+{
+  "format": 1,
+  "source_id": "real-048",
+  "url": "https://bsky.app/profile/ensonhbr.bsky.social/post/3muzttnwbwa25",
+  "author_handle": "ensonhbr.bsky.social",
+  "fetched_at": "2026-11-19T04:49:56+00:00",
+  "text": "Proje kapsamında Donald Trump’ın $TRUMP meme coin’inde para kaybeden kişilere airdrop dağıtılması planlanıyor.…\n\n#İran #ABD #Trump #Biden #Enerji #Çevre #Ekonomi\n\nDaha fazlası: https://t.me/ensonhbr",
+  "facets": [
+    {
+      "features": [
+        {
+          "tag": "İran",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 133,
+        "byteStart": 127,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "ABD",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 138,
+        "byteStart": 134,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "Trump",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 145,
+        "byteStart": 139,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "Biden",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 152,
+        "byteStart": 146,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "Enerji",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 160,
+        "byteStart": 153,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "Çevre",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 168,
+        "byteStart": 161,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "Ekonomi",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 177,
+        "byteStart": 169,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "uri": "https://t.me/ensonhbr",
+          "$type": "app.bsky.richtext.facet#link"
+        }
+      ],
+      "index": {
+        "byteEnd": 215,
+        "byteStart": 194,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    }
+  ],
+  "links": [
+    "https://t.me/ensonhbr"
+  ],
+  "embedded_texts": [],
+  "has_video": false,
+  "images": []
+}

@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "source_id": "real-063",
+  "url": "https://bsky.app/profile/bleepingcomputer.com/post/3n2mgnjilx42f",
+  "author_handle": "bleepingcomputer.com",
+  "fetched_at": "2026-11-19T04:50:16+00:00",
+  "text": "Coinbase says it blocked $4.7 million in cryptocurrency transfers to scammers promoting a fake giveaway using an AI-generated deepfake of Elon Musk during a Tesla livestream that attracted more than 500,000 viewers.",
+  "facets": [],
+  "links": [
+    "https://www.bleepingcomputer.com/news/security/coinbase-blocks-47-million-in-transfers-to-elon-musk-deepfake-scam/"
+  ],
+  "embedded_texts": [
+    "Coinbase blocks $4.7 million in transfers to Elon Musk deepfake scam",
+    "Coinbase says it blocked $4.7 million in cryptocurrency transfers to scammers promoting a fake giveaway using an AI-generated deepfake of Elon Musk during a Tesla livestream that attracted more than 500,000 viewers."
+  ],
+  "has_video": false,
+  "images": [
+    {
+      "file": "image_1.jpg",
+      "alt": "",
+      "sha256": "b2bde7c70fee5e67a0a3b7cc86f19273be77730a6d34dfa38a51d8c10f1de0f7"
+    }
+  ]
+}

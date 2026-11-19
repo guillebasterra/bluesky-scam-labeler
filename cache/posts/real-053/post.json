@@ -1,0 +1,67 @@
+{
+  "format": 1,
+  "source_id": "real-053",
+  "url": "https://bsky.app/profile/minnamoira.eurosky.social/post/3mwf2m4hpak2y",
+  "author_handle": "minnamoira.eurosky.social",
+  "fetched_at": "2026-11-19T04:50:04+00:00",
+  "text": "🚀 Earn #Bitcoin easily with #BitTycoon Cloud Mining!\n\n🎁 Use my code to get a free mining contract & double your earnings immediately!\n\n🔗 Download: bit-tycoon.com/app\n🔑 Code:  26227695",
+  "facets": [
+    {
+      "features": [
+        {
+          "tag": "Bitcoin",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 18,
+        "byteStart": 10,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "BitTycoon",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 41,
+        "byteStart": 31,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "uri": "https://bit-tycoon.com/app",
+          "$type": "app.bsky.richtext.facet#link"
+        }
+      ],
+      "index": {
+        "byteEnd": 174,
+        "byteStart": 156,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    }
+  ],
+  "links": [
+    "https://bit-tycoon.com/app"
+  ],
+  "embedded_texts": [
+    "Bitcoin Cloud Mining",
+    "Log in to receive a free Bitcoin miner and mine 24/7. Start mining cryptocurrency now!"
+  ],
+  "has_video": false,
+  "images": [
+    {
+      "file": "image_1.jpg",
+      "alt": "",
+      "sha256": "f0a68d89453837a3ae374f017c715105b8843e55a2b1364b31bf4ccbb2e5875e"
+    }
+  ]
+}

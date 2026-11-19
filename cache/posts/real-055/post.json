@@ -1,0 +1,76 @@
+{
+  "format": 1,
+  "source_id": "real-055",
+  "url": "https://bsky.app/profile/chean74.bsky.social/post/3mzalmtu7v22t",
+  "author_handle": "chean74.bsky.social",
+  "fetched_at": "2026-11-19T04:50:05+00:00",
+  "text": "⚡️ The $ITLG airdrop will be open for claiming tomorrow! Get your wallets ready. Those who have completed KYC Level 1 or Full KYC can create vouchers to help expedite the KYC process for their friends—ensuring everyone gets the chance to claim! 🚀\n\n#InterLink #ITLG #ITL",
+  "facets": [
+    {
+      "features": [
+        {
+          "tag": "$ITLG",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 16,
+        "byteStart": 11,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "InterLink",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 267,
+        "byteStart": 257,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "ITLG",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 273,
+        "byteStart": 268,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "ITL",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 278,
+        "byteStart": 274,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    }
+  ],
+  "links": [],
+  "embedded_texts": [],
+  "has_video": false,
+  "images": [
+    {
+      "file": "image_1.jpg",
+      "alt": "",
+      "sha256": "0d63a5cae79b752b29eab63204774740189fb1f5db4034bb005fac0234adffd5"
+    }
+  ]
+}

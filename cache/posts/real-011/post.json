@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "source_id": "real-011",
+  "url": "https://bsky.app/profile/brad365.bsky.social/post/3mvszof2qls26",
+  "author_handle": "brad365.bsky.social",
+  "fetched_at": "2026-11-19T04:49:27+00:00",
+  "text": "🤦‍♂️ 🖕A.I. and scammers\n\nAI deepfakes of Mark Carney used to push crypto investments | Deception Decoded\nwww.ctvnews.ca/video/2026/0...",
+  "facets": [
+    {
+      "features": [
+        {
+          "uri": "https://www.ctvnews.ca/video/2026/09/15/ai-deepfakes-of-mark-carney-used-to-push-crypto-investments-deception-decoded/",
+          "$type": "app.bsky.richtext.facet#link"
+        }
+      ],
+      "index": {
+        "byteEnd": 147,
+        "byteStart": 117,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    }
+  ],
+  "links": [
+    "https://www.ctvnews.ca/video/2026/09/15/ai-deepfakes-of-mark-carney-used-to-push-crypto-investments-deception-decoded/"
+  ],
+  "embedded_texts": [
+    "AI deepfakes of Mark Carney used to push crypto investments | Deception Decoded",
+    "AFP News Agency digital verification journalist Gwen Roley shines light on AI-generated videos of PM Carney advocating for investment in so-called ‘memecoins’."
+  ],
+  "has_video": false,
+  "images": [
+    {
+      "file": "image_1.jpg",
+      "alt": "",
+      "sha256": "01a85b008bf346cd522dbdf2422f9d8195b51989ee8871de190a63baa7262a5f"
+    }
+  ]
+}

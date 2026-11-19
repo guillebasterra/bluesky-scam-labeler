@@ -1,0 +1,53 @@
+{
+  "format": 1,
+  "source_id": "real-061",
+  "url": "https://bsky.app/profile/shortforcj.bsky.social/post/3my3dhqvou22r",
+  "author_handle": "shortforcj.bsky.social",
+  "fetched_at": "2026-11-19T04:50:11+00:00",
+  "text": "if you use #Discord, you might've already seen this scam attempt: a friend suddenly spamming every DM & server channel they're in with \"Mr. Beast giveaway\" screenshots directing users to a session-stealing link\n\n↓ details on how to secure your compromised account\n\nwww.bitdefender.com/en-gb/blog/h...",
+  "facets": [
+    {
+      "features": [
+        {
+          "tag": "Discord",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 19,
+        "byteStart": 11,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "uri": "https://www.bitdefender.com/en-gb/blog/hotforsecurity/hackers-are-using-stolen-discord-accounts-to-spread-fake-mrbeast-giveaways",
+          "$type": "app.bsky.richtext.facet#link"
+        }
+      ],
+      "index": {
+        "byteEnd": 302,
+        "byteStart": 267,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    }
+  ],
+  "links": [
+    "https://www.bitdefender.com/en-gb/blog/hotforsecurity/hackers-are-using-stolen-discord-accounts-to-spread-fake-mrbeast-giveaways"
+  ],
+  "embedded_texts": [
+    "Hackers are using stolen Discord accounts to spread fake MrBeast giveaways",
+    "Discord users are facing a growing wave of account hijackings that turn their profiles into tools for cybercriminals spreading scams."
+  ],
+  "has_video": false,
+  "images": [
+    {
+      "file": "image_1.jpg",
+      "alt": "",
+      "sha256": "3d58017889871d912e890d0b40062620a0716f3b631cde6c883b464b27fecd5e"
+    }
+  ]
+}

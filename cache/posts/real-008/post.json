@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "source_id": "real-008",
+  "url": "https://bsky.app/profile/atnj.org/post/3mz3duhwlx22v",
+  "author_handle": "atnj.org",
+  "fetched_at": "2026-11-19T04:49:23+00:00",
+  "text": "With crypto there may be no way to track who made money from letting Bolsonaro into the US.\n\nIf pardons are going for a million what's the going rate for asylum for would-be-dictators?\n\napnews.com/article/braz...",
+  "facets": [
+    {
+      "features": [
+        {
+          "uri": "https://apnews.com/article/brazil-election-bolsonaro-lula-trump-0e9afb7b43be56f04e91e249d28ccbf5",
+          "$type": "app.bsky.richtext.facet#link"
+        }
+      ],
+      "index": {
+        "byteEnd": 212,
+        "byteStart": 186,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    }
+  ],
+  "links": [
+    "https://apnews.com/article/brazil-election-bolsonaro-lula-trump-0e9afb7b43be56f04e91e249d28ccbf5"
+  ],
+  "embedded_texts": [
+    "What to know about the impact of Flávio Bolsonaro’s arrival in the US",
+    "Flávio Bolsonaro is now in Miami after fleeing to the U.S. following his defeat to Luiz Inácio Lula da Silva in Brazil’s presidential elections."
+  ],
+  "has_video": false,
+  "images": [
+    {
+      "file": "image_1.jpg",
+      "alt": "",
+      "sha256": "ca88a63b8103524ae155274bdf14aefecc1f602dbf9c0bcf74ab66e3c88ffef5"
+    }
+  ]
+}

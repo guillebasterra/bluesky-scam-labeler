@@ -1,0 +1,62 @@
+{
+  "format": 1,
+  "source_id": "real-056",
+  "url": "https://bsky.app/profile/tilgh.bsky.social/post/3n2g5mbitkc2m",
+  "author_handle": "tilgh.bsky.social",
+  "fetched_at": "2026-11-19T04:50:06+00:00",
+  "text": "#giveaway #crypto #discord\ninvitation : lien dans ma bio\nbonne chance à vous 🍀",
+  "facets": [
+    {
+      "features": [
+        {
+          "tag": "giveaway",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 9,
+        "byteStart": 0,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "crypto",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 17,
+        "byteStart": 10,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "discord",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 26,
+        "byteStart": 18,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    }
+  ],
+  "links": [],
+  "embedded_texts": [],
+  "has_video": false,
+  "images": [
+    {
+      "file": "image_1.jpg",
+      "alt": "",
+      "sha256": "a6d02a7ced8d408af7c7614dcd5541ee25ed0dfdd276f8c31a012ca7906b1029"
+    }
+  ]
+}

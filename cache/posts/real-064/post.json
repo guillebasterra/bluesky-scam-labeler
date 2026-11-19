@@ -1,0 +1,92 @@
+{
+  "format": 1,
+  "source_id": "real-064",
+  "url": "https://bsky.app/profile/cattrigger.bsky.social/post/3mvsme7zxqm2c",
+  "author_handle": "cattrigger.bsky.social",
+  "fetched_at": "2026-11-19T04:50:18+00:00",
+  "text": "The ULTIMATE AMERICAN POLITICIAN\n\nBonus Panel: https://www.patreon.com/CatTrigger/posts/169305039\n\n#comics #satire #indiecomics #webcomics",
+  "facets": [
+    {
+      "features": [
+        {
+          "uri": "https://www.patreon.com/CatTrigger/posts/169305039",
+          "$type": "app.bsky.richtext.facet#link"
+        }
+      ],
+      "index": {
+        "byteEnd": 97,
+        "byteStart": 47,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "comics",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 106,
+        "byteStart": 99,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "satire",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 114,
+        "byteStart": 107,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "indiecomics",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 127,
+        "byteStart": 115,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "webcomics",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 138,
+        "byteStart": 128,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    }
+  ],
+  "links": [
+    "https://www.patreon.com/CatTrigger/posts/169305039"
+  ],
+  "embedded_texts": [],
+  "has_video": false,
+  "images": [
+    {
+      "file": "image_1.jpg",
+      "alt": "A man and woman are in a lab with a tall politician, the politician turns into a mom 'n' pop shop.  COPY: We've built the ULTIMATE AMERICAN POLITICIAN!  Centrist PRIME!  What's your position on SMALL BUSINESS?   Not only do I SUPPORT SMALL BUSINESS!  I AM SMALL BUSINESS!  Transformer Sounds into Mom'n'Pop Shop.  What type of small business do-  -AI, Crypto, Surveillance Platform that collects data for the military.",
+      "sha256": "e511fa845382c01c83ab2b8c10d3e699c55cfaac98c7e758a12ccdf8d9d045be"
+    }
+  ]
+}

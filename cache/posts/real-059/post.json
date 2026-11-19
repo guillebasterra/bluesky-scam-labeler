@@ -1,0 +1,62 @@
+{
+  "format": 1,
+  "source_id": "real-059",
+  "url": "https://bsky.app/profile/ps-a.bsky.social/post/3mpvz5xvlj22u",
+  "author_handle": "ps-a.bsky.social",
+  "fetched_at": "2026-11-19T04:50:09+00:00",
+  "text": "#Art #DigitalArt \nI see the MrBeast scam so often on Discord that I decided to make my own version of it 😭\n\nCharacter was drawn by @jojoinai.bsky.social",
+  "facets": [
+    {
+      "features": [
+        {
+          "tag": "Art",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 4,
+        "byteStart": 0,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "DigitalArt",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 16,
+        "byteStart": 5,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "did": "did:plc:hrtxdcexdeazocquhkjn3xrh",
+          "$type": "app.bsky.richtext.facet#mention"
+        }
+      ],
+      "index": {
+        "byteEnd": 155,
+        "byteStart": 134,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    }
+  ],
+  "links": [],
+  "embedded_texts": [],
+  "has_video": false,
+  "images": [
+    {
+      "file": "image_1.jpg",
+      "alt": "A collage of a meme based on a popular discord scam that involves tricking people into thinking Mr Beast is doing a giveaway. But drawn in MS Paint, and with my OC emoting over it.",
+      "sha256": "4b4743591ffb317b50c0e7800b6dda32c45e3e992d061d6f3a5332044427fff3"
+    }
+  ]
+}

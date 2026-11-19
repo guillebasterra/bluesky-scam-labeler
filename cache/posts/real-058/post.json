@@ -1,0 +1,109 @@
+{
+  "format": 1,
+  "source_id": "real-058",
+  "url": "https://bsky.app/profile/coin-gabbar.bsky.social/post/3n2lbdh7xns2u",
+  "author_handle": "coin-gabbar.bsky.social",
+  "fetched_at": "2026-11-19T04:50:08+00:00",
+  "text": " Remittix Presale Tops $33.6M as Wallet Update Goes Live \n\nRemittix presale hits $33.69M at $0.35 per RTX with $2.3M left and six days to launch. \n\nFor More - www.coingabbar.com/en/remittix-presale-at-dollar3369m-wallet-recovery-now-opens \n\n#CoinGabbar #RemittixPresale #Remittix #Crypto #RTX",
+  "facets": [
+    {
+      "features": [
+        {
+          "uri": "https://www.coingabbar.com/en/remittix-presale-at-dollar3369m-wallet-recovery-now-opens",
+          "$type": "app.bsky.richtext.facet#link"
+        }
+      ],
+      "index": {
+        "byteEnd": 238,
+        "byteStart": 159,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "CoinGabbar",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 252,
+        "byteStart": 241,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "RemittixPresale",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 269,
+        "byteStart": 253,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "Remittix",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 279,
+        "byteStart": 270,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "Crypto",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 287,
+        "byteStart": 280,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "RTX",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 292,
+        "byteStart": 288,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    }
+  ],
+  "links": [
+    "https://www.coingabbar.com/en/remittix-presale-at-dollar3369m-wallet-recovery-now-opens"
+  ],
+  "embedded_texts": [
+    "Remittix Presale Tops $33.6M as Wallet Update Goes Live",
+    "Remittix presale hits $33.69M at $0.35 per RTX with $2.3M left and six days to launch. Wallet update is live. Full crypto presale news breakdown."
+  ],
+  "has_video": false,
+  "images": [
+    {
+      "file": "image_1.jpg",
+      "alt": "",
+      "sha256": "80195a54e5479b2873e899ae3424c970337998b2734089c60da6b37d011952c4"
+    }
+  ]
+}

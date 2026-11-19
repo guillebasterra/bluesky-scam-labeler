@@ -1,0 +1,36 @@
+{
+  "format": 1,
+  "source_id": "real-027",
+  "url": "https://bsky.app/profile/dailyherald.bsky.social/post/3n2dixjjdw725",
+  "author_handle": "dailyherald.bsky.social",
+  "fetched_at": "2026-11-19T04:49:39+00:00",
+  "text": "July 2026: Nigel Farage says he is considering 'buying Argentinian bonds', in a show of support for Javier Milei\n\nNovember 2026: Investors begin dumping their sovereign bonds in Argentina, as recession looms.\n\nIt's not looking great for Javier Milei... 👀\n\nwww.thelondoneconomic.com/politics/is-...",
+  "facets": [
+    {
+      "features": [
+        {
+          "uri": "https://www.thelondoneconomic.com/politics/is-argentina-in-recession-javier-milei-approval-rating-411651/",
+          "$type": "app.bsky.richtext.facet#link"
+        }
+      ],
+      "index": {
+        "byteEnd": 300,
+        "byteStart": 259,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    }
+  ],
+  "links": [
+    "https://www.thelondoneconomic.com/politics/is-argentina-in-recession-javier-milei-approval-rating-411651/"
+  ],
+  "embedded_texts": [],
+  "has_video": false,
+  "images": [
+    {
+      "file": "image_1.jpg",
+      "alt": "",
+      "sha256": "da2895802d587855fc2fd7cf0901ba12e0143be092d818411e30cf8126dc1231"
+    }
+  ]
+}

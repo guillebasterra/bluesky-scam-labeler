@@ -1,0 +1,81 @@
+{
+  "format": 1,
+  "source_id": "real-069",
+  "url": "https://bsky.app/profile/stevem2020.bsky.social/post/3lnv3g4rcks2i",
+  "author_handle": "stevem2020.bsky.social",
+  "fetched_at": "2026-11-19T04:50:25+00:00",
+  "text": "[Satire] Just imagine if that maniac journalist had violently attacked Mr. Poilievre with a question about how his housing plan is really just a giveaway to private housing corporations www.thebeaverton.com/2025/04/poil...\n#cdnpoli #vote_wisely #neverPoilievre",
+  "facets": [
+    {
+      "features": [
+        {
+          "uri": "https://www.thebeaverton.com/2025/04/poilievre-rushed-to-safety-after-actual-journalist-question-makes-it-past-security/",
+          "$type": "app.bsky.richtext.facet#link"
+        }
+      ],
+      "index": {
+        "byteEnd": 222,
+        "byteStart": 186,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "cdnpoli",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 231,
+        "byteStart": 223,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "vote_wisely",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 244,
+        "byteStart": 232,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "neverPoilievre",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 260,
+        "byteStart": 245,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    }
+  ],
+  "links": [
+    "https://www.thebeaverton.com/2025/04/poilievre-rushed-to-safety-after-actual-journalist-question-makes-it-past-security/"
+  ],
+  "embedded_texts": [
+    "Poilievre rushed to safety after actual journalist question makes it past security",
+    "CALGARY - During an outdoor campaign rally, security rushed a shaken Pierre Poilievre to safety after he was tragically struck by a lone question from a journalist."
+  ],
+  "has_video": false,
+  "images": [
+    {
+      "file": "image_1.jpg",
+      "alt": "",
+      "sha256": "49df850666c50390fa3b60e5d70b1b29986833ea6dd75f7bf3baa7b082f28fb4"
+    }
+  ]
+}

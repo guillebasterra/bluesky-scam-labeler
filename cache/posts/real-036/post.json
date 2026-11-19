@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "source_id": "real-036",
+  "url": "https://bsky.app/profile/jonnygf.bsky.social/post/3mhb3qwm4gs2y",
+  "author_handle": "jonnygf.bsky.social",
+  "fetched_at": "2026-11-19T04:49:45+00:00",
+  "text": "Nigel Farage offers to pay annual energy bill for entire UK street in controversial Reform giveaway - The Standard\n\napple.news/AdyqXHpH7QYC...",
+  "facets": [
+    {
+      "features": [
+        {
+          "uri": "https://apple.news/AdyqXHpH7QYC46LawAgOJuQ",
+          "$type": "app.bsky.richtext.facet#link"
+        }
+      ],
+      "index": {
+        "byteEnd": 142,
+        "byteStart": 116,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    }
+  ],
+  "links": [
+    "https://apple.news/AdyqXHpH7QYC46LawAgOJuQ"
+  ],
+  "embedded_texts": [
+    "Nigel Farage offers to pay annual energy bill for entire UK street in controversial Reform giveaway — The Standard",
+    "Reform’s Treasury spokesman Robert Jenrick said the public could enter the contest on a website where the party has set out its plans to cut fuel payments"
+  ],
+  "has_video": false,
+  "images": [
+    {
+      "file": "image_1.jpg",
+      "alt": "",
+      "sha256": "f0963a2da8f7c30219555c77e460d9dc24e4d33d946e1c1a8bb8badcce9526fb"
+    }
+  ]
+}

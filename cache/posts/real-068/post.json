@@ -1,0 +1,53 @@
+{
+  "format": 1,
+  "source_id": "real-068",
+  "url": "https://bsky.app/profile/lancetay.bsky.social/post/3lbomvrvxcc2f",
+  "author_handle": "lancetay.bsky.social",
+  "fetched_at": "2026-11-19T04:50:22+00:00",
+  "text": "#MeanwhileInCanada EDITORIAL: Why my cheque giveaway is great whereas Doug Ford’s cheque giveaway is desperate and terrible – by Justin Trudeau\n\nwww.thebeaverton.com/2024/11/edit...",
+  "facets": [
+    {
+      "features": [
+        {
+          "tag": "MeanwhileInCanada",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 18,
+        "byteStart": 0,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "uri": "https://www.thebeaverton.com/2024/11/editorial-why-my-cheque-giveaway-is-great-whereas-doug-fords-cheque-giveaway-is-desperate-and-terrible-by-justin-trudeau/",
+          "$type": "app.bsky.richtext.facet#link"
+        }
+      ],
+      "index": {
+        "byteEnd": 185,
+        "byteStart": 149,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    }
+  ],
+  "links": [
+    "https://www.thebeaverton.com/2024/11/editorial-why-my-cheque-giveaway-is-great-whereas-doug-fords-cheque-giveaway-is-desperate-and-terrible-by-justin-trudeau/"
+  ],
+  "embedded_texts": [
+    "EDITORIAL: Why my cheque giveaway is great whereas Doug Ford's cheque giveaway is desperate and terrible - by Justin Trudeau",
+    "Hello. It's me, Canada's most popular Prime Minister, Justin Trudeau. Here to tell you all the good news - that I feel your pain."
+  ],
+  "has_video": false,
+  "images": [
+    {
+      "file": "image_1.jpg",
+      "alt": "",
+      "sha256": "b03a31c2a1a5bfe7686424b1ac089f92cbdf4fadf1db9336f60c250256812b4a"
+    }
+  ]
+}

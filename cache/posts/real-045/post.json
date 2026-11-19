@@ -1,0 +1,36 @@
+{
+  "format": 1,
+  "source_id": "real-045",
+  "url": "https://bsky.app/profile/aftermath.site/post/3n2jqt4ll5s2b",
+  "author_handle": "aftermath.site",
+  "fetched_at": "2026-11-19T04:49:54+00:00",
+  "text": "On eve of GTA VI’s release, Mamdani promises support for NYC game developers\n\naftermath.site/zohran-mamdani...",
+  "facets": [
+    {
+      "features": [
+        {
+          "uri": "https://aftermath.site/zohran-mamdani-video-games-nyc-gta-6/",
+          "$type": "app.bsky.richtext.facet#link"
+        }
+      ],
+      "index": {
+        "byteEnd": 112,
+        "byteStart": 80,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    }
+  ],
+  "links": [
+    "https://aftermath.site/zohran-mamdani-video-games-nyc-gta-6/"
+  ],
+  "embedded_texts": [],
+  "has_video": false,
+  "images": [
+    {
+      "file": "image_1.jpg",
+      "alt": "",
+      "sha256": "a82f8ad38d3e3b40495e302cbd74cb9d07457d68adda29e0ec3a2a5ae860eb29"
+    }
+  ]
+}

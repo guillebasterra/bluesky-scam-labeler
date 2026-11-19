@@ -1,0 +1,123 @@
+{
+  "format": 1,
+  "source_id": "real-005",
+  "url": "https://bsky.app/profile/sightmagazine.bsky.social/post/3mylwbmf5vk2d",
+  "author_handle": "sightmagazine.bsky.social",
+  "fetched_at": "2026-11-19T04:49:21+00:00",
+  "text": "Argentine judge clears President Milei of wrongdoing in meme coin scandal @sightmagazine.bsky.social #Argentina #JavierMilei #Libra #memecoin #KarinaMilei \n\nsightmagazine.com.au/news/argenti...",
+  "facets": [
+    {
+      "features": [
+        {
+          "did": "did:plc:njdpt3vjbjbifq5fxofeet2x",
+          "$type": "app.bsky.richtext.facet#mention"
+        }
+      ],
+      "index": {
+        "byteEnd": 100,
+        "byteStart": 74,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "Argentina",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 111,
+        "byteStart": 101,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "JavierMilei",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 124,
+        "byteStart": 112,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "Libra",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 131,
+        "byteStart": 125,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "memecoin",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 141,
+        "byteStart": 132,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "KarinaMilei",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 154,
+        "byteStart": 142,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "uri": "https://sightmagazine.com.au/news/argentine-judge-clears-president-milei-of-wrongdoing-in-meme-coin-scandal/",
+          "$type": "app.bsky.richtext.facet#link"
+        }
+      ],
+      "index": {
+        "byteEnd": 193,
+        "byteStart": 157,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    }
+  ],
+  "links": [
+    "https://sightmagazine.com.au/news/argentine-judge-clears-president-milei-of-wrongdoing-in-meme-coin-scandal/"
+  ],
+  "embedded_texts": [
+    "Argentine judge clears President Milei of wrongdoing in meme coin scandal - Sight Magazine",
+    "An Argentine federal judge dropped a criminal investigation into President Javier Milei and his sister Karina Milei over a meme coin scandal."
+  ],
+  "has_video": false,
+  "images": [
+    {
+      "file": "image_1.jpg",
+      "alt": "",
+      "sha256": "a31644a642452cf45523c11e09503992f08bbd657a8099141ea6e58c05a7e0b2"
+    }
+  ]
+}

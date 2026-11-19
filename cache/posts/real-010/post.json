@@ -1,0 +1,53 @@
+{
+  "format": 1,
+  "source_id": "real-010",
+  "url": "https://bsky.app/profile/sproudfoot.bsky.social/post/3mpt7lfgsds2s",
+  "author_handle": "sproudfoot.bsky.social",
+  "fetched_at": "2026-11-19T04:49:26+00:00",
+  "text": "New from me. Mark Carney’s Oprah giveaway day, and a vexing question: if a new pipeline is a money-printing machine, why does no private company want to build it so that taxpayers have to? #cdnpoli\nwww.theglobeandmail.com/politics/opi...",
+  "facets": [
+    {
+      "features": [
+        {
+          "tag": "cdnpoli",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 199,
+        "byteStart": 191,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "uri": "https://www.theglobeandmail.com/politics/opinion/article-welcome-to-the-mark-carney-major-projects-sweepstakes/",
+          "$type": "app.bsky.richtext.facet#link"
+        }
+      ],
+      "index": {
+        "byteEnd": 239,
+        "byteStart": 200,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    }
+  ],
+  "links": [
+    "https://www.theglobeandmail.com/politics/opinion/article-welcome-to-the-mark-carney-major-projects-sweepstakes/"
+  ],
+  "embedded_texts": [
+    "Opinion: Welcome to the Mark Carney major projects sweepstakes",
+    "You get a port! And you get a tunnel! And everybody gets a pipeline, whether or not they want one!"
+  ],
+  "has_video": false,
+  "images": [
+    {
+      "file": "image_1.jpg",
+      "alt": "",
+      "sha256": "bc7c4801bc51e4d701b54d54ecd187fdda1535956864f4ebb3c4a406ed673489"
+    }
+  ]
+}

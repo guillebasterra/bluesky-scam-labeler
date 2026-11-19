@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "source_id": "real-052",
+  "url": "https://bsky.app/profile/cryptofox.news/post/3mulfybrrdu2u",
+  "author_handle": "cryptofox.news",
+  "fetched_at": "2026-11-19T04:49:59+00:00",
+  "text": "Jupiter just launched Universal Deposit! 🚀 Send tokens from ETH, Base, Arbitrum, or Sui & receive USDC directly in your Solana wallet. Seamless cross-chain bridging, swapping & routing for a flat $0.30 fee. Simplify your crypto transfers! #Jupiter #Solana #CrossChain #DeFi",
+  "facets": [],
+  "links": [
+    "https://cryptofox.news/news/jupiter-launches-universal-deposit-for-seamless-cross-chain-transfers"
+  ],
+  "embedded_texts": [
+    "Jupiter Launches Universal Deposit for Seamless Cross-Chain Transfers",
+    "Jupiter, a leading decentralized exchange aggregator on the Solana blockchain, has officially introduced a new cross-chain functionality titled Universal Deposit. This feature is designed to simplify the user experience …"
+  ],
+  "has_video": false,
+  "images": [
+    {
+      "file": "image_1.jpg",
+      "alt": "",
+      "sha256": "1694f24e9b127e96d00e1301a117e74b26e281324c0136a5b6c43c3099435688"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "source_id": "real-020",
+  "url": "https://bsky.app/profile/followthegrift.com/post/3n27ci6gwrx2c",
+  "author_handle": "followthegrift.com",
+  "fetched_at": "2026-11-19T04:49:34+00:00",
+  "text": "From our ledger: Royalties from the $TRUMP memecoin: $635M (on an official record). Sources and any response from those named: https://followthegrift.com/items/trump-memecoin-royalties/",
+  "facets": [
+    {
+      "features": [
+        {
+          "uri": "https://followthegrift.com/items/trump-memecoin-royalties/",
+          "$type": "app.bsky.richtext.facet#link"
+        }
+      ],
+      "index": {
+        "byteEnd": 185,
+        "byteStart": 127,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    }
+  ],
+  "links": [
+    "https://followthegrift.com/items/trump-memecoin-royalties/"
+  ],
+  "embedded_texts": [
+    "Royalties from the $TRUMP memecoin ($635M) · Donald J. Trump · Follow the Grift",
+    "His 2025 financial disclosure reports $635,068,835 in royalties to CIC Digital LLC, his memecoin and NFT licensing company, under a license agreement with…"
+  ],
+  "has_video": false,
+  "images": [
+    {
+      "file": "image_1.jpg",
+      "alt": "",
+      "sha256": "6d9b69cae59586a6454f13123c29ced67760224171e860f7e724bd6fa093abac"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "source_id": "real-031",
+  "url": "https://bsky.app/profile/crystal159.bsky.social/post/3lvelvab7yk2b",
+  "author_handle": "crystal159.bsky.social",
+  "fetched_at": "2026-11-19T04:49:42+00:00",
+  "text": ".\nPresident Emmanuel Macron said Friday, August 1, France had carried out its first airdrop of humanitarian supplies into Gaza, after UN-backed experts warned the Israeli-blockaded Palestinian territory was slipping into famine.",
+  "facets": [],
+  "links": [
+    "https://www.lemonde.fr/en/international/article/2025/08/01/france-carries-out-aid-airdrop-in-gaza_6743982_4.html"
+  ],
+  "embedded_texts": [
+    "France carries out aid airdrop in Gaza",
+    "France will air-drop 40 tonnes of aid into Gaza from Friday, Foreign Minister Jean-Noël Barrot said."
+  ],
+  "has_video": false,
+  "images": [
+    {
+      "file": "image_1.jpg",
+      "alt": "",
+      "sha256": "a80cdad213bb9bd5bf466ceece71817db6d89695cff5aa911310e5b5ffd30a6f"
+    }
+  ]
+}

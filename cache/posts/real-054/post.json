@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "source_id": "real-054",
+  "url": "https://bsky.app/profile/realemmajane665.bsky.social/post/3mx72azlsyk2j",
+  "author_handle": "realemmajane665.bsky.social",
+  "fetched_at": "2026-11-19T04:50:04+00:00",
+  "text": "Turn your daily steps into Bitcoin! Download BitWalk here for double rewards: bitwalk.go.link?adj_t=1kewl8oe",
+  "facets": [
+    {
+      "features": [
+        {
+          "uri": "https://bitwalk.go.link/?adj_t=1kewl8oe",
+          "$type": "app.bsky.richtext.facet#link"
+        }
+      ],
+      "index": {
+        "byteEnd": 108,
+        "byteStart": 78,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    }
+  ],
+  "links": [
+    "https://bitwalk.go.link/?adj_t=1kewl8oe"
+  ],
+  "embedded_texts": [
+    "BitWalk|Earn Bitcoin every day - Apps on Google Play",
+    "Earn Bitcoin every day just by walking!"
+  ],
+  "has_video": false,
+  "images": [
+    {
+      "file": "image_1.jpg",
+      "alt": "",
+      "sha256": "1f84b2bc97635c17629e36930b0565b0eacd62f35bf3e0f99d7621f9c80c404f"
+    }
+  ]
+}

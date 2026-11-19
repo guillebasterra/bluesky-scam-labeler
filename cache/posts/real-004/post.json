@@ -1,0 +1,53 @@
+{
+  "format": 1,
+  "source_id": "real-004",
+  "url": "https://bsky.app/profile/halconada.bsky.social/post/3mq5raha4ks2r",
+  "author_handle": "halconada.bsky.social",
+  "fetched_at": "2026-11-19T04:49:20+00:00",
+  "text": "Caso $LIBRA:\n\nSegún los inversores que reclaman volver a ser querellantes, el colapso de la memecoin incluyó “la instrumentación de la figura del presidente Javier Milei como garante máximo de confianza” con su posteo, lo que sirvió para un “lavado de prestigio”\nwww.lanacion.com.ar/politica/cas...",
+  "facets": [
+    {
+      "features": [
+        {
+          "tag": "$LIBRA",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 11,
+        "byteStart": 5,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "uri": "https://www.lanacion.com.ar/politica/caso-libra-un-inversor-apelo-su-exclusion-arbitraria-como-querellante-y-acuso-al-juez-de-recurir-a-nid08072026/",
+          "$type": "app.bsky.richtext.facet#link"
+        }
+      ],
+      "index": {
+        "byteEnd": 311,
+        "byteStart": 276,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    }
+  ],
+  "links": [
+    "https://www.lanacion.com.ar/politica/caso-libra-un-inversor-apelo-su-exclusion-arbitraria-como-querellante-y-acuso-al-juez-de-recurir-a-nid08072026/"
+  ],
+  "embedded_texts": [
+    "Caso $LIBRA: los inversores apelaron su exclusión “arbitraria” como querellante y acusaron al juez de recurrir a “premisas falsas”",
+    "Cuestionaron a Martínez de Giorgi por borrarlos como querellante y apuntaron al “lavado de prestigio” que habría asumido Milei en la operatoria con la criptomoneda"
+  ],
+  "has_video": false,
+  "images": [
+    {
+      "file": "image_1.jpg",
+      "alt": "",
+      "sha256": "6e3b9c1021c65475b6d19270f47068cd61c77d4bdc73e8dc8c377cc5f582f09b"
+    }
+  ]
+}

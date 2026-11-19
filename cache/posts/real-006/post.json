@@ -1,0 +1,47 @@
+{
+  "format": 1,
+  "source_id": "real-006",
+  "url": "https://bsky.app/profile/ownfeed.bsky.social/post/3mywyqyqr3322",
+  "author_handle": "ownfeed.bsky.social",
+  "fetched_at": "2026-11-19T04:49:21+00:00",
+  "text": "From crypto flooding the US midterms to Argentina's President Javier Milei being cleared of fraud, we round up the crypto stories of the week https://t.co/t3hZ2GhywA\n\nSource: @Reuters on X\nOriginal Post:\nhttps://x.com/Reuters/status/2115456050015199530",
+  "facets": [
+    {
+      "features": [
+        {
+          "uri": "https://t.co/t3hZ2GhywA",
+          "$type": "app.bsky.richtext.facet#link"
+        }
+      ],
+      "index": {
+        "byteEnd": 165,
+        "byteStart": 142,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "uri": "https://x.com/Reuters/status/2115456050015199530",
+          "$type": "app.bsky.richtext.facet#link"
+        }
+      ],
+      "index": {
+        "byteEnd": 252,
+        "byteStart": 204,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    }
+  ],
+  "links": [
+    "https://t.co/t3hZ2GhywA",
+    "https://x.com/Reuters/status/2115456050015199530"
+  ],
+  "embedded_texts": [
+    "Video from X"
+  ],
+  "has_video": true,
+  "images": []
+}

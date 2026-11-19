@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "source_id": "real-018",
+  "url": "https://bsky.app/profile/jeremyfox1.bsky.social/post/3mvmrosxcxk22",
+  "author_handle": "jeremyfox1.bsky.social",
+  "fetched_at": "2026-11-19T04:49:32+00:00",
+  "text": "Peter Oborne on crypto billionaires, Starmer's corrupt indulgence towards them and what can be done to rescue UK democracy: zeteo.uk/p/billionair...",
+  "facets": [
+    {
+      "features": [
+        {
+          "uri": "https://zeteo.uk/p/billionaires-are-poisoning-british?utm_source=substack&publication_id=9166732&post_id=215852422&utm_medium=email&utm_content=share&utm_campaign=email-share&triggerShare=true&isFreemail=false&r=58ylne&triedRedirect=true",
+          "$type": "app.bsky.richtext.facet#link"
+        }
+      ],
+      "index": {
+        "byteEnd": 148,
+        "byteStart": 124,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    }
+  ],
+  "links": [
+    "https://zeteo.uk/p/billionaires-are-poisoning-british?utm_source=substack&publication_id=9166732&post_id=215852422&utm_medium=email&utm_content=share&utm_campaign=email-share&triggerShare=true&isFreemail=false&r=58ylne&triedRedirect=true"
+  ],
+  "embedded_texts": [
+    "Billionaire Donors Are Poisoning British Politics – But There Is a Solution",
+    "Keir Starmer and Labour had a chance to end a bent system, now being exploited by Reform to allow the mega-rich to buy British politics. They blew it, and more racism and Islamophobia are the result."
+  ],
+  "has_video": false,
+  "images": [
+    {
+      "file": "image_1.jpg",
+      "alt": "",
+      "sha256": "ba84ca87192523f159bd97fdc7e4f1eda5921cb418440abcd7adfd05bdc2deb7"
+    }
+  ]
+}

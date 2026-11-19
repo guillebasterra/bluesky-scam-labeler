@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "source_id": "real-029",
+  "url": "https://bsky.app/profile/minibubbly.bsky.social/post/3n2lphrsals2s",
+  "author_handle": "minibubbly.bsky.social",
+  "fetched_at": "2026-11-19T04:49:40+00:00",
+  "text": "Prime Minister Mark Carney calls Putin a liar and calls him out.\n🟥🍁🟥\n\nwww.youtube.com/watch?v=tUAq...",
+  "facets": [
+    {
+      "features": [
+        {
+          "uri": "https://www.youtube.com/watch?v=tUAqR8cv3Pk",
+          "$type": "app.bsky.richtext.facet#link"
+        }
+      ],
+      "index": {
+        "byteEnd": 110,
+        "byteStart": 79,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    }
+  ],
+  "links": [
+    "https://www.youtube.com/watch?v=tUAqR8cv3Pk"
+  ],
+  "embedded_texts": [
+    "Mark Carney Confronts Vladimir Putin Over Ukraine & Sanctions at APEC Summit | VERTEX",
+    "YouTube video by VERTEX"
+  ],
+  "has_video": false,
+  "images": [
+    {
+      "file": "image_1.jpg",
+      "alt": "",
+      "sha256": "8f8e6925d9cbb93c227018845cad74202845cb49971d1a41383bb0cd9eb4ce5d"
+    }
+  ]
+}

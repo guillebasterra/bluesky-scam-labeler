@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "source_id": "real-039",
+  "url": "https://bsky.app/profile/tallyannae.bsky.social/post/3modiof3zl22s",
+  "author_handle": "tallyannae.bsky.social",
+  "fetched_at": "2026-11-19T04:49:49+00:00",
+  "text": "Ron plans to steal our land!\nDestruction of public education and local government is his goal.\n\nDeSantis signs law to inventory unused school land. \nIs a giveaway next? www.tampabay.com/news/educati...",
+  "facets": [
+    {
+      "features": [
+        {
+          "uri": "https://www.tampabay.com/news/education/2026/06/15/desantis-signs-law-inventory-unused-school-land-is-giveaway-next/?utm_source=NewsAlerts&utm_medium=Sailthru&utm_campaign=061526_NewsAlerts_eduroundup",
+          "$type": "app.bsky.richtext.facet#link"
+        }
+      ],
+      "index": {
+        "byteEnd": 201,
+        "byteStart": 169,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    }
+  ],
+  "links": [
+    "https://www.tampabay.com/news/education/2026/06/15/desantis-signs-law-inventory-unused-school-land-is-giveaway-next/?utm_source=NewsAlerts&utm_medium=Sailthru&utm_campaign=061526_NewsAlerts_eduroundup"
+  ],
+  "embedded_texts": [
+    "DeSantis signs law to inventory unused school land. Is a giveaway next?",
+    "A roundup of Florida education news from around the state"
+  ],
+  "has_video": false,
+  "images": [
+    {
+      "file": "image_1.jpg",
+      "alt": "",
+      "sha256": "a94aacfd425f4ed67956987c5a7283adb72250b5fb26e277fb675e32edf00eae"
+    }
+  ]
+}

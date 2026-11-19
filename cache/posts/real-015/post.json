@@ -1,0 +1,67 @@
+{
+  "format": 1,
+  "source_id": "real-015",
+  "url": "https://bsky.app/profile/crypto.at.thenote.app/post/3muvzmu6rfk25",
+  "author_handle": "crypto.at.thenote.app",
+  "fetched_at": "2026-11-19T04:49:30+00:00",
+  "text": "Bukele Denies El Salvador Transferred Its Bitcoin Reserve\n\nPresident Nayib Bukele denied claims that El Salvador was ceding control of its strategic bitcoin reserve to a private operator, calling these allegations “totally false.” Bukele stressed that only Chivo Wallet sh…\n#btc #crypto #cryptowallet",
+  "facets": [
+    {
+      "features": [
+        {
+          "tag": "cryptowallet",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 306,
+        "byteStart": 293,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "crypto",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 292,
+        "byteStart": 285,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "btc",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 284,
+        "byteStart": 280,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    }
+  ],
+  "links": [
+    "https://news.bitcoin.com/crypto-news/bukele-denies-el-salvador-transferred-its-bitcoin-reserve/"
+  ],
+  "embedded_texts": [
+    "Bukele Denies El Salvador Transferred Its Bitcoin Reserve",
+    "President Nayib Bukele denied claims that El Salvador was ceding control of its strategic bitcoin reserve to a private operator, calling these allegations “totally false.” Bukele stressed that only Chivo Wallet shares were transferred to a private operator, not the BTC the nation owns.   Bukele Denies El Salvador Transferred Its Bitcoin Reserve to a […]"
+  ],
+  "has_video": false,
+  "images": [
+    {
+      "file": "image_1.jpg",
+      "alt": "",
+      "sha256": "5b25da46d67df3c45728393ce2860f4ae2fa7d0252e988cfe191a3413cc4def6"
+    }
+  ]
+}

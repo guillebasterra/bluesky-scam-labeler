@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "source_id": "real-044",
+  "url": "https://bsky.app/profile/robertscotthorton.bsky.social/post/3n2jgh34k3k2y",
+  "author_handle": "robertscotthorton.bsky.social",
+  "fetched_at": "2026-11-19T04:49:53+00:00",
+  "text": "JD Vance literally said this. Not the Onion. Was there ever a less credible vice president? www.theguardian.com/us-news/2026...",
+  "facets": [
+    {
+      "features": [
+        {
+          "uri": "https://www.theguardian.com/us-news/2026/nov/17/jd-vance-democrats-trans-sports-flight-stoppage",
+          "$type": "app.bsky.richtext.facet#link"
+        }
+      ],
+      "index": {
+        "byteEnd": 127,
+        "byteStart": 92,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    }
+  ],
+  "links": [
+    "https://www.theguardian.com/us-news/2026/nov/17/jd-vance-democrats-trans-sports-flight-stoppage"
+  ],
+  "embedded_texts": [
+    "JD Vance blames Democrats for flight stoppage, claiming ‘obsession with men in women’s sports’",
+    "The stoppage was seemingly caused by the transition from copper telecommunication lines"
+  ],
+  "has_video": false,
+  "images": [
+    {
+      "file": "image_1.jpg",
+      "alt": "",
+      "sha256": "530eb4e848cf15c9d7e0e9830e9a0c7fd20a607e451bf9db4d168af4b7e7a5de"
+    }
+  ]
+}

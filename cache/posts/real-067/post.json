@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "source_id": "real-067",
+  "url": "https://bsky.app/profile/thedailybeast.bsky.social/post/3n2h6hkrjsa2z",
+  "author_handle": "thedailybeast.bsky.social",
+  "fetched_at": "2026-11-19T04:50:21+00:00",
+  "text": "Trump's concerning obsession with AI slop shows no signs of stopping.\n",
+  "facets": [],
+  "links": [
+    "https://www.thedailybeast.com/trump-sparks-calls-for-the-25th-amendment-over-his-ai-slop-fantasy?utm_source=bsky_owned_snd&utm_medium=bsky&utm_campaign=owned_social"
+  ],
+  "embedded_texts": [
+    "Trump Sparks Calls for the 25th Amendment Over His AI Slop Fantasy",
+    "Trump is again facing calls to be removed from office after he posted strange AI-generated images."
+  ],
+  "has_video": false,
+  "images": [
+    {
+      "file": "image_1.jpg",
+      "alt": "",
+      "sha256": "5373d2b302d777f6162c2af412d9aa93812f0ea20a07d5fa4d93377014749a1a"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "source_id": "real-038",
+  "url": "https://bsky.app/profile/krisgoldsmith85.bsky.social/post/3llrej7kdis2t",
+  "author_handle": "krisgoldsmith85.bsky.social",
+  "fetched_at": "2026-11-19T04:49:48+00:00",
+  "text": "🚨 GIVEAWAY: Win Rachel Maddow’s PREQUEL before the paperback drops.\n\nPenguin Random House saw the Antifascist Book Club—and now I’m giving away early copies.\n\nJust refer friends to my Substack: onoffense.substack.com/p/prequel-gi...",
+  "facets": [
+    {
+      "features": [
+        {
+          "uri": "https://onoffense.substack.com/p/prequel-giveaway",
+          "$type": "app.bsky.richtext.facet#link"
+        }
+      ],
+      "index": {
+        "byteEnd": 241,
+        "byteStart": 203,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    }
+  ],
+  "links": [
+    "https://onoffense.substack.com/p/prequel-giveaway",
+    "https://open.substack.com/pub/onoffense/p/prequel-giveaway"
+  ],
+  "embedded_texts": [
+    "Win PREQUEL by Rachel Maddow Before the Paperback Release",
+    "Help grow the On Offense community and get early access to the paperback edition of Maddow’s powerful history of American fascism."
+  ],
+  "has_video": false,
+  "images": [
+    {
+      "file": "image_1.jpg",
+      "alt": "",
+      "sha256": "ccd85607331f9bc2946d0bdc19905dba230b7fa013d9f297d763f8c20bef7f26"
+    }
+  ]
+}

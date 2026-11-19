@@ -1,0 +1,83 @@
+{
+  "format": 1,
+  "source_id": "real-021",
+  "url": "https://bsky.app/profile/desderamona.bsky.social/post/3n2mkkg6cp22v",
+  "author_handle": "desderamona.bsky.social",
+  "fetched_at": "2026-11-19T04:49:35+00:00",
+  "text": "“… The letters to Donald Trump Jr and Eric Trump center on World Liberty Financial, the crypto venture the family co-founded. …”\n\n#Jr\n#DonJr\n#ddrm\nbsky.app/profile/desd...",
+  "facets": [
+    {
+      "features": [
+        {
+          "tag": "Jr",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 141,
+        "byteStart": 138,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "DonJr",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 148,
+        "byteStart": 142,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "ddrm",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 154,
+        "byteStart": 149,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "uri": "https://bsky.app/profile/desderamona.bsky.social/post/3lxv5hcomdk23",
+          "$type": "app.bsky.richtext.facet#link"
+        }
+      ],
+      "index": {
+        "byteEnd": 179,
+        "byteStart": 155,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    }
+  ],
+  "links": [
+    "https://bsky.app/profile/desderamona.bsky.social/post/3lxv5hcomdk23",
+    "https://www.bbc.com/news/articles/ckgjgyyqgvyo"
+  ],
+  "embedded_texts": [
+    "‘Trump and sons' stake in crypto firm worth $5bn’\n\n“The crypto token backed by the Trump family has started publicly trading, giving the holdings owned by the US president and his sons a value of roughly $5bn (£3.7bn).”\n\n#grift\n#ddrm\nwww.bbc.com/news/article...",
+    "Trump and sons' stake in crypto firm worth $5bn",
+    "World Liberty Financial, launched by the Trumps during the presidential campaign, begins trading."
+  ],
+  "has_video": false,
+  "images": [
+    {
+      "file": "image_1.jpg",
+      "alt": "",
+      "sha256": "8c6a24838ecd2b43cff62d50145dbc879535d1201ca75e67e8172fae0f4b223f"
+    }
+  ]
+}

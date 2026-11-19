@@ -1,0 +1,55 @@
+{
+  "format": 1,
+  "source_id": "real-009",
+  "url": "https://bsky.app/profile/nickshaw.ca/post/3ltaqmvslec2e",
+  "author_handle": "nickshaw.ca",
+  "fetched_at": "2026-11-19T04:49:25+00:00",
+  "text": "@nytimes.com I followed a strange ad on one of your articles and it took me to a site pretending to be the CBC. The article dated today claimed that Justin Trudeau was being sworn in as prime minister next was launching a crypto initiative… I suggest looking into your ad partnerships: juicedudez.com",
+  "facets": [
+    {
+      "features": [
+        {
+          "did": "did:plc:eclio37ymobqex2ncko63h4r",
+          "$type": "app.bsky.richtext.facet#mention"
+        }
+      ],
+      "index": {
+        "byteEnd": 12,
+        "byteStart": 0,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "uri": "https://juicedudez.com",
+          "$type": "app.bsky.richtext.facet#link"
+        }
+      ],
+      "index": {
+        "byteEnd": 302,
+        "byteStart": 288,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    }
+  ],
+  "links": [
+    "https://juicedudez.com"
+  ],
+  "embedded_texts": [],
+  "has_video": false,
+  "images": [
+    {
+      "file": "image_1.jpg",
+      "alt": "",
+      "sha256": "040dd510c478f60a21ad810dbe65b243133c7f93c5f8f0a1e361a465166b99db"
+    },
+    {
+      "file": "image_2.jpg",
+      "alt": "",
+      "sha256": "ac590f924aa25b103011228b4572a20fb8d7082b935bb6f6109274483bc86834"
+    }
+  ]
+}

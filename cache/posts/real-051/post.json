@@ -1,0 +1,162 @@
+{
+  "format": 1,
+  "source_id": "real-051",
+  "url": "https://bsky.app/profile/rwatimes.bsky.social/post/3mul2hpuwtm26",
+  "author_handle": "rwatimes.bsky.social",
+  "fetched_at": "2026-11-19T04:49:58+00:00",
+  "text": "Changelly to Give Away $20,000 in Gold-Backed XAUT with Support from Tether\nSep 02 2026 15:09 UTC\nKingstown, St. Vincent and the Grenadines, 2nd September 2026, FinanceWire\n#changelly #tether-gold #xaut #golden-boost-campaign #usdt #crypto-exchange #tokenized-gold #giveaway #digital-gold",
+  "facets": [
+    {
+      "features": [
+        {
+          "uri": "https://rwatimes.io/articles/finbold-changelly-to-give-away-20-000-in-gold-backed-xaut-with-support-from-tether-783697216?utm_source=bluesky",
+          "$type": "app.bsky.richtext.facet#link"
+        }
+      ],
+      "index": {
+        "byteEnd": 75,
+        "byteStart": 0,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "changelly",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 183,
+        "byteStart": 173,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "tether-gold",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 196,
+        "byteStart": 184,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "xaut",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 202,
+        "byteStart": 197,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "golden-boost-campaign",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 225,
+        "byteStart": 203,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "usdt",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 231,
+        "byteStart": 226,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "crypto-exchange",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 248,
+        "byteStart": 232,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "tokenized-gold",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 264,
+        "byteStart": 249,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "giveaway",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 274,
+        "byteStart": 265,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "digital-gold",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 288,
+        "byteStart": 275,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    }
+  ],
+  "links": [
+    "https://rwatimes.io/articles/finbold-changelly-to-give-away-20-000-in-gold-backed-xaut-with-support-from-tether-783697216?utm_source=bluesky"
+  ],
+  "embedded_texts": [],
+  "has_video": false,
+  "images": [
+    {
+      "file": "image_1.jpg",
+      "alt": "Changelly to Give Away $20,000 in Gold-Backed XAUT with Support from Tether",
+      "sha256": "9c190a974772b7d7362fbd662124e43dcb01c245d713d4712da4bfc1da3f5503"
+    }
+  ]
+}

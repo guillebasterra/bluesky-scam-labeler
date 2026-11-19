@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "source_id": "real-040",
+  "url": "https://bsky.app/profile/financialtimes.com/post/3n2dvm7d7s62i",
+  "author_handle": "financialtimes.com",
+  "fetched_at": "2026-11-19T04:49:49+00:00",
+  "text": "New York socialists back Alexandria Ocasio-Cortez for 2028 presidential race ft.trib.al/et0cANr",
+  "facets": [
+    {
+      "features": [
+        {
+          "uri": "https://ft.trib.al/et0cANr",
+          "$type": "app.bsky.richtext.facet#link"
+        }
+      ],
+      "index": {
+        "byteEnd": 95,
+        "byteStart": 77,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    }
+  ],
+  "links": [
+    "https://ft.trib.al/et0cANr"
+  ],
+  "embedded_texts": [
+    "New York socialists back Alexandria Ocasio-Cortez for 2028 presidential race",
+    "Democratic congresswoman has been touted as a possible candidate but not said if she will run"
+  ],
+  "has_video": false,
+  "images": [
+    {
+      "file": "image_1.jpg",
+      "alt": "",
+      "sha256": "26be8bb0207b8505ee5bf241031981185a6ac7dc87b20ea791fd328e1c24f478"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "source_id": "real-014",
+  "url": "https://bsky.app/profile/whirlwindhelp.bsky.social/post/3lcj2glq3n224",
+  "author_handle": "whirlwindhelp.bsky.social",
+  "fetched_at": "2026-11-19T04:49:30+00:00",
+  "text": "El Salvador President Bukele (sometimes called the Trump of El Salvador) pumped crypto for Chill Guy along with Indian PM Modi on X. Crypto is funding rightwing ppl around the globe. We can take some of that money imo if we understand what's happening, defund them\n\nprotos.com/nayib-bukele...",
+  "facets": [
+    {
+      "features": [
+        {
+          "uri": "https://protos.com/nayib-bukele-tweet-pumps-chill-guy-memecoin-amid-creators-legal-threats/",
+          "$type": "app.bsky.richtext.facet#link"
+        }
+      ],
+      "index": {
+        "byteEnd": 292,
+        "byteStart": 266,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    }
+  ],
+  "links": [
+    "https://protos.com/nayib-bukele-tweet-pumps-chill-guy-memecoin-amid-creators-legal-threats/"
+  ],
+  "embedded_texts": [
+    "Nayib Bukele tweet pumps Chill Guy memecoin amid creator’s legal threats",
+    "As bitcoin rallied, Nayib Bukele tweeted the Just A Chill Guy meme. Immediately, Solana traders pumped that memecoin 65% within 90 minutes."
+  ],
+  "has_video": false,
+  "images": [
+    {
+      "file": "image_1.jpg",
+      "alt": "",
+      "sha256": "57dddb6aa5905e8c20cef814af7abaa1491218104b9430a842b01a80f40392a5"
+    }
+  ]
+}

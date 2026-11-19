@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "source_id": "real-060",
+  "url": "https://bsky.app/profile/booksbriefly.bsky.social/post/3muh42yjioq23",
+  "author_handle": "booksbriefly.bsky.social",
+  "fetched_at": "2026-11-19T04:50:10+00:00",
+  "text": "MrBeast released his first novel with James Patterson, using a $1 million giveaway and hidden clues to convert his 500M+ YouTube audience into readers.\n",
+  "facets": [],
+  "links": [
+    "https://briefly.co/anchor/Books/story/mrbeasts-new-challenge-convincing-fans-to-buy-his-first-book?hl=1&f=bluesky_bologna&utm_source=Bluesky&utm_medium=auto&utm_content=unhighlighted&utm_campaign=Books"
+  ],
+  "embedded_texts": [
+    "Save What Matters",
+    "Curate Feeds | Make Collections | Customize Email Briefs"
+  ],
+  "has_video": false,
+  "images": [
+    {
+      "file": "image_1.jpg",
+      "alt": "",
+      "sha256": "fef26faea0a8fd9a86de6c930a33a0efd9a7843c938b3a91318b933527d3f040"
+    }
+  ]
+}

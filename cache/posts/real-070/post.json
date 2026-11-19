@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "source_id": "real-070",
+  "url": "https://bsky.app/profile/boboispost.ing/post/3mh6jwa7sk224",
+  "author_handle": "boboispost.ing",
+  "fetched_at": "2026-11-19T04:50:26+00:00",
+  "text": "$14.49 a jar???? I am rallying support to get Claudia Sheinbaum to airdrop Mayonesa McCormick into war-afflicted American cities.",
+  "facets": [],
+  "links": [],
+  "embedded_texts": [
+    "i tried to warn you sons of bitches it wouldn't end with the cutesy squeezy bottle. but you all refused to listen"
+  ],
+  "has_video": false,
+  "images": [
+    {
+      "file": "image_1.jpg",
+      "alt": "some shelves of graza branded squeeze bottle mayo and aioli at a grocery store. graza is the influencer olive oil that's not very good",
+      "sha256": "19c5d30ceb3160ecb585cadad8b6df03ee8a4109c428188579d35c8a03ea472c"
+    }
+  ]
+}

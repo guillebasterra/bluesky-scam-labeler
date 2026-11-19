@@ -1,0 +1,92 @@
+{
+  "format": 1,
+  "source_id": "real-022",
+  "url": "https://bsky.app/profile/rwatimes.bsky.social/post/3mseqmfzsuv2j",
+  "author_handle": "rwatimes.bsky.social",
+  "fetched_at": "2026-11-19T04:49:36+00:00",
+  "text": "TRUMP crypto faces calls for SEC probe over ‘illegal scam’ claims\nAug 05 2026 07:15 UTC\nSen. Warren wants SEC to probe Trump memecoin after over 1M investors lost nearly $4B amid elusive ethics deal that could stall CLARITY Act.\n#trump-memecoin #sec-probe #elizabeth-warren #rug-pull",
+  "facets": [
+    {
+      "features": [
+        {
+          "uri": "https://rwatimes.io/articles/ambcrypto-trump-crypto-faces-calls-for-sec-probe-over-illegal-scam-claims-1846423608?utm_source=bluesky",
+          "$type": "app.bsky.richtext.facet#link"
+        }
+      ],
+      "index": {
+        "byteEnd": 65,
+        "byteStart": 0,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "trump-memecoin",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 248,
+        "byteStart": 233,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "sec-probe",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 259,
+        "byteStart": 249,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "elizabeth-warren",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 277,
+        "byteStart": 260,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "rug-pull",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 287,
+        "byteStart": 278,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    }
+  ],
+  "links": [
+    "https://rwatimes.io/articles/ambcrypto-trump-crypto-faces-calls-for-sec-probe-over-illegal-scam-claims-1846423608?utm_source=bluesky"
+  ],
+  "embedded_texts": [],
+  "has_video": false,
+  "images": [
+    {
+      "file": "image_1.jpg",
+      "alt": "TRUMP crypto faces calls for SEC probe over ‘illegal scam’ claims",
+      "sha256": "047ce555377a7323b1cd8ab4c5bb61dbdce130c3b3fb6db633950c06bc6a3299"
+    }
+  ]
+}

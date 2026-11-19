@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "source_id": "real-042",
+  "url": "https://bsky.app/profile/newrepublic.com/post/3n2hh4qaudw27",
+  "author_handle": "newrepublic.com",
+  "fetched_at": "2026-11-19T04:49:51+00:00",
+  "text": "DOJ Threatens Elizabeth Warren Over Trump Investigations trib.al/KEek7tP",
+  "facets": [
+    {
+      "features": [
+        {
+          "uri": "https://trib.al/KEek7tP",
+          "$type": "app.bsky.richtext.facet#link"
+        }
+      ],
+      "index": {
+        "byteEnd": 72,
+        "byteStart": 57,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    }
+  ],
+  "links": [
+    "https://trib.al/KEek7tP"
+  ],
+  "embedded_texts": [
+    "DOJ Threatens Elizabeth Warren Over Trump Investigations",
+    "Stop asking questions or else."
+  ],
+  "has_video": false,
+  "images": [
+    {
+      "file": "image_1.jpg",
+      "alt": "",
+      "sha256": "5d10583ffd19ea68344234da953266cf8ec1c50392bcdcd6beda6262a651b4f6"
+    }
+  ]
+}

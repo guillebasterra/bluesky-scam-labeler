@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "source_id": "real-007",
+  "url": "https://bsky.app/profile/ccfz.bsky.social/post/3lgt7slw7tk26",
+  "author_handle": "ccfz.bsky.social",
+  "fetched_at": "2026-11-19T04:49:22+00:00",
+  "text": "Eu sou obrigada a acreditar nisso ?? Ahhhh, cartuxo.... Isso só engana g@do ! Kkkkkkkkkk \nHackers invadem Twitter de Bolsonaro para promover memecoin $BRAZIL portaldobitcoin.uol.com.br/hackers-inva...",
+  "facets": [
+    {
+      "features": [
+        {
+          "uri": "https://portaldobitcoin.uol.com.br/hackers-invadem-twitter-de-bolsonaro-para-promover-memecoin-brazil/",
+          "$type": "app.bsky.richtext.facet#link"
+        }
+      ],
+      "index": {
+        "byteEnd": 201,
+        "byteStart": 159,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    }
+  ],
+  "links": [
+    "https://portaldobitcoin.uol.com.br/hackers-invadem-twitter-de-bolsonaro-para-promover-memecoin-brazil/"
+  ],
+  "embedded_texts": [
+    "Hackers invadem Twitter de Bolsonaro para promover memecoin $BRAZIL",
+    "Hackers invadiram conta de Jair Bolsonaro para promover mesma memecoin que havia sido propagada nas redes do deputado Marco Feliciano"
+  ],
+  "has_video": false,
+  "images": [
+    {
+      "file": "image_1.jpg",
+      "alt": "",
+      "sha256": "908a518c7e86b3707aa9b0a6d69636d9022ad136935e07dc2da29263cf9228cc"
+    }
+  ]
+}

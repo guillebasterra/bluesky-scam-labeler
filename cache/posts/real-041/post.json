@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "source_id": "real-041",
+  "url": "https://bsky.app/profile/apnews.com/post/3n2lmg72s572b",
+  "author_handle": "apnews.com",
+  "fetched_at": "2026-11-19T04:49:50+00:00",
+  "text": "Sen. Bernie Sanders unveils his plan to push Medicare for All when he returns as chairman of a powerful Senate committee. His agenda, first provided to AP, will test how far Democrats are willing to embrace progressive priorities after winning control of Congress.",
+  "facets": [],
+  "links": [
+    "https://bit.ly/4Ay4a6S"
+  ],
+  "embedded_texts": [
+    "AP Exclusive: Bernie Sanders unveils his plan to push Medicare for All when Democrats take power",
+    "Vermont Sen. Bernie Sanders is preparing to use his return as chairman of a powerful Senate committee to push for an overhaul of the nation's healthcare system, centered on Medicare for All."
+  ],
+  "has_video": false,
+  "images": [
+    {
+      "file": "image_1.jpg",
+      "alt": "",
+      "sha256": "1a0a98b78b5340fcd23183b7d1a70cfba4db9c8cdda72385940575c1040ad0d1"
+    }
+  ]
+}

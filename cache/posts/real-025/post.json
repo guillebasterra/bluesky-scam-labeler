@@ -1,0 +1,151 @@
+{
+  "format": 1,
+  "source_id": "real-025",
+  "url": "https://bsky.app/profile/jorichardskent.bsky.social/post/3me4vmqcyes2h",
+  "author_handle": "jorichardskent.bsky.social",
+  "fetched_at": "2026-11-19T04:49:37+00:00",
+  "text": "Marjorie Taylor Green playing catch up. 😂🤪\n\nHopefully she’s not the only one … ?\n\n#Trump \n#MAGA \n#Oligarchy\n#TechBros\n#Crypto \n#BitCoin\n#Epstein \n#Kleptocracy \n\nwww.cnn.com/2026/02/03/p...",
+  "facets": [
+    {
+      "features": [
+        {
+          "tag": "Trump",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 98,
+        "byteStart": 92,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "MAGA",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 105,
+        "byteStart": 100,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "Oligarchy",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 117,
+        "byteStart": 107,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "TechBros",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 127,
+        "byteStart": 118,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "Crypto",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 135,
+        "byteStart": 128,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "BitCoin",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 145,
+        "byteStart": 137,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "Epstein",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 154,
+        "byteStart": 146,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "tag": "Kleptocracy",
+          "$type": "app.bsky.richtext.facet#tag"
+        }
+      ],
+      "index": {
+        "byteEnd": 168,
+        "byteStart": 156,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    },
+    {
+      "features": [
+        {
+          "uri": "https://www.cnn.com/2026/02/03/politics/video/mtg-tells-podcaster-maga-was-all-a-lie?cid=ios_app",
+          "$type": "app.bsky.richtext.facet#link"
+        }
+      ],
+      "index": {
+        "byteEnd": 198,
+        "byteStart": 171,
+        "$type": "app.bsky.richtext.facet#byteSlice"
+      },
+      "$type": "app.bsky.richtext.facet"
+    }
+  ],
+  "links": [
+    "https://www.cnn.com/2026/02/03/politics/video/mtg-tells-podcaster-maga-was-all-a-lie?cid=ios_app"
+  ],
+  "embedded_texts": [
+    "MTG tells podcaster why she thinks MAGA ‘was all a lie’ for her | CNN Politics",
+    "Former Republican congresswoman and Trump loyalist, Marjorie Taylor Greene sounded the alarm on the MAGA movement, calling it was a “big lie” in a podcast interview."
+  ],
+  "has_video": false,
+  "images": [
+    {
+      "file": "image_1.jpg",
+      "alt": "",
+      "sha256": "42f77034066bef84e9c271d1aa75db832efcfca0b2cc2336f11d461fac615b93"
+    }
+  ]
+}
