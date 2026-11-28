@@ -1,0 +1,19 @@
+# Theme for the local demo dashboard (scripts/dashboard.py): paper ground, ink text, hard corners.
+[theme]
+base = "light"
+primaryColor = "#3D8FA0"
+backgroundColor = "#F5F5EF"
+secondaryBackgroundColor = "#E9E6DE"
+textColor = "#312F28"
+borderColor = "#D0CCC3"
+baseRadius = "none"
+baseFontSize = 17
+
+[server]
+headless = true
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"

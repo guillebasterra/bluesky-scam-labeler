@@ -25,6 +25,17 @@ python -m scripts.explain <id>        # one post's decision trail from the lates
 python -m scripts.compare_runs <before> <after>  # metric deltas for ITERATION_LOG.md
 ```
 
+### Demo dashboard (local only)
+```bash
+streamlit run scripts/dashboard.py            # opens http://localhost:8501
+# deep link that opens a post already run:  http://localhost:8501/?post=syn-pos-024
+```
+Three tabs: **Check a post** (any data.csv row through Stage 1 → Stage 2 → label, from saved verdicts, so it's
+instant), **Try your own** (upload an image + type text; one live, uncached Gemini call if Stage 1 flags it),
+and **Run the test set** (the saved final-run numbers, plus a fresh run over dev or test through
+`evaluate.evaluate_row`). The LLM cache is read but never written, no run folder is saved, and nothing is posted.
+Keep it local: it shows the synthetic scam images, which must never be published (so no hosted/Pages version).
+
 ### Course harness
 The starter's `test_labeler.py` (unchanged) tests the starter `AutomatedLabeler`. To run the same loop on our labeler:
 ```bash
@@ -58,6 +69,7 @@ without an API key and the report is written from saved runs only.
 - `data/shortlist.csv`, `scripts/add_reviewed_candidates.py` — reviewed shortlist → data.csv rows (snapshotted on add)
 - `scripts/synthetic_specs.py`, `scripts/image_templates.py`, `scripts/portraits.py`, `scripts/add_synthetic_rows.py` — synthetic rows
 - `docs/LABELING_PROCESS.md` — how `expected_labels` were assigned
+- `scripts/dashboard.py`, `scripts/dashboard_helpers.py`, `.streamlit/config.toml` — local demo dashboard
 - `scripts/export_annotation_sheet.py`, `scripts/merge_annotations.py`, `labeler/agreement.py` — **optional** blind two-annotator check (kappa, adjudication); not used for the current labels
 - `docs/ANNOTATOR_INSTRUCTIONS.md`, `annotations/A.csv`, `annotations/B.csv` — one-page instructions and the blind sheets (packets with images: `annotations/packets/`, gitignored, sent privately)
 - `labeler/metrics.py`, `labeler/run_artifacts.py` — metrics from decision records; run folders

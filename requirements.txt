@@ -8,3 +8,4 @@ pillow
 pytest
 matplotlib
 markdown
+streamlit
