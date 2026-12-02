@@ -93,7 +93,7 @@ keyword filter. Gemini sees that it is a warning, not a pitch, so there is **no 
   ([`data/images/SOURCES.md`](data/images/SOURCES.md)). They vary the politician (19 figures, 7 countries, both US
   parties), the format (fake broadcast, fake tweet, fake official notice, meme-coin promo), the offer, the wallet and
   where it appears, and whether the name is in the text at all. All wallets are placeholders and all domains are
-  reserved `.invalid` ones. These images are only in this private repository and are never posted anywhere.
+  reserved `.invalid` ones. The images exist only in this repository as test data; they were never posted to Bluesky.
 
 Real scams of this kind are rare on Bluesky, so most positives are synthetic, and most real posts are **hard
 negatives**: posts that share features with the harm but are not it.
@@ -163,8 +163,9 @@ what makes the labeler precise.
 - **Political bias.** Scammers impersonate the figures popular with their targets, so labels could fall more on one
   side. The figure list covers both US parties and 13 countries, and every decision is logged so error rates can be
   audited per figure.
-- **No harm from our own data.** Synthetic scam images stay in this private repository, with placeholder wallets and
-  dead domains. We never emitted labels to Bluesky.
+- **No harm from our own data.** Synthetic scam images are used only as test data in this repository and were
+  never posted to Bluesky. Their wallets are placeholders and their domains are dead, so nothing in them can be
+  acted on. We never emitted labels to Bluesky.
 - **Limitations:** synthetic-heavy positives, one non-blind annotator, small categories, and a keyword filter that
   can't read text inside images (OCR is future work).
 
