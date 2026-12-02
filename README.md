@@ -6,8 +6,8 @@ Robbie Dornbush, Yilin Wu, Guillermo Basterra, Mingyuan Pang
 | | |
 |---|---|
 | 📄 **Report** | [`docs/REPORT.pdf`](docs/REPORT.pdf) |
-| 🎥 **Presentation video** | _link to be added_ |
-| 🖥️ **Slides** | _link to be added_ |
+| 🎥 **Presentation video** | [Zoom recording](https://cornell.zoom.us/rec/share/dYBGH54ku0GwRjzOjDGAFfFpZ6E_LDMeLlmIN5sWZSjwu_eqYAAfJbwh09Ij6_SR.OeCWD0fXnBYc96Bq) |
+| 🖥️ **Slides** | [Google Slides](https://docs.google.com/presentation/d/1bSRaymmI-pTuunEKCkYqTiu31Iw-2q92TY-xguROfek/edit?usp=sharing) |
 
 A Bluesky labeler that applies **`potential-political-investment-scam`** to posts that use a fake or doctored image
 of a real politician to promote a fraudulent investment. The implementation is in
