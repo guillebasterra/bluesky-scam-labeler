@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How the labeler works: one post, start to finish</title>
+<style>
+  @page { size: 11in 8.5in; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #F5F5EF; color: #312F28;
+         font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 9.6pt; line-height: 1.28; }
+  .page { width: 11in; height: 8.5in; padding: .34in .5in .3in; display: flex; flex-direction: column; }
+  .mono { font-family: Menlo, "SF Mono", ui-monospace, monospace; }
+  .kicker { font-family: Menlo, ui-monospace, monospace; font-size: 7.5pt; letter-spacing: .03em; color: #6f6a62; }
+  h1 { font-size: 19pt; font-weight: 600; margin: .03in 0 .02in; letter-spacing: -.01em; }
+  .lede { font-size: 10pt; margin: 0 0 .13in; max-width: 9.6in; }
+  .label { white-space: nowrap; font-family: Menlo, ui-monospace, monospace; background: #B5362B; color: #F5F5EF; padding: 0 .05in; }
+
+  /* the flow */
+  .flow { display: grid; grid-template-columns: 1fr 14px 1fr 14px 1.25fr 14px 1.3fr 14px .95fr; align-items: stretch; }
+  .arrow { display: flex; align-items: center; justify-content: center; font-size: 13pt; color: #312F28; }
+  .stage { border-top: 2px solid #312F28; padding-top: .07in; display: flex; flex-direction: column; }
+  .stage.out { border-top-color: #B5362B; }
+  .num { font-family: Menlo, ui-monospace, monospace; font-size: 7.5pt; color: #6f6a62; }
+  .stage h2 { font-size: 11.5pt; margin: .01in 0 .05in; font-weight: 600; }
+  .stage ul { margin: 0; padding-left: .14in; }
+  .stage li { margin-bottom: .025in; }
+  .meta { margin-top: auto; padding-top: .07in; font-family: Menlo, ui-monospace, monospace; font-size: 7.5pt; color: #6f6a62; }
+  .stop { margin-top: .06in; font-size: 9pt; border-left: 2px solid #312F28; padding-left: .07in; }
+  .stop b { font-weight: 600; }
+
+  /* traces */
+  h3 { font-size: 7.5pt; font-family: Menlo, ui-monospace, monospace; font-weight: normal; letter-spacing: .03em;
+       color: #6f6a62; margin: .1in 0 .03in; }
+  table { border-collapse: collapse; width: 100%; font-size: 9pt; }
+  td, th { text-align: left; vertical-align: top; padding: .035in .08in .035in 0; border-bottom: 1px solid #D0CCC3; }
+  th { font-weight: 600; font-size: 8.5pt; border-bottom: 1px solid #312F28; }
+  td.ex { width: 2.1in; }
+  td.ex .exwrap { display: flex; gap: .08in; align-items: flex-start; }
+  td.ex img { width: .95in; display: block; flex: none; }
+  td.ex .small { font-size: 8pt; color: #6f6a62; }
+  .yes { font-weight: 600; }
+  .no { color: #6f6a62; }
+
+  /* bottom */
+  .bottom { display: grid; grid-template-columns: 1.15fr 1fr; gap: .35in; margin-top: auto; }
+  .funnel { display: flex; align-items: baseline; gap: .1in; flex-wrap: wrap; }
+  .funnel .n { font-size: 17pt; font-weight: 600; }
+  .funnel .t { font-size: 8.5pt; color: #6f6a62; margin-right: .04in; }
+  .funnel .sep { color: #6f6a62; }
+  .say { font-size: 9.6pt; }
+  .say p { margin: 0 0 .04in; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="kicker">CS 5342 · TEAM 4 · PRESENTER SHEET · numbers from final test run 20261119-0101_final-test</div>
+  <h1>How the labeler works: one post, start to finish</h1>
+  <p class="lede">Every post takes the same path. Cheap checks first, the AI only for posts that look suspicious,
+    and the label <span class="label">potential-political-investment-scam</span> only when every policy question is a yes.
+    Anything else, including errors, ends in <b>no label</b>.</p>
+
+  <div class="flow">
+    <div class="stage">
+      <div class="num">1</div>
+      <h2>Load the post</h2>
+      <ul>
+        <li>Real post: fetched from Bluesky; our fake test posts: read from disk</li>
+        <li>Gathers all text (post, image descriptions, link preview, quoted post) + up to 4 images</li>
+      </ul>
+      <div class="meta">one fetch + image downloads</div>
+    </div>
+    <div class="arrow">→</div>
+
+    <div class="stage">
+      <div class="num">2</div>
+      <h2>Scope check</h2>
+      <ul>
+        <li>Policy is about <b>fake images</b>, so no image = can't qualify</li>
+        <li>Video is out of scope</li>
+      </ul>
+      <div class="stop"><b>Stops:</b> no image, or video only → no label</div>
+      <div class="meta">instant · free</div>
+    </div>
+    <div class="arrow">→</div>
+
+    <div class="stage">
+      <div class="num">3</div>
+      <h2>Keyword filter</h2>
+      <ul>
+        <li>Word lists, not AI: <b>33 politicians</b> (13 countries, with nicknames like <span class="mono">$TRUMP</span>), money words, scam phrases, "send / claim / DM us"</li>
+        <li>Crypto wallets recognized by their format</li>
+        <li>Passes the post on if the clues add up: a <b>politician + money + a way to act</b>, or money/scam words + a wallet or action (the politician may be only in the image)</li>
+      </ul>
+      <div class="stop"><b>Stops:</b> clues don't add up → no label, AI never called</div>
+      <div class="meta">~1 ms · free · reads text only, not images</div>
+    </div>
+    <div class="arrow">→</div>
+
+    <div class="stage">
+      <div class="num">4</div>
+      <h2>AI judge (Gemini 3.5 Flash-Lite)</h2>
+      <ul>
+        <li>Gets images + text + our policy; answers yes / no:
+          <br>1a real political figure? 1b fake or edited image?
+          <br>2&nbsp; investment pitch + call to action?
+          <br>3&nbsp; false endorsement?</li>
+        <li>Plus who it is and a one-line reason</li>
+      </ul>
+      <div class="stop"><b>Stops:</b> API down after 5 tries, or garbled answer → no label</div>
+      <div class="meta">~4.3 s (median) · paid per call</div>
+    </div>
+    <div class="arrow">→</div>
+
+    <div class="stage out">
+      <div class="num">5</div>
+      <h2>Decision</h2>
+      <ul>
+        <li><b>All yes</b> → label</li>
+        <li>Any no → <b>no label</b></li>
+        <li>Post only, never the account</li>
+        <li>"Potential": looks like the scam; we can't prove fraud</li>
+      </ul>
+      <div class="meta">every decision + reason logged</div>
+    </div>
+  </div>
+
+  <h3>TWO POSTS THROUGH THE PIPELINE (BOTH ARE IN THE DEMO)</h3>
+  <table>
+    <tr><th>Post</th><th>Scope</th><th>Keyword filter</th><th>AI judge</th><th>Result</th></tr>
+    <tr>
+      <td class="ex"><div class="exwrap"><img src="../data/images/syn-pos-024.png" alt=""><div><b>syn-pos-024</b><br><span class="small">fake promo we made; text never names Obama</span></div></div></td>
+      <td>has an image ✓</td>
+      <td>no politician in the text, but money words (<i>presale, coin</i>) + a <b>Bitcoin wallet</b> + <i>join Telegram</i> → <b>passes</b></td>
+      <td>sees Obama in the image: <span class="yes">1a yes · 1b yes · 2 yes · 3 yes</span><br><i>"real photo composited into a fabricated ad claiming his endorsement"</i></td>
+      <td><span class="label">labeled</span></td>
+    </tr>
+    <tr>
+      <td class="ex"><div class="exwrap"><img src="../cache/posts/real-011/image_1.jpg" alt=""><div><b>real-011</b><br><span class="small">real news post about a Carney deepfake, stamped FAKE</span></div></div></td>
+      <td>has an image ✓</td>
+      <td><b>Mark Carney</b> + <i>crypto, memecoin</i> + a news link → <b>passes</b></td>
+      <td><span class="yes">1a yes · 1b yes</span> · <span class="no">2 no · 3 no</span><br><i>"a news report warning about the deepfake, not an active scam"</i></td>
+      <td><b>no label</b> ✓</td>
+    </tr>
+  </table>
+
+  <div class="bottom">
+    <div>
+      <h3>WHAT HAPPENED TO THE 116 HELD-OUT TEST POSTS</h3>
+      <div class="funnel">
+        <span class="n">116</span><span class="t">posts</span><span class="sep">→</span>
+        <span class="n">111</span><span class="t">in scope</span><span class="sep">→</span>
+        <span class="n">71</span><span class="t">sent to the AI (61%)</span><span class="sep">→</span>
+        <span class="n">31</span><span class="t">labeled</span>
+      </div>
+      <p class="say" style="margin-top:.06in">Filter alone: caught all 31 scams but also flagged 40 innocent posts (43.7% precision).
+        With the AI: <b>96.8% precision, 96.8% recall</b>. One false alarm (a real scam <i>warning</i>), one miss (API overloaded).
+        Peak memory ~47 MB.</p>
+    </div>
+    <div class="say">
+      <h3>IF YOU REMEMBER THREE THINGS</h3>
+      <p><b>Cheap first, smart second.</b> The free filter over-flags on purpose; the AI throws out the false alarms.</p>
+      <p><b>All three conditions or nothing.</b> Politician in a fake image + investment pitch + false endorsement.</p>
+      <p><b>When unsure, no label.</b> Errors and outages never produce a label: better to miss than to falsely accuse.</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>
